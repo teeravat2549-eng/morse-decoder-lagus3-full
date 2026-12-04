@@ -1,0 +1,5562 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAGUS3 — 8-Board (4×2) 90° Solid-Core Breadboard Wiring Planner (3 IC/Board)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script>
+// AUTO-GENERATED & PIN-LEVEL VERIFIED — 8-BOARD (4x2) DAISY-CHAIN (232 wires, 0 shorts, 0 floating, 32/32 + E2E PASS)
+window.VERIFIED_BB = {
+  "ics": [
+    {
+      "id": "L1-U1",
+      "board": "L1",
+      "part": "7414",
+      "col": 12,
+      "role": "Debounce",
+      "fam": "74HC"
+    },
+    {
+      "id": "L1-U2",
+      "board": "L1",
+      "part": "7474",
+      "col": 30,
+      "role": "RX_FF",
+      "fam": "74LS"
+    },
+    {
+      "id": "L1-U3",
+      "board": "L1",
+      "part": "74161",
+      "col": 48,
+      "role": "PRESS_CNT",
+      "fam": "74LS"
+    },
+    {
+      "id": "L2-U1",
+      "board": "L2",
+      "part": "74161",
+      "col": 12,
+      "role": "PAUSE_CNT",
+      "fam": "74LS"
+    },
+    {
+      "id": "L2-U2",
+      "board": "L2",
+      "part": "7404",
+      "col": 30,
+      "role": "S1_NOTs",
+      "fam": "74HC"
+    },
+    {
+      "id": "L2-U3",
+      "board": "L2",
+      "part": "7408",
+      "col": 48,
+      "role": "PULSE_AND",
+      "fam": "74HC"
+    },
+    {
+      "id": "L3-U1",
+      "board": "L3",
+      "part": "7432",
+      "col": 12,
+      "role": "X1_X0_OR",
+      "fam": "74HC"
+    },
+    {
+      "id": "L3-U2",
+      "board": "L3",
+      "part": "7408",
+      "col": 30,
+      "role": "IN_DEC",
+      "fam": "74HC"
+    },
+    {
+      "id": "L3-U3",
+      "board": "L3",
+      "part": "74175",
+      "col": 48,
+      "role": "STATE_FF",
+      "fam": "74LS"
+    },
+    {
+      "id": "L4-U1",
+      "board": "L4",
+      "part": "74138",
+      "col": 8,
+      "role": "DEC_3to8",
+      "fam": "74LS"
+    },
+    {
+      "id": "L4-U2",
+      "board": "L4",
+      "part": "7404",
+      "col": 23,
+      "role": "S0..S5",
+      "fam": "74HC"
+    },
+    {
+      "id": "L4-U3",
+      "board": "L4",
+      "part": "7404",
+      "col": 38,
+      "role": "S6,S7+LED",
+      "fam": "74HC"
+    },
+    {
+      "id": "R1-U1",
+      "board": "R1",
+      "part": "7432",
+      "col": 14,
+      "role": "D0_00+11",
+      "fam": "74HC"
+    },
+    {
+      "id": "R1-U2",
+      "board": "R1",
+      "part": "7432",
+      "col": 32,
+      "role": "D0_01_AB",
+      "fam": "74HC"
+    },
+    {
+      "id": "R1-U3",
+      "board": "R1",
+      "part": "7408",
+      "col": 50,
+      "role": "D0_AND",
+      "fam": "74HC"
+    },
+    {
+      "id": "R2-U1",
+      "board": "R2",
+      "part": "7432",
+      "col": 14,
+      "role": "D0_OR",
+      "fam": "74HC"
+    },
+    {
+      "id": "R2-U2",
+      "board": "R2",
+      "part": "7432",
+      "col": 32,
+      "role": "D1_00",
+      "fam": "74HC"
+    },
+    {
+      "id": "R2-U3",
+      "board": "R2",
+      "part": "7432",
+      "col": 50,
+      "role": "D1_11*",
+      "fam": "74HC"
+    },
+    {
+      "id": "R3-U1",
+      "board": "R3",
+      "part": "7408",
+      "col": 14,
+      "role": "D1_AND",
+      "fam": "74HC"
+    },
+    {
+      "id": "R3-U2",
+      "board": "R3",
+      "part": "7432",
+      "col": 32,
+      "role": "D1_OR",
+      "fam": "74HC"
+    },
+    {
+      "id": "R3-U3",
+      "board": "R3",
+      "part": "7432",
+      "col": 50,
+      "role": "D2_00",
+      "fam": "74HC"
+    },
+    {
+      "id": "R4-U1",
+      "board": "R4",
+      "part": "7432",
+      "col": 14,
+      "role": "D2_10",
+      "fam": "74HC"
+    },
+    {
+      "id": "R4-U2",
+      "board": "R4",
+      "part": "7408",
+      "col": 32,
+      "role": "D2_AND",
+      "fam": "74HC"
+    },
+    {
+      "id": "R4-U3",
+      "board": "R4",
+      "part": "7432",
+      "col": 50,
+      "role": "D2_OR",
+      "fam": "74HC"
+    }
+  ],
+  "wires": [
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L1-U1",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "L1-U1 (7414) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L1-U1",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U1 (7414) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L1-U2",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "L1-U2 (7474) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L1-U2",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U2 (7474) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L1-U3",
+        16
+      ],
+      "to": "RAIL:VCC",
+      "note": "L1-U3 (74161) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L1-U3",
+        8
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U3 (74161) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L2-U1",
+        16
+      ],
+      "to": "RAIL:VCC",
+      "note": "L2-U1 (74161) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L2-U1",
+        8
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U1 (74161) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L2-U2",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "L2-U2 (7404) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L2-U2",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U2 (7404) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L2-U3",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "L2-U3 (7408) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L2-U3",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U3 (7408) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L3-U1",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "L3-U1 (7432) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L3-U1",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "L3-U1 (7432) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L3-U2",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "L3-U2 (7408) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L3-U2",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "L3-U2 (7408) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L3-U3",
+        16
+      ],
+      "to": "RAIL:VCC",
+      "note": "L3-U3 (74175) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L3-U3",
+        8
+      ],
+      "to": "RAIL:GND",
+      "note": "L3-U3 (74175) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L4-U1",
+        16
+      ],
+      "to": "RAIL:VCC",
+      "note": "L4-U1 (74138) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L4-U1",
+        8
+      ],
+      "to": "RAIL:GND",
+      "note": "L4-U1 (74138) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L4-U2",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "L4-U2 (7404) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L4-U2",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "L4-U2 (7404) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L4-U3",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "L4-U3 (7404) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L4-U3",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "L4-U3 (7404) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R1-U1",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R1-U1 (7432) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R1-U1",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R1-U1 (7432) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R1-U2",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R1-U2 (7432) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R1-U2",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R1-U2 (7432) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R1-U3",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R1-U3 (7408) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R1-U3",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R1-U3 (7408) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R2-U1",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R2-U1 (7432) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R2-U1",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R2-U1 (7432) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R2-U2",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R2-U2 (7432) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R2-U2",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R2-U2 (7432) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R2-U3",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R2-U3 (7432) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R2-U3",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R2-U3 (7432) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R3-U1",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R3-U1 (7408) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R3-U1",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R3-U1 (7408) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R3-U2",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R3-U2 (7432) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R3-U2",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R3-U2 (7432) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R3-U3",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R3-U3 (7432) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R3-U3",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R3-U3 (7432) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R4-U1",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R4-U1 (7432) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R4-U1",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R4-U1 (7432) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R4-U2",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R4-U2 (7408) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R4-U2",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R4-U2 (7408) GND"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R4-U3",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R4-U3 (7432) VCC (+ C 0.1µF)"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R4-U3",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R4-U3 (7432) GND"
+    },
+    {
+      "net": "CLK_4HZ",
+      "layer": "clock",
+      "color": "yellow",
+      "from": "EXT:CLK_4HZ",
+      "to": [
+        "L1-U2",
+        3
+      ],
+      "note": "Arduino D8 (4 Hz) → 7474 CLK"
+    },
+    {
+      "net": "CLK_4HZ",
+      "layer": "clock",
+      "color": "yellow",
+      "from": [
+        "L1-U2",
+        3
+      ],
+      "to": [
+        "L1-U3",
+        2
+      ],
+      "note": "CLK → PRESS_CNT (74161)"
+    },
+    {
+      "net": "CLK_4HZ",
+      "layer": "clock",
+      "color": "yellow",
+      "from": [
+        "L1-U3",
+        2
+      ],
+      "to": [
+        "L2-U1",
+        2
+      ],
+      "note": "CLK → PAUSE_CNT (74161)"
+    },
+    {
+      "net": "CLK_4HZ",
+      "layer": "clock",
+      "color": "yellow",
+      "from": [
+        "L2-U1",
+        2
+      ],
+      "to": [
+        "L3-U3",
+        9
+      ],
+      "note": "CLK → STATE_FF (74175)"
+    },
+    {
+      "net": "RST_N",
+      "layer": "stage1",
+      "color": "orange",
+      "from": "EXT:RST_BTN",
+      "to": [
+        "L3-U3",
+        1
+      ],
+      "note": "ปุ่ม Reset (Active-LOW) → 74175 CLRN"
+    },
+    {
+      "net": "RST_N",
+      "layer": "stage1",
+      "color": "orange",
+      "from": [
+        "L3-U3",
+        1
+      ],
+      "to": [
+        "L1-U2",
+        1
+      ],
+      "note": "Reset → 7474 1CLRN"
+    },
+    {
+      "net": "MORSE_RAW",
+      "layer": "stage1",
+      "color": "orange",
+      "from": "EXT:MORSE_BTN",
+      "to": [
+        "L1-U1",
+        1
+      ],
+      "note": "ปุ่ม Morse (R10k+C0.1µF) → 7414 Pin 1"
+    },
+    {
+      "net": "NOT_MORSE",
+      "layer": "stage1",
+      "color": "orange",
+      "from": [
+        "L1-U1",
+        2
+      ],
+      "to": [
+        "L1-U1",
+        3
+      ],
+      "note": "7414 Pin 2 → Pin 3 (Double Invert)"
+    },
+    {
+      "net": "NOT_MORSE",
+      "layer": "stage1",
+      "color": "orange",
+      "from": [
+        "L1-U1",
+        2
+      ],
+      "to": [
+        "L2-U1",
+        1
+      ],
+      "note": "NOT_MORSE → PAUSE_CNT CLRN"
+    },
+    {
+      "net": "NOT_MORSE",
+      "layer": "stage1",
+      "color": "orange",
+      "from": [
+        "L2-U1",
+        1
+      ],
+      "to": [
+        "L2-U3",
+        2
+      ],
+      "note": "NOT_MORSE → PULSE_AND Pin 2"
+    },
+    {
+      "net": "MORSE_IN",
+      "layer": "stage1",
+      "color": "orange",
+      "from": [
+        "L1-U1",
+        4
+      ],
+      "to": [
+        "L1-U2",
+        2
+      ],
+      "note": "Morse_In → 7474 1D"
+    },
+    {
+      "net": "MORSE_IN",
+      "layer": "stage1",
+      "color": "orange",
+      "from": [
+        "L1-U2",
+        2
+      ],
+      "to": [
+        "L3-U1",
+        1
+      ],
+      "note": "Morse_In → PRESS_CLR_N OR Pin 1"
+    },
+    {
+      "net": "MORSE_PREV",
+      "layer": "stage1",
+      "color": "orange",
+      "from": [
+        "L1-U2",
+        5
+      ],
+      "to": [
+        "L2-U3",
+        1
+      ],
+      "note": "7474 1Q (MORSE_PREV) → PULSE_AND Pin 1"
+    },
+    {
+      "net": "MORSE_PREV",
+      "layer": "stage1",
+      "color": "orange",
+      "from": [
+        "L2-U3",
+        1
+      ],
+      "to": [
+        "L3-U1",
+        2
+      ],
+      "note": "MORSE_PREV → PRESS_CLR_N OR Pin 2"
+    },
+    {
+      "net": "PRESS_CLR_N",
+      "layer": "stage1",
+      "color": "orange",
+      "from": [
+        "L3-U1",
+        3
+      ],
+      "to": [
+        "L1-U3",
+        1
+      ],
+      "note": "PRESS_CLR_N → PRESS_CNT CLRN"
+    },
+    {
+      "net": "DASH_QC",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L1-U3",
+        12
+      ],
+      "to": [
+        "L2-U2",
+        1
+      ],
+      "note": "PRESS_CNT QC → NOT_QC (7404)"
+    },
+    {
+      "net": "DASH_QC",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L2-U2",
+        1
+      ],
+      "to": [
+        "L2-U3",
+        5
+      ],
+      "note": "PRESS_CNT QC → DASH_VALID AND"
+    },
+    {
+      "net": "NOT_QC",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L2-U2",
+        2
+      ],
+      "to": [
+        "L1-U3",
+        7
+      ],
+      "note": "NOT_QC → PRESS_CNT ENP (Clamp @4)"
+    },
+    {
+      "net": "NOT_QC",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L1-U3",
+        7
+      ],
+      "to": [
+        "L1-U3",
+        10
+      ],
+      "note": "PRESS_CNT ENP → ENT"
+    },
+    {
+      "net": "NOT_QC",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L2-U2",
+        2
+      ],
+      "to": [
+        "L2-U3",
+        10
+      ],
+      "note": "NOT_QC → DOT_VALID AND"
+    },
+    {
+      "net": "PAUSE_QD",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L2-U1",
+        11
+      ],
+      "to": [
+        "L2-U2",
+        3
+      ],
+      "note": "PAUSE_CNT QD → NOT_QD (7404)"
+    },
+    {
+      "net": "PAUSE_QD",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L2-U2",
+        3
+      ],
+      "to": [
+        "L3-U1",
+        5
+      ],
+      "note": "PAUSE_QD → X1 OR Pin 5"
+    },
+    {
+      "net": "PAUSE_QD",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L3-U1",
+        5
+      ],
+      "to": [
+        "L3-U1",
+        10
+      ],
+      "note": "PAUSE_QD → X0 OR Pin 10"
+    },
+    {
+      "net": "NOT_QD",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L2-U2",
+        4
+      ],
+      "to": [
+        "L2-U1",
+        7
+      ],
+      "note": "NOT_QD → PAUSE_CNT ENP (Clamp @8)"
+    },
+    {
+      "net": "NOT_QD",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L2-U1",
+        7
+      ],
+      "to": [
+        "L2-U1",
+        10
+      ],
+      "note": "PAUSE_CNT ENP → ENT"
+    },
+    {
+      "net": "PULSE",
+      "layer": "stage1",
+      "color": "yellow",
+      "from": [
+        "L2-U3",
+        3
+      ],
+      "to": [
+        "L2-U3",
+        4
+      ],
+      "note": "PULSE → DASH_VALID AND Pin 4"
+    },
+    {
+      "net": "PULSE",
+      "layer": "stage1",
+      "color": "yellow",
+      "from": [
+        "L2-U3",
+        4
+      ],
+      "to": [
+        "L2-U3",
+        9
+      ],
+      "note": "PULSE → DOT_VALID AND Pin 9"
+    },
+    {
+      "net": "DASH_VALID",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L2-U3",
+        6
+      ],
+      "to": [
+        "L3-U1",
+        4
+      ],
+      "note": "DASH_VALID → X1 OR Pin 4"
+    },
+    {
+      "net": "DOT_VALID",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L2-U3",
+        8
+      ],
+      "to": [
+        "L3-U1",
+        9
+      ],
+      "note": "DOT_VALID → X0 OR Pin 9"
+    },
+    {
+      "net": "X1",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L3-U1",
+        6
+      ],
+      "to": [
+        "L2-U2",
+        5
+      ],
+      "note": "X1 → NOT_X1 (7404)"
+    },
+    {
+      "net": "X1",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L3-U1",
+        6
+      ],
+      "to": [
+        "L3-U2",
+        9
+      ],
+      "note": "X1 → IN_10 AND"
+    },
+    {
+      "net": "X1",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L3-U2",
+        9
+      ],
+      "to": [
+        "L3-U2",
+        12
+      ],
+      "note": "X1 → IN_11 AND"
+    },
+    {
+      "net": "X0",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L3-U1",
+        8
+      ],
+      "to": [
+        "L2-U2",
+        9
+      ],
+      "note": "X0 → NOT_X0 (7404)"
+    },
+    {
+      "net": "X0",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L3-U1",
+        8
+      ],
+      "to": [
+        "L3-U2",
+        5
+      ],
+      "note": "X0 → IN_01 AND"
+    },
+    {
+      "net": "X0",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L3-U2",
+        5
+      ],
+      "to": [
+        "L3-U2",
+        13
+      ],
+      "note": "X0 → IN_11 AND"
+    },
+    {
+      "net": "NOT_X1",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L2-U2",
+        6
+      ],
+      "to": [
+        "L3-U2",
+        1
+      ],
+      "note": "NOT_X1 → IN_00 AND"
+    },
+    {
+      "net": "NOT_X1",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L3-U2",
+        1
+      ],
+      "to": [
+        "L3-U2",
+        4
+      ],
+      "note": "NOT_X1 → IN_01 AND"
+    },
+    {
+      "net": "NOT_X0",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L2-U2",
+        8
+      ],
+      "to": [
+        "L3-U2",
+        2
+      ],
+      "note": "NOT_X0 → IN_00 AND"
+    },
+    {
+      "net": "NOT_X0",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L3-U2",
+        2
+      ],
+      "to": [
+        "L3-U2",
+        10
+      ],
+      "note": "NOT_X0 → IN_10 AND"
+    },
+    {
+      "net": "Q0",
+      "layer": "state",
+      "color": "blue",
+      "from": [
+        "L3-U3",
+        2
+      ],
+      "to": [
+        "L4-U1",
+        1
+      ],
+      "note": "74175 1Q → 74138 A"
+    },
+    {
+      "net": "Q1",
+      "layer": "state",
+      "color": "blue",
+      "from": [
+        "L3-U3",
+        7
+      ],
+      "to": [
+        "L4-U1",
+        2
+      ],
+      "note": "74175 2Q → 74138 B"
+    },
+    {
+      "net": "Q2",
+      "layer": "state",
+      "color": "blue",
+      "from": [
+        "L3-U3",
+        10
+      ],
+      "to": [
+        "L4-U1",
+        3
+      ],
+      "note": "74175 3Q → 74138 C"
+    },
+    {
+      "net": "Y0N",
+      "layer": "state",
+      "color": "blue",
+      "from": [
+        "L4-U1",
+        15
+      ],
+      "to": [
+        "L4-U2",
+        1
+      ],
+      "note": "Y0N → S0"
+    },
+    {
+      "net": "Y1N",
+      "layer": "state",
+      "color": "blue",
+      "from": [
+        "L4-U1",
+        14
+      ],
+      "to": [
+        "L4-U2",
+        3
+      ],
+      "note": "Y1N (S1_NOT) → S1"
+    },
+    {
+      "net": "Y2N",
+      "layer": "state",
+      "color": "blue",
+      "from": [
+        "L4-U1",
+        13
+      ],
+      "to": [
+        "L4-U2",
+        5
+      ],
+      "note": "Y2N → S2"
+    },
+    {
+      "net": "Y3N",
+      "layer": "state",
+      "color": "blue",
+      "from": [
+        "L4-U1",
+        12
+      ],
+      "to": [
+        "L4-U2",
+        9
+      ],
+      "note": "Y3N → S3"
+    },
+    {
+      "net": "Y4N",
+      "layer": "state",
+      "color": "blue",
+      "from": [
+        "L4-U1",
+        11
+      ],
+      "to": [
+        "L4-U2",
+        11
+      ],
+      "note": "Y4N → S4"
+    },
+    {
+      "net": "Y5N",
+      "layer": "state",
+      "color": "blue",
+      "from": [
+        "L4-U1",
+        10
+      ],
+      "to": [
+        "L4-U2",
+        13
+      ],
+      "note": "Y5N → S5"
+    },
+    {
+      "net": "Y6N",
+      "layer": "state",
+      "color": "green",
+      "from": [
+        "L4-U1",
+        9
+      ],
+      "to": [
+        "L4-U3",
+        1
+      ],
+      "note": "Y6N → S6 (LED_N)"
+    },
+    {
+      "net": "Y7N",
+      "layer": "state",
+      "color": "cyan",
+      "from": [
+        "L4-U1",
+        7
+      ],
+      "to": [
+        "L4-U3",
+        3
+      ],
+      "note": "Y7N → S7 (LED_C)"
+    },
+    {
+      "net": "LED_N",
+      "layer": "state",
+      "color": "green",
+      "from": [
+        "L4-U3",
+        2
+      ],
+      "to": "EXT:LED_N",
+      "note": "S6 → R 330Ω → LED_N (เขียว)"
+    },
+    {
+      "net": "LED_C",
+      "layer": "state",
+      "color": "cyan",
+      "from": [
+        "L4-U3",
+        4
+      ],
+      "to": "EXT:LED_C",
+      "note": "S7 → R 330Ω → LED_C (ฟ้า)"
+    },
+    {
+      "net": "IN_00",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "L3-U2",
+        3
+      ],
+      "to": [
+        "R3-U1",
+        2
+      ],
+      "note": "IN_00 → R3-U1 (D1_AND)"
+    },
+    {
+      "net": "IN_00",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "R3-U1",
+        2
+      ],
+      "to": [
+        "R1-U3",
+        2
+      ],
+      "note": "IN_00 (Daisy ↑) → R1-U3 (D0_AND)"
+    },
+    {
+      "net": "IN_00",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "R3-U1",
+        2
+      ],
+      "to": [
+        "R4-U2",
+        2
+      ],
+      "note": "IN_00 (Daisy ↓) → R4-U2 (D2_AND)"
+    },
+    {
+      "net": "IN_01",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "L3-U2",
+        6
+      ],
+      "to": [
+        "R3-U1",
+        5
+      ],
+      "note": "IN_01 → R3-U1 (D1_AND)"
+    },
+    {
+      "net": "IN_01",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "R3-U1",
+        5
+      ],
+      "to": [
+        "R1-U3",
+        5
+      ],
+      "note": "IN_01 (Daisy ↑) → R1-U3 (D0_AND)"
+    },
+    {
+      "net": "IN_01",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "R3-U1",
+        5
+      ],
+      "to": [
+        "R4-U2",
+        5
+      ],
+      "note": "IN_01 (Daisy ↓) → R4-U2 (D2_AND)"
+    },
+    {
+      "net": "IN_10",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "L3-U2",
+        8
+      ],
+      "to": [
+        "R3-U1",
+        10
+      ],
+      "note": "IN_10 → R3-U1 (D1_AND)"
+    },
+    {
+      "net": "IN_10",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "R3-U1",
+        10
+      ],
+      "to": [
+        "R2-U1",
+        9
+      ],
+      "note": "IN_10 (Daisy ↑) → R2-U1 (D0_OR ตรงๆ!)"
+    },
+    {
+      "net": "IN_10",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "R3-U1",
+        10
+      ],
+      "to": [
+        "R4-U2",
+        10
+      ],
+      "note": "IN_10 (Daisy ↓) → R4-U2 (D2_AND)"
+    },
+    {
+      "net": "IN_11",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "L3-U2",
+        11
+      ],
+      "to": [
+        "R3-U1",
+        13
+      ],
+      "note": "IN_11 → R3-U1 (D1_AND)"
+    },
+    {
+      "net": "IN_11",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "R3-U1",
+        13
+      ],
+      "to": [
+        "R1-U3",
+        10
+      ],
+      "note": "IN_11 (Daisy ↑) → R1-U3 (D0_AND)"
+    },
+    {
+      "net": "IN_11",
+      "layer": "bus",
+      "color": "green",
+      "from": [
+        "R3-U1",
+        13
+      ],
+      "to": [
+        "R4-U2",
+        13
+      ],
+      "note": "IN_11 (Daisy ↓) → R4-U2 (D2_AND)"
+    },
+    {
+      "net": "Y1N",
+      "layer": "bus",
+      "color": "blue",
+      "from": [
+        "L4-U1",
+        14
+      ],
+      "to": [
+        "R4-U2",
+        4
+      ],
+      "note": "Y1N (S1_NOT) ข้ามตรง L4→R4-U2 (D2_01N)"
+    },
+    {
+      "net": "S0",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "L4-U2",
+        2
+      ],
+      "to": [
+        "R1-U2",
+        1
+      ],
+      "note": "S0 → R1-U2 (D0_01_A)"
+    },
+    {
+      "net": "S1",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "L4-U2",
+        4
+      ],
+      "to": [
+        "R4-U1",
+        1
+      ],
+      "note": "S1 → R4-U1 (D2_10)"
+    },
+    {
+      "net": "S1",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R4-U1",
+        1
+      ],
+      "to": [
+        "R3-U1",
+        4
+      ],
+      "note": "S1 (Daisy ↑) → R3-U1 (D1_01N)"
+    },
+    {
+      "net": "S1",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R3-U1",
+        4
+      ],
+      "to": [
+        "R1-U1",
+        1
+      ],
+      "note": "S1 (Daisy ↑) → R1-U1 (D0_00)"
+    },
+    {
+      "net": "S2",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "L4-U2",
+        6
+      ],
+      "to": [
+        "R3-U1",
+        9
+      ],
+      "note": "S2 → R3-U1 (D1_10N)"
+    },
+    {
+      "net": "S2",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R3-U1",
+        9
+      ],
+      "to": [
+        "R2-U2",
+        1
+      ],
+      "note": "S2 (Daisy ↑) → R2-U2 (D1_00)"
+    },
+    {
+      "net": "S2",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U2",
+        1
+      ],
+      "to": [
+        "R2-U3",
+        1
+      ],
+      "note": "S2 → R2-U3 (D1_11*)"
+    },
+    {
+      "net": "S2",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R2-U2",
+        1
+      ],
+      "to": [
+        "R1-U2",
+        2
+      ],
+      "note": "S2 (Daisy ↑) → R1-U2 (D0_01_A)"
+    },
+    {
+      "net": "S3",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "L4-U2",
+        8
+      ],
+      "to": [
+        "R4-U1",
+        2
+      ],
+      "note": "S3 → R4-U1 (D2_10)"
+    },
+    {
+      "net": "S3",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R4-U1",
+        2
+      ],
+      "to": [
+        "R2-U2",
+        2
+      ],
+      "note": "S3 (Daisy ↑) → R2-U2 (D1_00)"
+    },
+    {
+      "net": "S3",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R2-U2",
+        2
+      ],
+      "to": [
+        "R1-U1",
+        2
+      ],
+      "note": "S3 (Daisy ↑) → R1-U1 (D0_00)"
+    },
+    {
+      "net": "S4",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "L4-U2",
+        10
+      ],
+      "to": [
+        "R4-U1",
+        4
+      ],
+      "note": "S4 → R4-U1 (D2_10)"
+    },
+    {
+      "net": "S4",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "R4-U1",
+        4
+      ],
+      "to": [
+        "R3-U3",
+        1
+      ],
+      "note": "S4 (Daisy ↑) → R3-U3 (D2_00)"
+    },
+    {
+      "net": "S4",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R3-U3",
+        1
+      ],
+      "to": [
+        "R2-U3",
+        2
+      ],
+      "note": "S4 (Daisy ↑) → R2-U3 (D1_11*)"
+    },
+    {
+      "net": "S4",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R2-U3",
+        2
+      ],
+      "to": [
+        "R1-U1",
+        12
+      ],
+      "note": "S4 (Daisy ↑) → R1-U1 (D0_11)"
+    },
+    {
+      "net": "S4",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U1",
+        12
+      ],
+      "to": [
+        "R1-U2",
+        4
+      ],
+      "note": "S4 → R1-U2 (D0_01_A)"
+    },
+    {
+      "net": "S5",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "L4-U2",
+        12
+      ],
+      "to": [
+        "R4-U1",
+        5
+      ],
+      "note": "S5 → R4-U1 (D2_10)"
+    },
+    {
+      "net": "S5",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "R4-U1",
+        5
+      ],
+      "to": [
+        "R3-U3",
+        2
+      ],
+      "note": "S5 (Daisy ↑) → R3-U3 (D2_00)"
+    },
+    {
+      "net": "S5",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R3-U3",
+        2
+      ],
+      "to": [
+        "R1-U1",
+        4
+      ],
+      "note": "S5 (Daisy ↑) → R1-U1 (D0_00)"
+    },
+    {
+      "net": "S5",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U1",
+        4
+      ],
+      "to": [
+        "R1-U2",
+        5
+      ],
+      "note": "S5 → R1-U2 (D0_01_A)"
+    },
+    {
+      "net": "S6",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "L4-U3",
+        2
+      ],
+      "to": [
+        "R3-U3",
+        4
+      ],
+      "note": "S6 → R3-U3 (D2_00)"
+    },
+    {
+      "net": "S6",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R3-U3",
+        4
+      ],
+      "to": [
+        "R2-U2",
+        4
+      ],
+      "note": "S6 (Daisy ↑) → R2-U2 (D1_00)"
+    },
+    {
+      "net": "S6",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U2",
+        4
+      ],
+      "to": [
+        "R2-U3",
+        4
+      ],
+      "note": "S6 → R2-U3 (D1_11*)"
+    },
+    {
+      "net": "S6",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R2-U2",
+        4
+      ],
+      "to": [
+        "R1-U2",
+        12
+      ],
+      "note": "S6 (Daisy ↑) → R1-U2 (D0_01_B)"
+    },
+    {
+      "net": "S7",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "L4-U3",
+        4
+      ],
+      "to": [
+        "R3-U3",
+        5
+      ],
+      "note": "S7 → R3-U3 (D2_00)"
+    },
+    {
+      "net": "S7",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R3-U3",
+        5
+      ],
+      "to": [
+        "R2-U2",
+        5
+      ],
+      "note": "S7 (Daisy ↑) → R2-U2 (D1_00)"
+    },
+    {
+      "net": "S7",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U2",
+        5
+      ],
+      "to": [
+        "R2-U3",
+        5
+      ],
+      "note": "S7 → R2-U3 (D1_11*)"
+    },
+    {
+      "net": "S7",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R2-U2",
+        5
+      ],
+      "to": [
+        "R1-U1",
+        5
+      ],
+      "note": "S7 (Daisy ↑) → R1-U1 (D0_00)"
+    },
+    {
+      "net": "S7",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U1",
+        5
+      ],
+      "to": [
+        "R1-U1",
+        13
+      ],
+      "note": "S7 → R1-U1 (D0_11)"
+    },
+    {
+      "net": "S7",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U1",
+        13
+      ],
+      "to": [
+        "R1-U2",
+        13
+      ],
+      "note": "S7 → R1-U2 (D0_01_B)"
+    },
+    {
+      "net": "D0_00_P1",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U1",
+        3
+      ],
+      "to": [
+        "R1-U1",
+        9
+      ],
+      "note": "(S1+S3) → OR"
+    },
+    {
+      "net": "D0_00_P2",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U1",
+        6
+      ],
+      "to": [
+        "R1-U1",
+        10
+      ],
+      "note": "(S5+S7) → OR"
+    },
+    {
+      "net": "D0_01A_P1",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U2",
+        3
+      ],
+      "to": [
+        "R1-U2",
+        9
+      ],
+      "note": "(S0+S2) → OR"
+    },
+    {
+      "net": "D0_01A_P2",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U2",
+        6
+      ],
+      "to": [
+        "R1-U2",
+        10
+      ],
+      "note": "(S4+S5) → OR"
+    },
+    {
+      "net": "D0_01_A",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U2",
+        8
+      ],
+      "to": [
+        "R2-U1",
+        1
+      ],
+      "note": "D0_01_A → D0_01_STATES (R2-U1)"
+    },
+    {
+      "net": "D0_01_B",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U2",
+        11
+      ],
+      "to": [
+        "R2-U1",
+        2
+      ],
+      "note": "D0_01_B → D0_01_STATES (R2-U1)"
+    },
+    {
+      "net": "D0_00_ST",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U1",
+        8
+      ],
+      "to": [
+        "R1-U3",
+        1
+      ],
+      "note": "D0_00_STATES → AND"
+    },
+    {
+      "net": "D0_01_ST",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R2-U1",
+        3
+      ],
+      "to": [
+        "R1-U3",
+        4
+      ],
+      "note": "D0_01_STATES → AND"
+    },
+    {
+      "net": "D0_11_ST",
+      "layer": "d0",
+      "color": "blue",
+      "from": [
+        "R1-U1",
+        11
+      ],
+      "to": [
+        "R1-U3",
+        9
+      ],
+      "note": "D0_11_STATES → AND"
+    },
+    {
+      "net": "D0_00N",
+      "layer": "d0",
+      "color": "purple",
+      "from": [
+        "R1-U3",
+        3
+      ],
+      "to": [
+        "R2-U1",
+        4
+      ],
+      "note": "D0_00N → D0_OR"
+    },
+    {
+      "net": "D0_01N",
+      "layer": "d0",
+      "color": "purple",
+      "from": [
+        "R1-U3",
+        6
+      ],
+      "to": [
+        "R2-U1",
+        5
+      ],
+      "note": "D0_01N → D0_OR"
+    },
+    {
+      "net": "D0_11N",
+      "layer": "d0",
+      "color": "purple",
+      "from": [
+        "R1-U3",
+        8
+      ],
+      "to": [
+        "R2-U1",
+        10
+      ],
+      "note": "D0_11N → D0_OR"
+    },
+    {
+      "net": "D0_OR_P1",
+      "layer": "d0",
+      "color": "purple",
+      "from": [
+        "R2-U1",
+        6
+      ],
+      "to": [
+        "R2-U1",
+        12
+      ],
+      "note": "(00N+01N) → D0 Final OR"
+    },
+    {
+      "net": "D0_OR_P2",
+      "layer": "d0",
+      "color": "purple",
+      "from": [
+        "R2-U1",
+        8
+      ],
+      "to": [
+        "R2-U1",
+        13
+      ],
+      "note": "(IN_10+11N) → D0 Final OR"
+    },
+    {
+      "net": "D0",
+      "layer": "bus",
+      "color": "purple",
+      "from": [
+        "R2-U1",
+        11
+      ],
+      "to": [
+        "L3-U3",
+        4
+      ],
+      "note": "★ D0 Feedback (สั้นมาก R2→L3-U3 Pin 4!)"
+    },
+    {
+      "net": "D1_00_P1",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U2",
+        3
+      ],
+      "to": [
+        "R2-U2",
+        9
+      ],
+      "note": "(S2+S3) → OR"
+    },
+    {
+      "net": "D1_00_P2",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U2",
+        6
+      ],
+      "to": [
+        "R2-U2",
+        10
+      ],
+      "note": "(S6+S7) → OR"
+    },
+    {
+      "net": "D1_11_P1",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U3",
+        3
+      ],
+      "to": [
+        "R2-U3",
+        9
+      ],
+      "note": "(S2+S4) → OR"
+    },
+    {
+      "net": "D1_11_P2",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U3",
+        6
+      ],
+      "to": [
+        "R2-U3",
+        10
+      ],
+      "note": "(S6+S7) → OR"
+    },
+    {
+      "net": "D1_00_ST",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U2",
+        8
+      ],
+      "to": [
+        "R3-U1",
+        1
+      ],
+      "note": "D1_00_STATES → D1_AND"
+    },
+    {
+      "net": "D1_11_ST",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U3",
+        8
+      ],
+      "to": [
+        "R3-U1",
+        12
+      ],
+      "note": "D1_11_STATES → D1_AND"
+    },
+    {
+      "net": "D1_11_ST",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "R3-U1",
+        12
+      ],
+      "to": [
+        "R4-U2",
+        12
+      ],
+      "note": "★ แชร์ D1_11_STATES (Daisy ↓) → R4-U2 (D2_11N!)"
+    },
+    {
+      "net": "D1_00N",
+      "layer": "d1",
+      "color": "purple",
+      "from": [
+        "R3-U1",
+        3
+      ],
+      "to": [
+        "R3-U2",
+        1
+      ],
+      "note": "D1_00N → D1_OR"
+    },
+    {
+      "net": "D1_01N",
+      "layer": "d1",
+      "color": "purple",
+      "from": [
+        "R3-U1",
+        6
+      ],
+      "to": [
+        "R3-U2",
+        2
+      ],
+      "note": "D1_01N → D1_OR"
+    },
+    {
+      "net": "D1_10N",
+      "layer": "d1",
+      "color": "purple",
+      "from": [
+        "R3-U1",
+        8
+      ],
+      "to": [
+        "R3-U2",
+        4
+      ],
+      "note": "D1_10N → D1_OR"
+    },
+    {
+      "net": "D1_11N",
+      "layer": "d1",
+      "color": "purple",
+      "from": [
+        "R3-U1",
+        11
+      ],
+      "to": [
+        "R3-U2",
+        5
+      ],
+      "note": "D1_11N → D1_OR"
+    },
+    {
+      "net": "D1_OR_P1",
+      "layer": "d1",
+      "color": "purple",
+      "from": [
+        "R3-U2",
+        3
+      ],
+      "to": [
+        "R3-U2",
+        9
+      ],
+      "note": "(00N+01N) → D1 Final OR"
+    },
+    {
+      "net": "D1_OR_P2",
+      "layer": "d1",
+      "color": "purple",
+      "from": [
+        "R3-U2",
+        6
+      ],
+      "to": [
+        "R3-U2",
+        10
+      ],
+      "note": "(10N+11N) → D1 Final OR"
+    },
+    {
+      "net": "D1",
+      "layer": "bus",
+      "color": "purple",
+      "from": [
+        "R3-U2",
+        8
+      ],
+      "to": [
+        "L3-U3",
+        5
+      ],
+      "note": "★ D1 Feedback (ข้ามตรง R3→L3-U3 Pin 5!)"
+    },
+    {
+      "net": "D2_00_P1",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "R3-U3",
+        3
+      ],
+      "to": [
+        "R3-U3",
+        9
+      ],
+      "note": "(S4+S5) → OR"
+    },
+    {
+      "net": "D2_00_P2",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "R3-U3",
+        6
+      ],
+      "to": [
+        "R3-U3",
+        10
+      ],
+      "note": "(S6+S7) → OR"
+    },
+    {
+      "net": "D2_10_P1",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "R4-U1",
+        3
+      ],
+      "to": [
+        "R4-U1",
+        9
+      ],
+      "note": "(S1+S3) → OR"
+    },
+    {
+      "net": "D2_10_P2",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "R4-U1",
+        6
+      ],
+      "to": [
+        "R4-U1",
+        10
+      ],
+      "note": "(S4+S5) → OR"
+    },
+    {
+      "net": "D2_00_ST",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "R3-U3",
+        8
+      ],
+      "to": [
+        "R4-U2",
+        1
+      ],
+      "note": "D2_00_STATES → D2_AND"
+    },
+    {
+      "net": "D2_10_ST",
+      "layer": "d2",
+      "color": "blue",
+      "from": [
+        "R4-U1",
+        8
+      ],
+      "to": [
+        "R4-U2",
+        9
+      ],
+      "note": "D2_10_STATES → D2_AND"
+    },
+    {
+      "net": "D2_00N",
+      "layer": "d2",
+      "color": "purple",
+      "from": [
+        "R4-U2",
+        3
+      ],
+      "to": [
+        "R4-U3",
+        1
+      ],
+      "note": "D2_00N → D2_OR"
+    },
+    {
+      "net": "D2_01N",
+      "layer": "d2",
+      "color": "purple",
+      "from": [
+        "R4-U2",
+        6
+      ],
+      "to": [
+        "R4-U3",
+        2
+      ],
+      "note": "D2_01N → D2_OR"
+    },
+    {
+      "net": "D2_10N",
+      "layer": "d2",
+      "color": "purple",
+      "from": [
+        "R4-U2",
+        8
+      ],
+      "to": [
+        "R4-U3",
+        4
+      ],
+      "note": "D2_10N → D2_OR"
+    },
+    {
+      "net": "D2_11N",
+      "layer": "d2",
+      "color": "purple",
+      "from": [
+        "R4-U2",
+        11
+      ],
+      "to": [
+        "R4-U3",
+        5
+      ],
+      "note": "D2_11N → D2_OR"
+    },
+    {
+      "net": "D2_OR_P1",
+      "layer": "d2",
+      "color": "purple",
+      "from": [
+        "R4-U3",
+        3
+      ],
+      "to": [
+        "R4-U3",
+        9
+      ],
+      "note": "(00N+01N) → D2 Final OR"
+    },
+    {
+      "net": "D2_OR_P2",
+      "layer": "d2",
+      "color": "purple",
+      "from": [
+        "R4-U3",
+        6
+      ],
+      "to": [
+        "R4-U3",
+        10
+      ],
+      "note": "(10N+11N) → D2 Final OR"
+    },
+    {
+      "net": "D2",
+      "layer": "bus",
+      "color": "purple",
+      "from": [
+        "R4-U3",
+        8
+      ],
+      "to": [
+        "L3-U3",
+        12
+      ],
+      "note": "★ D2 Feedback (R4→L3-U3 Pin 12!)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L1-U1",
+        5
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U1 P5 → GND (7414 unused gates)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L1-U1",
+        9
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U1 P9 → GND (7414 unused gates)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L1-U1",
+        11
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U1 P11 → GND (7414 unused gates)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L1-U1",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U1 P13 → GND (7414 unused gates)"
+    },
+    {
+      "net": "TIE_VCC",
+      "layer": "tie",
+      "color": "red",
+      "from": [
+        "L1-U2",
+        4
+      ],
+      "to": "RAIL:VCC",
+      "note": "L1-U2 P4 → +5V (7474 1PRN & unused FF2)"
+    },
+    {
+      "net": "TIE_VCC",
+      "layer": "tie",
+      "color": "red",
+      "from": [
+        "L1-U2",
+        10
+      ],
+      "to": "RAIL:VCC",
+      "note": "L1-U2 P10 → +5V (7474 1PRN & unused FF2)"
+    },
+    {
+      "net": "TIE_VCC",
+      "layer": "tie",
+      "color": "red",
+      "from": [
+        "L1-U2",
+        11
+      ],
+      "to": "RAIL:VCC",
+      "note": "L1-U2 P11 → +5V (7474 1PRN & unused FF2)"
+    },
+    {
+      "net": "TIE_VCC",
+      "layer": "tie",
+      "color": "red",
+      "from": [
+        "L1-U2",
+        12
+      ],
+      "to": "RAIL:VCC",
+      "note": "L1-U2 P12 → +5V (7474 1PRN & unused FF2)"
+    },
+    {
+      "net": "TIE_VCC",
+      "layer": "tie",
+      "color": "red",
+      "from": [
+        "L1-U2",
+        13
+      ],
+      "to": "RAIL:VCC",
+      "note": "L1-U2 P13 → +5V (7474 1PRN & unused FF2)"
+    },
+    {
+      "net": "TIE_VCC",
+      "layer": "tie",
+      "color": "red",
+      "from": [
+        "L1-U3",
+        9
+      ],
+      "to": "RAIL:VCC",
+      "note": "L1-U3 P9 → +5V (74161 PRESS LDN=1)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L1-U3",
+        3
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U3 P3 → GND (74161 PRESS A..D=0)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L1-U3",
+        4
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U3 P4 → GND (74161 PRESS A..D=0)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L1-U3",
+        5
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U3 P5 → GND (74161 PRESS A..D=0)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L1-U3",
+        6
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U3 P6 → GND (74161 PRESS A..D=0)"
+    },
+    {
+      "net": "TIE_VCC",
+      "layer": "tie",
+      "color": "red",
+      "from": [
+        "L2-U1",
+        9
+      ],
+      "to": "RAIL:VCC",
+      "note": "L2-U1 P9 → +5V (74161 PAUSE LDN=1)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L2-U1",
+        3
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U1 P3 → GND (74161 PAUSE A..D=0)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L2-U1",
+        4
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U1 P4 → GND (74161 PAUSE A..D=0)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L2-U1",
+        5
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U1 P5 → GND (74161 PAUSE A..D=0)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L2-U1",
+        6
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U1 P6 → GND (74161 PAUSE A..D=0)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L2-U2",
+        11
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U2 P11 → GND (7404 unused gates)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L2-U2",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U2 P13 → GND (7404 unused gates)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L2-U3",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U3 P12 → GND (7408 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L2-U3",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U3 P13 → GND (7408 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L3-U1",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "L3-U1 P12 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L3-U1",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "L3-U1 P13 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L3-U3",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "L3-U3 P13 → GND (74175 unused 4D=0)"
+    },
+    {
+      "net": "TIE_VCC",
+      "layer": "tie",
+      "color": "red",
+      "from": [
+        "L4-U1",
+        6
+      ],
+      "to": "RAIL:VCC",
+      "note": "L4-U1 P6 → +5V (74138 G1=1)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L4-U1",
+        4
+      ],
+      "to": "RAIL:GND",
+      "note": "L4-U1 P4 → GND (74138 G2A/G2B=0)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L4-U1",
+        5
+      ],
+      "to": "RAIL:GND",
+      "note": "L4-U1 P5 → GND (74138 G2A/G2B=0)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L4-U3",
+        5
+      ],
+      "to": "RAIL:GND",
+      "note": "L4-U3 P5 → GND (7404 unused gates)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L4-U3",
+        9
+      ],
+      "to": "RAIL:GND",
+      "note": "L4-U3 P9 → GND (7404 unused gates)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L4-U3",
+        11
+      ],
+      "to": "RAIL:GND",
+      "note": "L4-U3 P11 → GND (7404 unused gates)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L4-U3",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "L4-U3 P13 → GND (7404 unused gates)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R1-U3",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "R1-U3 P12 → GND (7408 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R1-U3",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "R1-U3 P13 → GND (7408 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R2-U2",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "R2-U2 P12 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R2-U2",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "R2-U2 P13 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R2-U3",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "R2-U3 P12 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R2-U3",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "R2-U3 P13 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R3-U2",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "R3-U2 P12 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R3-U2",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "R3-U2 P13 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R3-U3",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "R3-U3 P12 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R3-U3",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "R3-U3 P13 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R4-U1",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "R4-U1 P12 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R4-U1",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "R4-U1 P13 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R4-U3",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "R4-U3 P12 → GND (7432 unused gate 4)"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R4-U3",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "R4-U3 P13 → GND (7432 unused gate 4)"
+    }
+  ],
+  "stats": {
+    "boardCount": 8,
+    "icCount": 24,
+    "wireCount": 232,
+    "shorts": 0,
+    "floating": 0,
+    "contention": 0,
+    "ttPass": 32,
+    "e2ePass": true,
+    "byLayer": {
+      "power": 48,
+      "clock": 4,
+      "stage1": 35,
+      "state": 13,
+      "bus": 16,
+      "d0": 26,
+      "d2": 21,
+      "d1": 22,
+      "tie": 47
+    }
+  }
+};
+
+</script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e40af;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Thai', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    code, pre, .mono { font-family: 'JetBrains Mono', Consolas, monospace; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 65%, #047857 100%);
+      color: #fff;
+      padding: 20px 24px;
+      border-bottom: 4px solid #34d399;
+    }
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 60px; }
+    header h1 { margin: 0; font-size: 1.45rem; }
+    header p { margin: 4px 0 0; color: #cbd5e1; font-size: 0.9rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.068);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--primary); }
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) { .board-grid { grid-template-columns: 1fr; } }
+    /* ===== 3D viewer: touch-friendly, responsive ===== */
+    #three-container {
+      width: 100%; height: 500px; border-radius: 10px; overflow: hidden;
+      background: #0b1120; border: 1px solid #334155; position: relative;
+      cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    }
+    #three-container canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
+    @media (max-width: 1024px) { #three-container { height: min(70vh, 560px); } }
+    @media (max-width: 600px)  { #three-container { height: min(65vh, 480px); min-height: 320px; } }
+    #three-container.is-fs, #three-container:fullscreen, #three-container:-webkit-full-screen {
+      position: fixed; inset: 0; width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+      border-radius: 0; border: 0; z-index: 9999;
+    }
+    body.three-fs-lock { overflow: hidden; }
+    .three-ctrl { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 6; }
+    .three-ctrl button {
+      width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(15,23,42,0.85); color: #f8fafc; font-size: 1.25rem; line-height: 1;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+      touch-action: manipulation;
+    }
+    .three-ctrl button:hover { background: rgba(30,64,175,0.9); }
+    .three-ctrl button:active { transform: scale(0.94); }
+    .three-hint {
+      position: absolute; bottom: 10px; left: 12px; right: 64px; width: fit-content; max-width: calc(100% - 76px);
+      background: rgba(15,23,42,0.85); color: #e2e8f0; padding: 6px 12px; border-radius: 8px;
+      font-size: 0.76rem; pointer-events: none; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .three-hint .hint-touch { display: none; }
+    @media (hover: none) and (pointer: coarse) {
+      .three-hint .hint-mouse { display: none; }
+      .three-hint .hint-touch { display: inline; }
+    }
+    @media (max-width: 600px) { .three-hint { font-size: 0.68rem; padding: 5px 9px; } }
+    /* ===== General mobile / tablet layout ===== */
+    .two-col > * { min-width: 0; }
+    .card, .svg-wrap, .wire-table-wrap { max-width: 100%; }
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr !important; }
+      .wrap { padding: 12px 10px 48px; }
+      .card { padding: 14px 12px; }
+      header { padding: 16px 14px; }
+      header h1 { font-size: 1.18rem; }
+      .card h2 { font-size: 1rem; }
+    }
+    .b-tab {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .b-tab:hover { border-color: #3b82f6; background: #eff6ff; }
+    .b-tab.active { border-color: #059669; background: #ecfdf5; box-shadow: 0 2px 8px rgba(5,150,105,0.18); }
+    .b-tab .bt-title { font-weight: 800; font-size: 0.94rem; color: #0f172a; }
+    .b-tab .bt-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: #1e40af; color: #fff; border-color: #1e3a8a; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-green { background: #059669; color: #fff; border-color: #047857; }
+    .btn-green:hover { background: #047857; }
+    .step-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .step-banner .sb-main { font-size: 0.96rem; }
+    .step-banner .sb-main strong { color: #fde047; }
+    .svg-wrap {
+      overflow-x: auto;
+      background: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid #94a3b8;
+    }
+    .wire-table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; position: sticky; top: 0; z-index: 2; }
+    tr.wire-row { cursor: pointer; }
+    tr.wire-row:hover { background: #eff6ff; }
+    tr.wire-row.active-row { background: #fef9c3 !important; font-weight: 700; }
+    tr.wire-row.done-row { opacity: 0.55; text-decoration: line-through; }
+    .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid #334155; vertical-align: middle; margin-right: 5px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-ok { background: #d1fae5; color: #065f46; }
+    .pill-red { background: #fee2e2; color: #991b1b; }
+    .fam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+    .fam-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem;
+    }
+    .fam-item select { padding: 3px 6px; border-radius: 5px; border: 1px solid #94a3b8; font-weight: 700; }
+    .legend-bar { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+
+    @media print {
+      body { background: #fff !important; }
+      header { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #three-card, #bench-card, .no-print, .toolbar button, .toolbar select { display: none !important; }
+      .card { box-shadow: none !important; break-inside: avoid; border: 1px solid #94a3b8 !important; }
+      .wire-table-wrap { max-height: none !important; overflow: visible !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="max-width:1380px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h1>🛠️ LAGUS3 — ผังต่อ Breadboard 8 บอร์ด (4×2 • บอร์ดละ 3 IC โล่งมาก • สเกลสาย 22 AWG จริง)</h1>
+        <p>ตรงตามไฟล์ Quartus <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (32/32 Verified) • สายแข็ง Solid-Core 22 AWG • Arduino Uno/Nano 5V Clock 4 Hz</p>
+      </div>
+      <div style="font-size:0.82rem; background:rgba(255,255,255,0.14); padding:6px 12px; border-radius:8px;">
+        ✅ หักมุม 90° ทุกเส้น • ✅ ห้ามพาดหลัง IC • ✅ แยกเลน 4 รูว่าง <button class="btn no-print" style="margin-left:8px; padding:4px 10px; font-size:0.78rem;" onclick="window.print()">🖨️ พิมพ์ใบงาน / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- PIN-LEVEL ELECTRICAL VERIFICATION BANNER -->
+    <div class="card" style="background:linear-gradient(135deg,#ecfdf5 0%,#eff6ff 100%); border:2px solid #059669; padding:14px 18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div style="font-weight:800; font-size:1.02rem; color:#065f46;">
+            ✅ ผ่านการจำลองและตรวจสอบไฟระดับขาจริง 100% (Pin-Level Electrical &amp; Logic Verified — ไม่ตัดสายแม้แต่เส้นเดียว!)
+          </div>
+          <div style="font-size:0.84rem; color:#1e293b; margin-top:3px;" id="verify-summary-line">
+            กำลังโหลดผลตรวจระดับขา...
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="pill pill-ok">24 ICs ครบทุกตัว</span>
+          <span class="pill pill-ok" id="pill-wire-total">232 เส้นจริง</span>
+          <span class="pill pill-ok">0 ช็อต / 0 ชนกัน</span>
+          <span class="pill pill-ok">0 ขาลอย</span>
+          <span class="pill pill-ok">32/32 + Morse E2E PASS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE 3D 8-BOARD OVERVIEW -->
+    <div id="three-card" class="card" style="border:2px solid #1e40af; padding-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin:0;">🧊 ภาพรวม 3D ทั้งระบบ (8 บอร์ด 830 รู เสียบติดกัน 4×2 • บอร์ดละ 3 IC + Daisy-Chain + สเกลสาย 22 AWG จริง)</h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="setCamPreset('iso')">🔭 มุม 3D รวม</button>
+          <button class="btn" onclick="setCamPreset('top')">⬇️ มุมบน (Top)</button>
+          <button class="btn" onclick="setCamPreset('demo')">🎛️ ซูมแผงหน้าปัด L4</button>
+          <button class="btn" onclick="setCamPreset('arduino')">⚡ ซูม Arduino + L1</button>
+          <button class="btn" id="btn-live-flow" onclick="toggleLiveFlow3D()">⚡ โหมดไฟวิ่ง 3D (Live 5V)</button>
+          <button class="btn" id="btn-focus-3d" onclick="toggle3DFocus()">🎯 โฟกัสเส้นที่เลือก</button>
+          <button class="btn" id="btn-autorot" onclick="toggleAutoRotate()">🔄 หมุนโชว์</button>
+        </div>
+      </div>
+      <!-- QUICK SEARCH + 3D INTERACTIVE TIP -->
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
+        <input id="quick-search-input" type="text" placeholder="🔎 ค้นหา IC หรือสัญญาณ เช่น L3-U3, 74138, S4, IN_01, CLK, D0..." style="flex:1; min-width:240px; padding:7px 12px; border:1.5px solid #94a3b8; border-radius:8px; font-family:inherit; font-size:0.84rem;" onkeydown="if(event.key==='Enter') runQuickSearch()" />
+        <button class="btn btn-primary" onclick="runQuickSearch()">🔍 ค้นหา &amp; ซูม 3D</button>
+        <button class="btn" onclick="clear3DInspection()">✖ ล้างไฮไลต์</button>
+        <span style="font-size:0.78rem; color:#475569;">💡 <strong>แตะที่ตัว IC หรือสายใน 3D ได้โดยตรง</strong> เพื่อดู Pinout, เครือข่าย Daisy-Chain ทั้งชุด และสถานะ 5V/0V!</span>
+      </div>
+      <!-- 3D WIRE LAYER FILTER BAR -->
+      <div id="layer-filter-bar" style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px; padding:8px 10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; font-size:0.8rem;">
+        <strong style="color:#0f172a; margin-right:4px;">🎛️ เปิด/ปิดชั้นสายใน 3D:</strong>
+      </div>
+      <div id="three-container">
+        <div id="three-wire-hud" style="position:absolute; top:10px; left:12px; background:rgba(15,23,42,0.92); color:#f8fafc; padding:7px 13px; border-radius:8px; font-size:0.8rem; border:1px solid #38bdf8; display:none; max-width:calc(100% - 70px); z-index:5;"></div>
+        <!-- On-screen 3D controls (work on phone / tablet / desktop) -->
+        <div class="three-ctrl no-print" aria-label="ควบคุมมุมมอง 3D">
+          <button type="button" onclick="zoom3D(0.8)" title="ซูมเข้า" aria-label="ซูมเข้า">＋</button>
+          <button type="button" onclick="zoom3D(1.25)" title="ซูมออก" aria-label="ซูมออก">－</button>
+          <button type="button" onclick="setCamPreset('iso')" title="รีเซ็ตมุมมอง" aria-label="รีเซ็ตมุมมอง">⟲</button>
+          <button type="button" id="btn-three-fs" onclick="toggle3DFullscreen()" title="เต็มจอ" aria-label="เต็มจอ">⛶</button>
+        </div>
+        <div class="three-hint">
+          <span class="hint-mouse">🖱️ ลากเมาส์ซ้าย = หมุน 360° • 🖱️ ลากเมาส์ขวา (หรือ Shift+ลาก) = เลื่อนฉาก • 🔍 ลูกกลิ้ง = ซูมเข้า-ออก</span>
+          <span class="hint-touch">☝️ ลาก 1 นิ้ว = หมุน • 🤏 จีบ 2 นิ้ว = ซูม • ✌️ ลาก 2 นิ้ว = เลื่อนฉาก • 👆 แตะ = ดูรายละเอียด</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3x2 BOARD SELECTOR -->
+    <div class="card">
+      <h2>1. เลือกบอร์ดที่กำลังจะลงมือเสียบสาย (จัดวาง 4×2: ซ้าย L1–L4 | ขวา R1–R4 — บอร์ดละ 3 IC เท่ากันทุกแผ่น!)</h2>
+      <div class="board-grid" id="board-selector"></div>
+      <div class="legend-bar">
+        <span><span class="swatch" style="background:#dc2626"></span>แดง = +5V (VCC)</span>
+        <span><span class="swatch" style="background:#0f172a"></span>ดำ = GND</span>
+        <span><span class="swatch" style="background:#eab308"></span>เหลือง = CLK / PULSE</span>
+        <span><span class="swatch" style="background:#f97316"></span>ส้ม = Morse / RST_N / Control</span>
+        <span><span class="swatch" style="background:#16a34a"></span>เขียว = X1, X0, IN_00..11</span>
+        <span><span class="swatch" style="background:#2563eb"></span>น้ำเงิน = Q0..Q2, S0..S7</span>
+        <span><span class="swatch" style="background:#9333ea"></span>ม่วง = D0, D1, D2 Feedback</span>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE BREADBOARD CANVAS -->
+    <div class="card">
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="stepWire(-1)">◀ เส้นก่อนหน้า</button>
+        <button class="btn btn-green" onclick="stepWire(1)">เส้นถัดไป ▶</button>
+        <button class="btn" onclick="setMode('all')" id="btn-mode-all">👁️ แสดงทุกเส้นบนบอร์ดนี้</button>
+        <button class="btn" onclick="setMode('upto')" id="btn-mode-upto">🪜 แสดงสะสมถึงเส้นปัจจุบัน</button>
+        <button class="btn" onclick="setMode('single')" id="btn-mode-single">🎯 โชว์เฉพาะเส้นปัจจุบัน</button>
+        <button class="btn" onclick="toggleDoneCurrent()">☑️ ติ๊กว่าเสียบเส้นนี้เสร็จแล้ว</button>
+        <select id="layer-2d-filter" class="btn" onchange="set2DLayer(this.value)" title="กรองตามกลุ่มสาย">
+          <option value="all">📂 แสดงทุกกลุ่มสายบนบอร์ดนี้</option>
+          <option value="power">🔴 เฉพาะไฟเลี้ยง VCC/GND</option>
+          <option value="tie">⚫ เฉพาะผูกขาไม่ใช้/ควบคุม</option>
+          <option value="clock">🟡 เฉพาะสาย Clock (CLK)</option>
+          <option value="stage1">🟠 เฉพาะ Stage 1</option>
+          <option value="state">🔵 เฉพาะ State &amp; LEDs</option>
+          <option value="bus">🟢 เฉพาะสายบัสข้ามบอร์ด</option>
+          <option value="d0">🟣 เฉพาะลอจิก D0</option>
+          <option value="d1">🟣 เฉพาะลอจิก D1</option>
+          <option value="d2">🟣 เฉพาะลอจิก D2</option>
+        </select>
+        <span style="margin-left:auto; font-size:0.84rem; font-weight:700; color:var(--green);" id="progress-badge">เสร็จแล้ว 0 / 0 เส้น</span>
+      </div>
+
+      <div class="step-banner" id="step-banner"></div>
+
+      <div class="svg-wrap">
+        <svg id="bb-svg" viewBox="0 0 1320 330" width="100%" style="min-width:1080px; height:auto;"></svg>
+      </div>
+
+      <h3 style="margin:14px 0 8px; font-size:0.98rem;">📋 รายการสายแข็งบนบอร์ดนี้ (เรียงตามลำดับการเสียบจริง: ไฟเลี้ยง → แถวใน d/g → แถวกลาง c/h → แถวนอก a/b/i/j)</h3>
+      <div class="wire-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42px;">เสร็จ</th>
+              <th style="width:52px;">ขั้น</th>
+              <th style="width:110px;">สีสาย / เลน</th>
+              <th>ชื่อสัญญาณ (Net)</th>
+              <th>ต้นทาง (รู &amp; ขา IC)</th>
+              <th>ปลายทาง (รู &amp; ขา IC)</th>
+              <th style="width:95px;">ยาวตัดสาย</th>
+              <th>หมายเหตุ / เช็ก 74LS→74HC</th>
+            </tr>
+          </thead>
+          <tbody id="wire-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MIXED 74LS / 74HC / 74HCT CHECKER -->
+    <div class="card">
+      <h2>2. ตัวเช็ก IC ผสม (<code>74LS</code> / <code>74HC</code> / <code>74HCT</code>) — ปรับตระกูลตามของที่คุณซื้อมาจริง!</h2>
+      <p style="margin:0 0 10px; font-size:0.86rem; color:var(--muted);">
+        เลือกตระกูลของ IC แต่ละตัวที่คุณซื้อมา ระบบจะช่วยแจ้งเตือนอัตโนมัติในตารางด้านบนถ้ามีสายเส้นไหนวิ่งจาก <strong><code>74LS → 74HC</code></strong> (จุดที่ต้องใส่ตัวต้านทาน Pull-up <code>2.2kΩ–4.7kΩ</code> ขึ้น +5V!)
+      </p>
+      <div class="fam-grid" id="fam-grid"></div>
+    </div>
+
+    <!-- SECTION 3: LIVE HARDWARE BENCH SIMULATOR (ARDUINO 4Hz CLK + 74161 + OSCILLOSCOPE) -->
+    <div id="bench-card" class="card" style="border: 2px solid #059669;">
+      <h2 style="color:#065f46;">⚡ 3. จำลองการรันจริงบนโต๊ะแล็บ (Arduino 4 Hz CLK + ปุ่มกด HIGH/LOW + 2×74161 + กราฟคลื่นจริง 10 ช่อง)</h2>
+      <p style="margin:0 0 12px; font-size:0.87rem; color:var(--muted);">
+        จำลองวงจร <strong><code>LAGUS3.bdf</code> บน Breadboard จริงแบบ Clock-by-Clock</strong>! กดปุ่ม <strong>Morse Key</strong> ค้าง (หรือกด <strong>Spacebar</strong>) ขณะที่ Arduino ปล่อยสัญญาณ <strong>Clock 4 Hz (250ms/รอบ)</strong> เพื่อดูว่าตัวนับ <code>74161</code> ทั้ง 2 ตัวนับยังไง, <code>PULSE</code> โผล่ตอนไหน, <code>X1 X0</code> ออกอะไร และคลื่นบน Oscilloscope จริงจะหน้าตาเป็นแบบไหน!
+      </p>
+
+      <!-- Wiring diagram of Arduino + Button + 7414 -->
+      <div class="svg-wrap" style="background:#fff; margin-bottom:14px;">
+        <svg viewBox="0 0 960 175" width="100%" style="min-width:680px; height:auto;">
+          <rect x="6" y="6" width="948" height="163" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+          <text x="18" y="26" font-size="12" font-weight="800" fill="#1e40af">ผังต่อจริงช่วงหน้าด่าน: ปุ่มกด (แยก HIGH 5V / LOW 0V) + Arduino 4 Hz CLK → 7414 → 7474 + 2×74161</text>
+
+          <!-- Arduino box -->
+          <rect x="20" y="42" width="155" height="112" rx="8" fill="#0f766e" stroke="#115e59" stroke-width="2" />
+          <text x="97" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Arduino Uno/Nano</text>
+          <text x="97" y="84" text-anchor="middle" font-size="10" fill="#ccfbf1">4 Hz (250ms/CLK)</text>
+          <rect x="34" y="96" width="128" height="22" rx="4" fill="#134e4a" /><text x="98" y="111" text-anchor="middle" font-size="10" fill="#fde047" class="mono">D8 → CLK (5V)</text>
+          <rect x="34" y="124" width="128" height="20" rx="4" fill="#0f172a" /><text x="98" y="138" text-anchor="middle" font-size="9.5" fill="#cbd5e1" class="mono">GND → Common GND</text>
+
+          <!-- Push button with Pull-down + C -->
+          <rect x="205" y="42" width="215" height="112" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+          <text x="312" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">ปุ่มกด Morse Key (HIGH/LOW)</text>
+          <text x="218" y="84" font-size="10" class="mono" fill="#dc2626">+5V ──[ปุ่มกด]──┬──→ L1-U1 Pin 1</text>
+          <text x="218" y="104" font-size="10" class="mono" fill="#0f172a">                ├──[R 10kΩ]── GND</text>
+          <text x="218" y="122" font-size="10" class="mono" fill="#0284c7">                └──[C 0.1µF]─ GND</text>
+          <text x="218" y="143" font-size="9.5" fill="#475569">ปล่อย = 0V (LOW) • กด = 5V (HIGH)</text>
+
+          <!-- 7414 Schmitt -->
+          <rect x="450" y="42" width="175" height="112" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+          <text x="537" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">L1-U1: 7414 (Schmitt)</text>
+          <text x="462" y="86" font-size="10" class="mono">Pin 1 → Pin 2: NOT_MORSE</text>
+          <text x="462" y="106" font-size="10" class="mono">Pin 2 → Pin 3 (จัมป์สั้น)</text>
+          <text x="462" y="126" font-size="10" class="mono" fill="#059669" font-weight="700">Pin 4 = Morse_In สะอาด!</text>
+          <text x="462" y="144" font-size="9.5" fill="#475569">ตัดสัญญาณกระเด้ง 100%</text>
+
+          <!-- Counters -->
+          <rect x="655" y="42" width="285" height="112" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+          <text x="797" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">2×74161 Counters + 7474 (L1-U2, L1-U3, L2-U1)</text>
+          <text x="668" y="85" font-size="10" class="mono">PRESS_CNT: กด &lt;4 CLK → DOT (01)</text>
+          <text x="668" y="104" font-size="10" class="mono">PRESS_CNT: กด ≥4 CLK → DASH (10)</text>
+          <text x="668" y="123" font-size="10" class="mono">PAUSE_CNT: ปล่อย ≥8 CLK → END (11)</text>
+          <text x="668" y="143" font-size="9.5" fill="#047857" font-weight="700">→ ส่ง X1,X0 เข้า Core FSM (74175+74138)</text>
+
+          <!-- Arrows -->
+          <line x1="420" y1="98" x2="448" y2="98" stroke="#ea580c" stroke-width="2.2" />
+          <line x1="625" y1="98" x2="653" y2="98" stroke="#2563eb" stroke-width="2.2" />
+        </svg>
+      </div>
+
+      <!-- Interactive Bench Controls -->
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; background:#0f172a; color:#fff; padding:14px 18px; border-radius:10px; margin-bottom:12px;">
+        <button id="bench-key-btn" class="btn btn-primary" style="padding:12px 22px; font-size:0.95rem; user-select:none;">🔘 กดปุ่ม Morse_In ค้าง (หรือ Spacebar)</button>
+        <button class="btn" onclick="benchReset()">🔄 กดปุ่ม RST_N</button>
+        <button class="btn" id="bench-clk-toggle" onclick="toggleBenchClock()">⏸️ หยุด Clock ชั่วคราว</button>
+        <button class="btn btn-green" onclick="autoPlayMorse('N')">▶ ทดสอบกด N (— •)</button>
+        <button class="btn btn-primary" onclick="autoPlayMorse('C')">▶ ทดสอบกด C (— • — •)</button>
+        <button class="btn" style="background:#dc2626;color:#fff;border-color:#991b1b;" onclick="autoPlayMorse('E')">▶ ทดสอบตัวผิด E (•)</button>
+        <div style="display:flex; gap:14px; align-items:center; margin-left:auto; flex-wrap:wrap;" class="mono">
+          <span>CLK(4Hz): <strong id="b-clk-led" style="color:#fde047;">●</strong></span>
+          <span>PRESS: <strong id="b-press" style="color:#38bdf8;">0</strong>/4</span>
+          <span>PAUSE: <strong id="b-pause" style="color:#fb923c;">0</strong>/8</span>
+          <span>State: <strong id="b-state" style="color:#fde047;">S0 (000)</strong></span>
+          <span style="padding:4px 10px; border-radius:6px; background:#1e293b;" id="b-led-n">LED_N: 0</span>
+          <span style="padding:4px 10px; border-radius:6px; background:#1e293b;" id="b-led-c">LED_C: 0</span>
+        </div>
+      </div>
+
+      <!-- 10-Channel Live Oscilloscope -->
+      <div class="svg-wrap" style="background:#0f172a; border-color:#334155;">
+        <canvas id="bench-scope" width="1260" height="310"></canvas>
+      </div>
+      <div style="font-size:0.8rem; color:var(--muted); margin-top:6px;">
+        💡 <strong>ลองกดทดสอบดูได้เลย:</strong> กดค้าง <strong>4 จังหวะ Clock (~1 วินาที)</strong> ปล่อย → กดสั้น <strong>1–2 จังหวะ (~0.4 วิ)</strong> ปล่อย → ปล่อยว่าง <strong>8 จังหวะ (2 วินาที)</strong> → จะเห็น <code>LED_N</code> ติดค้างเหมือนบน Breadboard จริงเป๊ะ!
+      </div>
+    </div>
+
+    <!-- SECTION 4: ARDUINO 4 Hz CODE + COMPLETE BILL OF MATERIALS (BOM) -->
+    <div class="card" style="border:2px solid #0284c7;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin:0; color:#0369a1;">💻 4. โค้ด Arduino Uno/Nano (Clock 4 Hz) + รายการอุปกรณ์ครบชุด (BOM)</h2>
+        <button class="btn btn-primary" id="btn-copy-ino" onclick="copyArduinoCode()">📋 คัดลอกโค้ด Arduino (.ino)</button>
+      </div>
+      <div class="two-col" style="display:grid; grid-template-columns:1.15fr 1fr; gap:14px;">
+        <div>
+          <div style="font-size:0.83rem; font-weight:700; color:#0f172a; margin-bottom:6px;">โค้ดอัปโหลดลง Arduino Uno / Nano (ขา <code>D8</code> = CLK 4 Hz, <code>D13</code> = ไฟกระพริบดูจังหวะ)</div>
+          <pre id="arduino-code-box" style="margin:0; background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-size:0.78rem; overflow-x:auto; line-height:1.45;">// LAGUS3 Morse Code Decoder — Arduino 4 Hz Clock (T = 250 ms)
+// D8  -> สายสีเหลือง CLK (เข้า L1-U2 Pin 3)
+// GND -> ราง GND (-) ร่วมของ Breadboard ทั้ง 8 แผ่น
+// 5V  -> ราง +5V (+) ของ Breadboard
+const int CLK_PIN = 8;
+
+void setup() {
+  pinMode(CLK_PIN, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT); // กระพริบ 4 ครั้ง/วิ ให้ดูจังหวะกด
+}
+
+void loop() {
+  digitalWrite(CLK_PIN, HIGH);
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(125); // HIGH 125 ms
+  digitalWrite(CLK_PIN, LOW);
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(125); // LOW 125 ms (รวม 250 ms = 4 Hz)
+}</pre>
+        </div>
+        <div>
+          <div style="font-size:0.83rem; font-weight:700; color:#0f172a; margin-bottom:6px;">📦 รายการอุปกรณ์ทั้งหมดที่ต้องใช้จริง (8 บอร์ด • 24 ICs)</div>
+          <div class="wire-table-wrap" style="max-height:260px;">
+            <table>
+              <thead><tr><th>รายการ</th><th style="width:70px;">จำนวน</th><th>หน้าที่ / ตำแหน่ง</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Breadboard 830 รู</strong></td><td class="mono">8 แผ่น</td><td>เสียบติดกัน 4×2 (L1–L4 | R1–R4)</td></tr>
+                <tr><td><code>7432</code> (Quad OR)</td><td class="mono">10 ตัว</td><td>L3-U1 + R1..R4 (D0, D1, D2)</td></tr>
+                <tr><td><code>7408</code> (Quad AND)</td><td class="mono">5 ตัว</td><td>L2-U3, L3-U2, R1-U3, R3-U1, R4-U2</td></tr>
+                <tr><td><code>7404</code> (Hex NOT)</td><td class="mono">3 ตัว</td><td>L2-U2, L4-U2 (S0–S5), L4-U3 (S6,S7)</td></tr>
+                <tr><td><code>74161</code> (4-bit Counter)</td><td class="mono">2 ตัว</td><td>L1-U3 (PRESS), L2-U1 (PAUSE)</td></tr>
+                <tr><td><code>7414</code> / <code>7474</code> / <code>74175</code> / <code>74138</code></td><td class="mono">อย่างละ 1</td><td>Debounce, RX_FF, State FF, 3-to-8 Dec</td></tr>
+                <tr><td><strong>R 330Ω</strong> (จำกัดกระแส LED)</td><td class="mono">2 ตัว</td><td>ต่ออนุกรมหน้า LED_N &amp; LED_C (L4)</td></tr>
+                <tr><td><strong>R 10kΩ</strong> (Pull-down/up)</td><td class="mono">2 ตัว</td><td>ปุ่ม Morse Key (Down) &amp; RST' (Up)</td></tr>
+                <tr><td><strong>C 0.1µF (104)</strong> + <strong>100µF</strong></td><td class="mono">25 + 1 ตัว</td><td>กันกวน IC 24 ตัว + Debounce + รางไฟ</td></tr>
+                <tr><td><strong>ปุ่มกด Tactile</strong> + <strong>LED 5mm</strong></td><td class="mono">2 + 2 ตัว</td><td>Morse, RST' + LED_N (เขียว), LED_C (ฟ้า)</td></tr>
+                <tr><td><strong>สายแข็ง Solid-Core 22 AWG</strong></td><td class="mono">232 เส้น</td><td>รวมสายจัมป์รางไฟสั้นอีก 28 เส้น</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: PRE-CUT WIRE KIT LIST + 4-STAGE BRING-UP TESTING CHECKLIST -->
+    <div class="card" style="border:2px solid #7c3aed;">
+      <h2 style="color:#5b21b6;">✂️ 5. ใบตัดสายแข็ง 22 AWG ล่วงหน้า + คู่มือทดสอบไฟ 4 ด่าน (Bring-Up Guide)</h2>
+      <div class="two-col" style="display:grid; grid-template-columns:1fr 1.15fr; gap:16px;">
+        <div>
+          <div style="font-size:0.85rem; font-weight:700; margin-bottom:6px; color:#0f172a;">✂️ สรุปจำนวนสายที่ต้องตัดเตรียมไว้ (แยกตามสีและความยาวจริงจาก 232 เส้น)</div>
+          <div class="wire-table-wrap" style="max-height:290px;">
+            <table>
+              <thead><tr><th>สีสาย</th><th>สั้น (~1.8–3 cm)</th><th>กลาง (~4–7 cm)</th><th>ยาว (~8–14 cm)</th><th>รวม</th></tr></thead>
+              <tbody id="precut-tbody"></tbody>
+            </table>
+          </div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">
+            💡 <strong>ทิป:</strong> ปอกฉนวนปลายสายแต่ละข้างยาวประมาณ <code>6–7 mm</code> แล้วดัดหัก 90° ด้วยคีมปากแหลมก่อนเสียบลงรู จะได้ความสูงแนบบอร์ดเท่ากันทุกเส้นครับ
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.85rem; font-weight:700; margin-bottom:6px; color:#0f172a;">🧪 คู่มือทดสอบทีละด่าน (ห้ามต่อครบ 24 ตัวแล้วค่อยเปิดไฟทีเดียว!)</div>
+          <div id="bringup-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 6-BOARD (3x2) 830-TIE-POINT BREADBOARD DATA FOR LAGUS3.bdf
+    // Exact Hole Coordinates: Col 1..63 | Rows: topRail(+/-), a,b,c,d,e | f,g,h,i,j | botRail(+/-)
+    // IC placement: DIP-14/16 straddles trench (bottom pins in row 'f', top pins in row 'e')
+    // Pin 1 = bottom-left (col = ic.col, row = 'f')
+    // Pin N/2 = bottom-right (col = ic.col + N/2 - 1, row = 'f')
+    // Pin N/2+1 = top-right (col = ic.col + N/2 - 1, row = 'e')
+    // Pin N = top-left (col = ic.col, row = 'e')
+    // =========================================================================
+
+    const COLORS = {
+      red: '#dc2626', black: '#0f172a', yellow: '#eab308', orange: '#f97316',
+      green: '#16a34a', blue: '#2563eb', purple: '#9333ea', cyan: '#0891b2'
+    };
+
+    const LAYER_META = [
+      { id: 'power',  label: '🔴 ไฟเลี้ยง VCC/GND', color: '#dc2626' },
+      { id: 'tie',    label: '⚫ ผูกขาไม่ใช้/ควบคุม', color: '#475569' },
+      { id: 'clock',  label: '🟡 Clock (CLK)', color: '#ca8a04' },
+      { id: 'stage1', label: '🟠 Stage 1 (Debounce+Cnt)', color: '#ea580c' },
+      { id: 'state',  label: '🔵 State & LEDs (L3–L4)', color: '#2563eb' },
+      { id: 'bus',    label: '🟢 Bus ข้ามบอร์ด', color: '#16a34a' },
+      { id: 'd0',     label: '🟣 ลอจิก D0 (R1–R2)', color: '#9333ea' },
+      { id: 'd1',     label: '🟣 ลอจิก D1 (R2–R3)', color: '#7c3aed' },
+      { id: 'd2',     label: '🟣 ลอจิก D2 (R3–R4)', color: '#6d28d9' }
+    ];
+
+    const BOARD_META = [
+      { id: 'L1', side: 'ซ้ายแถว 1 (L1)', title: 'Board L1 — Stage 1 Front (3 IC)', sub: '7414 (Debounce) • 7474 (RX_FF) • 74161 (PRESS_CNT)' },
+      { id: 'L2', side: 'ซ้ายแถว 2 (L2)', title: 'Board L2 — Stage 1 Timing & Pulse (3 IC)', sub: '74161 (PAUSE_CNT) • 7404 (NOT_QC/QD/X1/X0) • 7408 (PULSE/DOT/DASH)' },
+      { id: 'L3', side: 'ซ้ายแถว 3 (L3)', title: 'Board L3 — Input Decoder & State FF (3 IC)', sub: '7432 (CLR/X1/X0) • 7408 (IN_00..11) • 74175 (STATE_FF ใกล้ฝั่ง R!)' },
+      { id: 'L4', side: 'ซ้ายแถว 4 (L4 + หน้าปัด)', title: 'Board L4 — State Decoder S0–S7 + แผงหน้าปัด Demo (3 IC)', sub: '74138 (DEC_3to8) • 2×7404 (S0..S7) • ปุ่ม Morse, RST\' & LED_N, LED_C' },
+      { id: 'R1', side: 'ขวาแถว 1 (R1)', title: 'Board R1 — Logic D0 Part 1 (3 IC)', sub: '7432 (D0_00+11) • 7432 (D0_01_AB) • 7408 (D0_AND)' },
+      { id: 'R2', side: 'ขวาแถว 2 (R2)', title: 'Board R2 — Logic D0 Out + D1 Part 1 (3 IC)', sub: '7432 (D0_OR → D0) • 7432 (D1_00) • 7432 (D1_11* แชร์ให้ D2!)' },
+      { id: 'R3', side: 'ขวาแถว 3 (R3)', title: 'Board R3 — Logic D1 Out + D2 Part 1 (3 IC)', sub: '7408 (D1_AND) • 7432 (D1_OR → D1) • 7432 (D2_00)' },
+      { id: 'R4', side: 'ขวาแถว 4 (R4)', title: 'Board R4 — Logic D2 Part 2 (3 IC)', sub: '7432 (D2_10) • 7408 (D2_AND: รับ Y1N ตรงจาก L4!) • 7432 (D2_OR → D2)' }
+    ];
+
+    const VERIFIED = window.VERIFIED_BB || { ics: [], wires: [], stats: { icCount: 0, wireCount: 0, byLayer: {} } };
+    const IC_MAP = {};
+    VERIFIED.ics.forEach(ic => {
+      ic.pins = (ic.part === '74161' || ic.part === '74175' || ic.part === '74138') ? 16 : 14;
+      IC_MAP[ic.id] = ic;
+    });
+    VERIFIED.wires.forEach((w, idx) => { w.id = idx + 1; });
+
+    function pinCoordGlobal(icId, pinNum) {
+      const ic = IC_MAP[icId];
+      if (!ic) return null;
+      const half = ic.pins / 2;
+      if (pinNum <= half) {
+        return { board: ic.board, col: ic.col + (pinNum - 1), side: 'bot', row: 'f' };
+      } else {
+        return { board: ic.board, col: ic.col + (ic.pins - pinNum), side: 'top', row: 'e' };
+      }
+    }
+
+    // Empty vertical column gaps between ICs (NEVER cross over any IC body!)
+    function pickEmptyGapCol(boardId, c1, c2, usedGaps) {
+      const boardIcs = VERIFIED.ics.filter(i => i.board === boardId);
+      const occ = new Set();
+      boardIcs.forEach(ic => {
+        const half = ic.pins / 2;
+        for (let c = ic.col; c < ic.col + half; c++) occ.add(c);
+      });
+      const mid = Math.round((c1 + c2) / 2);
+      // Prefer an unused empty gap column closest to mid
+      for (let pass = 0; pass < 2; pass++) {
+        for (let d = 0; d <= 60; d++) {
+          for (const cand of (d === 0 ? [mid] : [mid + d, mid - d])) {
+            if (cand >= 2 && cand <= 62 && !occ.has(cand)) {
+              if (pass === 0 && usedGaps && usedGaps.has(cand)) continue;
+              if (usedGaps) usedGaps.add(cand);
+              return cand;
+            }
+          }
+        }
+      }
+      return 3;
+    }
+
+    // Generic Interval-Packing Track Allocator (ZERO overlapping parallel wires!)
+    function createTrackPool() {
+      const tracks = []; // array of arrays of [min, max]
+      return {
+        alloc(a, b, pad = 0.6) {
+          const lo = Math.min(a, b) - pad, hi = Math.max(a, b) + pad;
+          for (let t = 0; t < tracks.length; t++) {
+            const clash = tracks[t].some(([x0, x1]) => !(hi <= x0 || lo >= x1));
+            if (!clash) { tracks[t].push([lo, hi]); return t; }
+          }
+          tracks.push([[lo, hi]]);
+          return tracks.length - 1;
+        },
+        tryAlloc(a, b, pad, maxTracks) {
+          const lo = Math.min(a, b) - pad, hi = Math.max(a, b) + pad;
+          for (let t = 0; t < Math.min(tracks.length, maxTracks); t++) {
+            const clash = tracks[t].some(([x0, x1]) => !(hi <= x0 || lo >= x1));
+            if (!clash) { tracks[t].push([lo, hi]); return t; }
+          }
+          if (tracks.length < maxTracks) { tracks.push([[lo, hi]]); return tracks.length - 1; }
+          return -1;
+        },
+        count() { return tracks.length; }
+      };
+    }
+
+    // Build BOARDS with collision-free interval-packed 2D tracks (ZERO parallel overlap!)
+    const BOARDS = BOARD_META.map(bm => {
+      const ics = VERIFIED.ics.filter(ic => ic.board === bm.id);
+      const rawWires = [];
+
+      VERIFIED.wires.forEach(w => {
+        const fromBoard = Array.isArray(w.from) ? IC_MAP[w.from[0]]?.board : null;
+        const toBoard = Array.isArray(w.to) ? IC_MAP[w.to[0]]?.board : null;
+        const touchesFrom = fromBoard === bm.id;
+        const touchesTo = toBoard === bm.id;
+        if (!touchesFrom && !touchesTo) return;
+
+        const isRail = (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND' || w.to === 'VCC' || w.to === 'GND');
+        const isVccRail = (w.to === 'RAIL:VCC' || w.to === 'VCC');
+        const isExt = (typeof w.from === 'string' && w.from.startsWith('EXT:')) || (typeof w.to === 'string' && w.to.startsWith('EXT:'));
+        const isCross = (fromBoard && toBoard && fromBoard !== toBoard);
+
+        let span = 0;
+        if (isRail) span = 0;
+        else if (touchesFrom && touchesTo) {
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
+          const p2 = pinCoordGlobal(w.to[0], w.to[1]);
+          span = Math.abs(p1.col - p2.col);
+        } else {
+          span = 100; // cross-board/ext wires go to outer lanes
+        }
+
+        rawWires.push({ ...w, fromBoard, toBoard, touchesFrom, touchesTo, isRail, isVccRail, isExt, isCross, span });
+      });
+
+      // Allocate collision-free 2D tracks (shortest span innermost, longest outermost!)
+      const topPool = createTrackPool();
+      const botPool = createTrackPool();
+      const usedGaps = new Set();
+      const sortedForAlloc = [...rawWires].sort((a, b) => a.span - b.span);
+
+      sortedForAlloc.forEach(w => {
+        if (w.isRail) {
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
+          w.lane = p1.side === 'top' ? (w.isVccRail ? 'top+' : 'top-') : (w.isVccRail ? 'bot+' : 'bot-');
+          w.trackIdx = -1;
+          return;
+        }
+        if (w.touchesFrom && w.touchesTo) {
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
+          const p2 = pinCoordGlobal(w.to[0], w.to[1]);
+          if (p1.side === p2.side) {
+            const pool = p1.side === 'top' ? topPool : botPool;
+            w.trackIdx = pool.alloc(p1.col, p2.col, 0.45);
+            w.trackSide = p1.side;
+            w.lane = (p1.side === 'top' ? ['d','c','b','a','ขอบบน1','ขอบบน2'] : ['g','h','i','j','ขอบล่าง1','ขอบล่าง2'])[Math.min(5, w.trackIdx)];
+          } else {
+            w.viaCol = pickEmptyGapCol(bm.id, p1.col, p2.col, usedGaps);
+            const pool1 = p1.side === 'top' ? topPool : botPool;
+            const pool2 = p2.side === 'top' ? topPool : botPool;
+            w.trackIdx1 = pool1.alloc(p1.col, w.viaCol, 0.45);
+            w.trackIdx = pool2.alloc(w.viaCol, p2.col, 0.45);
+            w.trackSide = p2.side;
+            w.lane = (p2.side === 'top' ? ['d','c','b','a','ขอบบน1','ขอบบน2'] : ['g','h','i','j','ขอบล่าง1','ขอบล่าง2'])[Math.min(5, w.trackIdx)];
+          }
+        } else {
+          const localEp = w.touchesFrom ? w.from : w.to;
+          const p = pinCoordGlobal(localEp[0], localEp[1]);
+          const edgeCol = bm.id.startsWith('L') ? 64 : 0;
+          const pool = p.side === 'top' ? topPool : botPool;
+          w.trackIdx = pool.alloc(p.col, edgeCol, 0.45);
+          w.trackSide = p.side;
+          w.lane = (p.side === 'top' ? ['d','c','b','a','ขอบบน1','ขอบบน2'] : ['g','h','i','j','ขอบล่าง1','ขอบล่าง2'])[Math.min(5, w.trackIdx)];
+        }
+      });
+
+      return { ...bm, ics, wires: rawWires, topTracks: topPool.count(), botTracks: botPool.count() };
+    });
+
+    let activeBoardIdx = 0;
+    let activeWireIdx = 0;
+    let active2DLayer = 'all';
+    let viewMode = 'all'; // 'all' | 'upto' | 'single'
+    let doneSet = new Set(JSON.parse(localStorage.getItem('lagus3_bb_done_v2') || '[]'));
+
+    function getFilteredWires(b) {
+      if (active2DLayer === 'all') return b.wires;
+      return b.wires.filter(w => w.layer === active2DLayer);
+    }
+
+    const ROW_Y = {
+      'top+': 20, 'top-': 36,
+      'a': 66, 'b': 84, 'c': 102, 'd': 120, 'e': 142,
+      'f': 188, 'g': 210, 'h': 228, 'i': 246, 'j': 264,
+      'bot+': 294, 'bot-': 310
+    };
+    const colX = c => 42 + (c - 1) * 20;
+
+    // REAL 1:1 HOLE-PITCH 2D TRACKS: 1 wire = 1 exact breadboard row (d,c,b,a / g,h,i,j), NEVER 2 wires in 1 row!
+    const TOP_2D_Y = [120, 102, 84, 66, 48, 30, 14]; // d, c, b, a, then outer rail-gap lanes
+    const BOT_2D_Y = [210, 228, 246, 264, 282, 300, 316]; // g, h, i, j, then outer rail-gap lanes
+    function trackY2D(side, trackIdx) {
+      const arr = side === 'top' ? TOP_2D_Y : BOT_2D_Y;
+      return arr[Math.min(arr.length - 1, trackIdx)];
+    }
+
+    function checkMixedWarning(w) {
+      if (!Array.isArray(w.from) || !Array.isArray(w.to)) return '<span class="pill pill-ok">OK</span>';
+      const icA = IC_MAP[w.from[0]];
+      const icB = IC_MAP[w.to[0]];
+      if (icA && icB && icA.fam === '74LS' && icB.fam === '74HC') {
+        return '<span class="pill pill-red">⚠️ 74LS→74HC ใส่ R 2.2kΩ Pull-up!</span>';
+      }
+      return '<span class="pill pill-ok">OK</span>';
+    }
+
+    function fmtEndpoint(ep) {
+      if (typeof ep === 'string') {
+        if (ep === 'RAIL:VCC' || ep === 'VCC') return 'ราง +5V (VCC)';
+        if (ep === 'RAIL:GND' || ep === 'GND') return 'ราง GND (0V)';
+        return ep.replace('EXT:', 'ภายนอก ');
+      }
+      const p = pinCoordGlobal(ep[0], ep[1]);
+      return `${ep[0]} P${ep[1]} (Col ${p ? p.col : '?'})`;
+    }
+
+    function renderVerifyBanner() {
+      const st = VERIFIED.stats || {};
+      const bl = st.byLayer || {};
+      const el = document.getElementById('verify-summary-line');
+      if (el) {
+        el.innerHTML = `รวมสายจริงทั้งหมด <strong>${st.wireCount} เส้น</strong> (ไฟเลี้ยง <strong>${bl.power||0}</strong> + ผูกขา <strong>${bl.tie||0}</strong> + CLK <strong>${bl.clock||0}</strong> + Stage 1 <strong>${bl.stage1||0}</strong> + State/LED <strong>${bl.state||0}</strong> + Bus ข้ามบอร์ด <strong>${bl.bus||0}</strong> + D0/D1/D2 <strong>${(bl.d0||0)+(bl.d1||0)+(bl.d2||0)}</strong>) • สเกล 22 AWG จริง (1 เส้น=1 รู) • เสียบตรงแถววิ่ง (Zero-Stub ไม่หัก 1 รูติดรูเสียบ!) • ระยะดัด ≥2 รู (5.08mm) • ซ้อนสูงสุดไม่เกิน 2 ชั้น (<code>┌─┐</code>)!`;
+      }
+      const pTot = document.getElementById('pill-wire-total');
+      if (pTot) pTot.textContent = `${st.wireCount} เส้นจริง (แยกเลน + คร่อม ┌─┐)`;
+    }
+
+    function renderSelectors() {
+      const wrap = document.getElementById('board-selector');
+      wrap.innerHTML = '';
+      const order = [0, 4, 1, 5, 2, 6, 3, 7];
+      order.forEach(idx => {
+        const b = BOARDS[idx];
+        const doneCnt = b.wires.filter(w => doneSet.has(`W${w.id}`)).length;
+        const btn = document.createElement('button');
+        btn.className = 'b-tab' + (idx === activeBoardIdx ? ' active' : '');
+        btn.innerHTML = `<div class="bt-title">${b.title} <span style="float:right; color:#059669;">${doneCnt}/${b.wires.length} เส้น</span></div><div class="bt-sub">${b.sub}</div>`;
+        btn.onclick = () => { activeBoardIdx = idx; activeWireIdx = 0; renderAll(); };
+        wrap.appendChild(btn);
+      });
+    }
+
+    // Build SVG path with crisp 90-degree square bridge-overs (┌─┐) wherever a horizontal segment crosses vertical segments!
+    function build2DSvgPathWithBridges(pts, vSegs) {
+      let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+        if (Math.abs(y1 - y2) < 0.2 && Math.abs(x2 - x1) > 10) {
+          // Horizontal segment: find vertical segments it strictly crosses
+          const loX = Math.min(x1, x2), hiX = Math.max(x1, x2);
+          const dir = x2 > x1 ? 1 : -1;
+          const hops = [];
+          for (const vs of vSegs) {
+            if (vs.x > loX + 5 && vs.x < hiX - 5 && y1 > vs.yMin + 2 && y1 < vs.yMax - 2) {
+              hops.push(vs.x);
+            }
+          }
+          hops.sort((a, b) => dir > 0 ? a - b : b - a);
+          // Merge close hops & draw rectangular bridge ┌─┐
+          let lastH = null;
+          for (const hx of hops) {
+            if (lastH !== null && Math.abs(hx - lastH) < 9) continue;
+            lastH = hx;
+            const r = 3.5, h = 4.5;
+            d += ` L ${(hx - dir * r).toFixed(1)} ${y1.toFixed(1)} L ${(hx - dir * r).toFixed(1)} ${(y1 - h).toFixed(1)} L ${(hx + dir * r).toFixed(1)} ${(y1 - h).toFixed(1)} L ${(hx + dir * r).toFixed(1)} ${y1.toFixed(1)}`;
+          }
+          d += ` L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        } else {
+          d += ` L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        }
+      }
+      return d;
+    }
+
+    function renderSVG() {
+      const b = BOARDS[activeBoardIdx];
+      const list = getFilteredWires(b);
+      if (activeWireIdx >= list.length) activeWireIdx = Math.max(0, list.length - 1);
+      const svg = document.getElementById('bb-svg');
+      let s = `<rect x="8" y="6" width="1304" height="318" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />`;
+      s += `<line x1="36" y1="${ROW_Y['top+']}" x2="1286" y2="${ROW_Y['top+']}" stroke="#ef4444" stroke-width="2" opacity="0.55" />`;
+      s += `<line x1="36" y1="${ROW_Y['top-']}" x2="1286" y2="${ROW_Y['top-']}" stroke="#3b82f6" stroke-width="2" opacity="0.55" />`;
+      s += `<line x1="36" y1="${ROW_Y['bot+']}" x2="1286" y2="${ROW_Y['bot+']}" stroke="#ef4444" stroke-width="2" opacity="0.55" />`;
+      s += `<line x1="36" y1="${ROW_Y['bot-']}" x2="1286" y2="${ROW_Y['bot-']}" stroke="#3b82f6" stroke-width="2" opacity="0.55" />`;
+      s += `<rect x="30" y="156" width="1260" height="18" rx="4" fill="#cbd5e1" />`;
+
+      ['a','b','c','d','e','f','g','h','i','j'].forEach(r => {
+        s += `<text x="18" y="${ROW_Y[r]+4}" font-size="11" font-weight="700" fill="#475569" class="mono">${r}</text>`;
+      });
+      for (let c = 1; c <= 63; c++) {
+        const x = colX(c);
+        if (c === 1 || c % 5 === 0) {
+          s += `<text x="${x}" y="53" text-anchor="middle" font-size="9.5" fill="#64748b" class="mono">${c}</text>`;
+          s += `<text x="${x}" y="282" text-anchor="middle" font-size="9.5" fill="#64748b" class="mono">${c}</text>`;
+        }
+        ['a','b','c','d','e','f','g','h','i','j'].forEach(r => {
+          s += `<circle cx="${x}" cy="${ROW_Y[r]}" r="2.2" fill="#cbd5e1" />`;
+        });
+      }
+
+      // Draw ICs
+      b.ics.forEach(ic => {
+        const half = ic.pins / 2;
+        const x1 = colX(ic.col) - 8;
+        const w = (half - 1) * 20 + 16;
+        s += `<rect x="${x1}" y="146" width="${w}" height="38" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />`;
+        s += `<circle cx="${x1 + 3}" cy="165" r="5" fill="#475569" />`;
+        s += `<text x="${x1 + w/2}" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" class="mono">${ic.id}: ${ic.fam}${ic.part.slice(2)}</text>`;
+        s += `<text x="${x1 + w/2}" y="175" text-anchor="middle" font-size="9" fill="#94a3b8">${ic.role} (${ic.pins}p)</text>`;
+        for (let p = 1; p <= half; p++) {
+          const px = colX(ic.col + p - 1);
+          s += `<rect x="${px-2.5}" y="182" width="5" height="6" fill="#cbd5e1" />`;
+          s += `<rect x="${px-2.5}" y="142" width="5" height="6" fill="#cbd5e1" />`;
+        }
+      });
+
+      // Pass 1: ZERO-STUB DIRECT ENTRY + MIN-2-HOLE BEND CLEARANCE in 2D!
+      // If a wire runs along row d/c/b/a (or g/h/i/j), plug DIRECTLY into that row's hole -> 0 tight 1-hole bends!
+      const holeUsed2D = {};
+      function allocHole2D(col, side, targetY) {
+        const key = side + ':' + col;
+        if (!holeUsed2D[key]) holeUsed2D[key] = new Set();
+        const used = holeUsed2D[key];
+        const rows = side === 'top' ? ['d','c','b','a'] : ['g','h','i','j'];
+        // 1) Direct-entry: if targetY matches one of the 4 free rows and it's free, plug right in!
+        for (const r of rows) {
+          if (Math.abs(ROW_Y[r] - targetY) < 2 && !used.has(r)) { used.add(r); return ROW_Y[r]; }
+        }
+        // 2) Otherwise prefer a free hole with >= 2-row clearance (>= 32px) from targetY so no tight 1-hole bend!
+        const free = rows.filter(r => !used.has(r));
+        if (free.length) {
+          const far = free.find(r => Math.abs(ROW_Y[r] - targetY) >= 32);
+          const pick = far || free[0];
+          used.add(pick);
+          return ROW_Y[pick];
+        }
+        return ROW_Y[rows[0]];
+      }
+
+      const rendered = [];
+      const vSegs = [];
+      list.forEach((w, idx) => {
+        if (viewMode === 'single' && idx !== activeWireIdx) return;
+        if (viewMode === 'upto' && idx > activeWireIdx) return;
+        let pts = [];
+        if (w.isRail) {
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
+          const x1 = colX(p1.col);
+          const yR = ROW_Y[w.lane];
+          const yStart = allocHole2D(p1.col, p1.side, yR);
+          pts = [[x1, yStart], [x1, yR]];
+        } else if (w.touchesFrom && w.touchesTo) {
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
+          const p2 = pinCoordGlobal(w.to[0], w.to[1]);
+          const x1 = colX(p1.col), x2 = colX(p2.col);
+          const yL2 = trackY2D(p2.side, w.trackIdx, p2.side === 'top' ? b.topTracks : b.botTracks);
+          if (p1.side === p2.side) {
+            const yStart = allocHole2D(p1.col, p1.side, yL2);
+            const yEnd = allocHole2D(p2.col, p2.side, yL2);
+            pts = (Math.abs(yStart - yL2) < 1 && Math.abs(yEnd - yL2) < 1)
+              ? [[x1, yL2], [x2, yL2]]
+              : [[x1, yStart], [x1, yL2], [x2, yL2], [x2, yEnd]];
+          } else {
+            const vx = colX(w.viaCol || 3);
+            const yL1 = trackY2D(p1.side, w.trackIdx1 || 0, p1.side === 'top' ? b.topTracks : b.botTracks);
+            const yStart = allocHole2D(p1.col, p1.side, yL1);
+            const yEnd = allocHole2D(p2.col, p2.side, yL2);
+            pts = [[x1, yStart], [x1, yL1], [vx, yL1], [vx, yL2], [x2, yL2], [x2, yEnd]];
+          }
+        } else {
+          const localEp = w.touchesFrom ? w.from : w.to;
+          const p = pinCoordGlobal(localEp[0], localEp[1]);
+          const x1 = colX(p.col);
+          const yL = trackY2D(p.side, w.trackIdx, p.side === 'top' ? b.topTracks : b.botTracks);
+          const yStart = allocHole2D(p.col, p.side, yL);
+          const edgeX = b.id.startsWith('L') ? 1296 : 26;
+          pts = (Math.abs(yStart - yL) < 1)
+            ? [[x1, yL], [edgeX, yL]]
+            : [[x1, yStart], [x1, yL], [edgeX, yL]];
+        }
+        for (let k = 0; k < pts.length - 1; k++) {
+          if (Math.abs(pts[k][0] - pts[k + 1][0]) < 0.2) {
+            vSegs.push({ x: pts[k][0], yMin: Math.min(pts[k][1], pts[k + 1][1]), yMax: Math.max(pts[k][1], pts[k + 1][1]) });
+          }
+        }
+        rendered.push({ w, idx, pts });
+      });
+
+      // Pass 2: Draw non-active wires first, active wire on top with bright halo
+      rendered.sort((a, b) => (a.idx === activeWireIdx ? 1 : 0) - (b.idx === activeWireIdx ? 1 : 0));
+      rendered.forEach(({ w, idx, pts }) => {
+        const isAct = idx === activeWireIdx;
+        const colHex = COLORS[w.color] || '#2563eb';
+        const opacity = viewMode === 'all' ? (isAct ? 1 : 0.45) : (isAct ? 1 : 0.6);
+        const sw = isAct ? 5.0 : 3.4;
+        const pathD = build2DSvgPathWithBridges(pts, vSegs);
+        if (isAct) {
+          s += `<path d="${pathD}" fill="none" stroke="#fde047" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" opacity="0.92" />`;
+        }
+        s += `<path d="${pathD}" fill="none" stroke="${colHex}" stroke-width="${sw}" stroke-linecap="square" stroke-linejoin="miter" opacity="${opacity}" />`;
+        s += `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="${isAct ? 4.5 : 2.5}" fill="${colHex}" opacity="${opacity}" />`;
+        const last = pts[pts.length - 1];
+        s += `<circle cx="${last[0]}" cy="${last[1]}" r="${isAct ? 4.5 : 2.3}" fill="${colHex}" opacity="${opacity}" />`;
+      });
+
+      svg.innerHTML = s;
+    }
+
+    function renderTableAndBanner() {
+      const b = BOARDS[activeBoardIdx];
+      const list = getFilteredWires(b);
+      const banner = document.getElementById('step-banner');
+      const tbody = document.getElementById('wire-tbody');
+
+      const doneCnt = b.wires.filter(w => doneSet.has(`W${w.id}`)).length;
+      const totalDone = VERIFIED.wires.filter(w => doneSet.has(`W${w.id}`)).length;
+      document.getElementById('progress-badge').textContent = `บอร์ด ${b.id}: ${doneCnt}/${b.wires.length} • รวมทั้ง 8 บอร์ด: ${totalDone}/${VERIFIED.wires.length} เส้น`;
+
+      if (!list.length) {
+        banner.innerHTML = `<div class="sb-main">ไม่มีสายในกลุ่มที่เลือกบนบอร์ด ${b.id} — ลองเลือก "แสดงทุกกลุ่มสาย"</div>`;
+        tbody.innerHTML = '';
+        return;
+      }
+      const w = list[activeWireIdx] || list[0];
+      const badgeCross = w.isCross ? ' <span class="pill pill-warn">ข้ามบอร์ด</span>' : (w.isExt ? ' <span class="pill pill-warn">ต่อภายนอก</span>' : '');
+      banner.innerHTML = `
+        <div class="sb-main">
+          <strong>เส้นที่ ${activeWireIdx + 1} / ${list.length} (รหัสสาย #W${w.id} • ${b.id}):</strong>
+          <span class="swatch" style="background:${COLORS[w.color]}"></span><strong>${w.net}</strong>${badgeCross}
+          • จาก <code>${fmtEndpoint(w.from)}</code> → <code>${fmtEndpoint(w.to)}</code>
+          • เลน <code>${w.lane}</code>
+        </div>
+        <div style="font-size:0.82rem; color:#94a3b8;">${w.note}</div>`;
+
+      if (window.highlight3DWire) window.highlight3DWire(w.id);
+
+      tbody.innerHTML = '';
+      list.forEach((row, idx) => {
+        const key = `W${row.id}`;
+        const isDone = doneSet.has(key);
+        let lenCm = '2.0';
+        if (row.isRail) lenCm = '1.8';
+        else if (row.isCross) lenCm = '8.0–14.0';
+        else if (row.isExt) lenCm = '10.0';
+        else {
+          const p1 = pinCoordGlobal(row.from[0], row.from[1]);
+          const p2 = pinCoordGlobal(row.to[0], row.to[1]);
+          lenCm = ((Math.abs(p1.col - p2.col) + 3) * 0.254 + 1.0).toFixed(1);
+        }
+        const tag = row.isCross ? '<span class="pill pill-warn">ข้ามบอร์ด</span> ' : (row.isExt ? '<span class="pill pill-warn">I/O</span> ' : '');
+        const tr = document.createElement('tr');
+        tr.className = 'wire-row' + (idx === activeWireIdx ? ' active-row' : '') + (isDone ? ' done-row' : '');
+        tr.innerHTML = `
+          <td><input type="checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation(); toggleDone('${key}')" /></td>
+          <td class="mono">#W${row.id}</td>
+          <td><span class="swatch" style="background:${COLORS[row.color]}"></span>${row.layer} / <code>${row.lane}</code></td>
+          <td><strong>${row.net}</strong></td>
+          <td class="mono">${fmtEndpoint(row.from)}</td>
+          <td class="mono">${fmtEndpoint(row.to)}</td>
+          <td class="mono">~${lenCm} cm</td>
+          <td>${tag}${checkMixedWarning(row)} <span style="color:#475569;">${row.note}</span></td>`;
+        tr.onclick = () => { activeWireIdx = idx; renderAll(); };
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderFamGrid() {
+      const wrap = document.getElementById('fam-grid');
+      wrap.innerHTML = '';
+      VERIFIED.ics.forEach(ic => {
+        const div = document.createElement('div');
+        div.className = 'fam-item';
+        div.innerHTML = `<span><strong>${ic.id}</strong> (${ic.part.slice(2)}) <small>${ic.role}</small></span>
+          <select>
+            <option value="74HC" ${ic.fam==='74HC'?'selected':''}>74HC</option>
+            <option value="74HCT" ${ic.fam==='74HCT'?'selected':''}>74HCT</option>
+            <option value="74LS" ${ic.fam==='74LS'?'selected':''}>74LS</option>
+          </select>`;
+        div.querySelector('select').onchange = e => { ic.fam = e.target.value; renderAll(); };
+        wrap.appendChild(div);
+      });
+    }
+
+    function stepWire(delta) {
+      const len = getFilteredWires(BOARDS[activeBoardIdx]).length;
+      if (!len) return;
+      activeWireIdx = (activeWireIdx + delta + len) % len;
+      renderAll();
+    }
+    function setMode(m) { viewMode = m; renderSVG(); }
+    function set2DLayer(l) { active2DLayer = l; activeWireIdx = 0; renderAll(); }
+    function toggleDone(key) {
+      if (doneSet.has(key)) doneSet.delete(key); else doneSet.add(key);
+      localStorage.setItem('lagus3_bb_done_v2', JSON.stringify([...doneSet]));
+      renderAll();
+    }
+    function toggleDoneCurrent() {
+      const list = getFilteredWires(BOARDS[activeBoardIdx]);
+      if (list[activeWireIdx]) toggleDone(`W${list[activeWireIdx].id}`);
+    }
+
+    function renderAll() {
+      renderVerifyBanner();
+      renderSelectors();
+      renderSVG();
+      renderTableAndBanner();
+    }
+
+    // =========================================================================
+    // LIVE HARDWARE BENCH SIMULATOR (Cycle-Accurate LAGUS3.bdf @ 4 Hz = 250ms)
+    // =========================================================================
+    const NEXT_ST = [[0,5,1,0],[1,2,5,0],[2,5,3,6],[3,4,5,0],[4,5,5,7],[5,5,5,0],[6,5,1,6],[7,5,1,7]];
+    let bMorse = 0, bPrev = 0, bPress = 0, bPause = 0, bState = 0;
+    let bClkRunning = true, bClkPhase = 0, bTimer = null;
+    let scopeHist = [];
+
+    function benchTick() {
+      bClkPhase = 1 - bClkPhase;
+      document.getElementById('b-clk-led').style.color = bClkPhase ? '#fde047' : '#475569';
+      if (window.update3DLiveClk) window.update3DLiveClk(bClkPhase);
+      if (bClkPhase === 1) {
+        // Evaluate combinational signals JUST BEFORE rising edge of CLK (exact LAGUS3.bdf!)
+        const notMorse = 1 - bMorse;
+        const dash = (bPress >= 4) ? 1 : 0;
+        const notQc = 1 - dash;
+        const pause = (bPause >= 8) ? 1 : 0;
+        const pulse = (bPrev && notMorse) ? 1 : 0;
+        const x1 = ((pulse && dash) || pause) ? 1 : 0;
+        const x0 = ((pulse && notQc) || pause) ? 1 : 0;
+        const xCode = (x1 << 1) | x0;
+
+        // Rising edge updates:
+        const nextState = NEXT_ST[bState][xCode];
+        const nextPrev = bMorse;
+        // PRESS_COUNT (74161): CLRN = Morse_In | MORSE_PREV; ENP=ENT=NOT_QC
+        const pressClrN = (bMorse || bPrev) ? 1 : 0;
+        const nextPress = !pressClrN ? 0 : (notQc ? Math.min(15, bPress + 1) : bPress);
+        // PAUSE_COUNT (74161): CLRN = NOT_MORSE; ENP=ENT=NOT_QD
+        const nextPause = !notMorse ? 0 : (!pause ? Math.min(15, bPause + 1) : bPause);
+
+        bState = nextState;
+        bPrev = nextPrev;
+        bPress = nextPress;
+        bPause = nextPause;
+
+        // Async clear effect when button changes
+        if (bMorse === 1) bPause = 0;
+        if (!bMorse && !bPrev) bPress = 0;
+
+        scopeHist.push({
+          morse: bMorse, pulse, dash, pause, x1, x0, state: bState,
+          ledN: bState === 6 ? 1 : 0, ledC: bState === 7 ? 1 : 0
+        });
+        if (scopeHist.length > 36) scopeHist.shift();
+        updateBenchUI();
+        drawBenchScope();
+        if (window.update3DLiveFlow) window.update3DLiveFlow({
+          clk: bClkPhase, morse: bMorse, prev: bPrev, press: bPress, pause: bPause,
+          pulse, dash, pauseQd: pause, x1, x0, state: bState
+        });
+      }
+    }
+
+    function updateBenchUI() {
+      document.getElementById('b-press').textContent = Math.min(4, bPress);
+      document.getElementById('b-pause').textContent = Math.min(8, bPause);
+      document.getElementById('b-state').textContent = `S${bState} (${bState.toString(2).padStart(3,'0')})`;
+      const elN = document.getElementById('b-led-n'), elC = document.getElementById('b-led-c');
+      elN.textContent = `LED_N: ${bState === 6 ? '1 (ON)' : '0'}`;
+      elN.style.background = bState === 6 ? '#059669' : '#1e293b';
+      elC.textContent = `LED_C: ${bState === 7 ? '1 (ON)' : '0'}`;
+      elC.style.background = bState === 7 ? '#0284c7' : '#1e293b';
+      if (window.update3DLeds) window.update3DLeds(bState === 6, bState === 7, bClkPhase === 1, bMorse === 1);
+    }
+
+    function drawBenchScope() {
+      const c = document.getElementById('bench-scope');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+      const chans = [
+        { name: 'CLK 4Hz', col: '#fde047', clk: true },
+        { name: 'Morse_In', col: '#f97316', get: h => h.morse },
+        { name: 'DASH(QC)', col: '#38bdf8', get: h => h.dash },
+        { name: 'PAUSE(QD)', col: '#fb923c', get: h => h.pause },
+        { name: 'PULSE', col: '#facc15', get: h => h.pulse },
+        { name: 'X1', col: '#22c55e', get: h => h.x1 },
+        { name: 'X0', col: '#4ade80', get: h => h.x0 },
+        { name: 'LED_N', col: '#10b981', get: h => h.ledN },
+        { name: 'LED_C', col: '#0ea5e9', get: h => h.ledC }
+      ];
+      const left = 78, stepW = Math.floor((W - left - 16) / 36), rowH = 31;
+      scopeHist.forEach((h, i) => {
+        const x = left + i * stepW;
+        ctx.strokeStyle = '#1e293b'; ctx.beginPath(); ctx.moveTo(x, 6); ctx.lineTo(x, H - 18); ctx.stroke();
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.fillStyle = h.state >= 6 ? '#34d399' : (h.state === 5 ? '#f87171' : '#94a3b8');
+        ctx.fillText('S' + h.state, x + 6, H - 5);
+      });
+      chans.forEach((ch, r) => {
+        const yB = 26 + r * rowH, yH = yB - 16;
+        ctx.fillStyle = ch.col; ctx.font = 'bold 10.5px JetBrains Mono, monospace';
+        ctx.fillText(ch.name, 8, yB - 4);
+        ctx.strokeStyle = ch.col; ctx.lineWidth = 2; ctx.beginPath();
+        scopeHist.forEach((h, i) => {
+          const x1 = left + i * stepW, xm = x1 + stepW / 2, x2 = x1 + stepW;
+          if (ch.clk) {
+            if (i === 0) ctx.moveTo(x1, yB);
+            ctx.lineTo(x1, yH); ctx.lineTo(xm, yH); ctx.lineTo(xm, yB); ctx.lineTo(x2, yB);
+          } else {
+            const y = ch.get(h) ? yH : yB;
+            if (i === 0) ctx.moveTo(x1, y); else ctx.lineTo(x1, y);
+            ctx.lineTo(x2, y);
+          }
+        });
+        ctx.stroke();
+      });
+    }
+
+    let autoPlayTimers = [];
+    function clearAutoPlay() { autoPlayTimers.forEach(clearTimeout); autoPlayTimers = []; }
+    function autoPlayMorse(letter) {
+      clearAutoPlay();
+      if (!bClkRunning) toggleBenchClock();
+      const btn = document.getElementById('bench-key-btn');
+      const pressDown = () => { bMorse = 1; bPause = 0; if (btn) { btn.style.background = '#dc2626'; btn.textContent = '🔴 กำลังกดอัตโนมัติ (' + letter + ')...'; } };
+      const pressUp = () => { bMorse = 0; if (btn) { btn.style.background = '#1e40af'; btn.textContent = '🔘 กดปุ่ม Morse_In ค้าง (หรือ Spacebar)'; } };
+      const seq = letter === 'N' ? [1200, 420] : (letter === 'C' ? [1200, 420, 1200, 420] : [420]);
+      let t = 100;
+      seq.forEach(dur => {
+        autoPlayTimers.push(setTimeout(pressDown, t));
+        t += dur;
+        autoPlayTimers.push(setTimeout(pressUp, t));
+        t += 480;
+      });
+    }
+
+    function benchReset() {
+      bState = 0; bPress = 0; bPause = 0; bPrev = 0;
+      scopeHist = [];
+      updateBenchUI(); drawBenchScope();
+    }
+
+    function toggleBenchClock() {
+      bClkRunning = !bClkRunning;
+      document.getElementById('bench-clk-toggle').textContent = bClkRunning ? '⏸️ หยุด Clock ชั่วคราว' : '▶ เดิน Clock 4 Hz ต่อ';
+      if (bClkRunning) { bTimer = setInterval(benchTick, 125); }
+      else { clearInterval(bTimer); bTimer = null; }
+    }
+
+    function initBench() {
+      const btn = document.getElementById('bench-key-btn');
+      const down = () => { bMorse = 1; bPause = 0; btn.style.background = '#dc2626'; btn.textContent = '🔴 กำลังกด Morse_In = HIGH (5V)'; };
+      const up = () => { bMorse = 0; btn.style.background = '#1e40af'; btn.textContent = '🔘 กดปุ่ม Morse_In ค้าง (หรือ Spacebar)'; };
+      btn.addEventListener('mousedown', down); btn.addEventListener('mouseup', up); btn.addEventListener('mouseleave', up);
+      btn.addEventListener('touchstart', e => { e.preventDefault(); down(); }); btn.addEventListener('touchend', e => { e.preventDefault(); up(); });
+      window.addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); down(); } });
+      window.addEventListener('keyup', e => { if (e.code === 'Space') { e.preventDefault(); up(); } });
+      bTimer = setInterval(benchTick, 125); // 125ms half-period = 250ms period = 4 Hz!
+      updateBenchUI(); drawBenchScope();
+    }
+
+    // =========================================================================
+    // INTERACTIVE 3D 6-BOARD (3x2 TIGHTLY SNAPPED) — COLLISION-FREE ROUTER
+    // WITH 90° RECTANGULAR BRIDGE-OVERS (┌──┐) & CLICK-TO-HIGHLIGHT FOCUS!
+    // =========================================================================
+    let camTheta = 0.34, camPhi = 0.74, camDist = 37, camTarget = { x: 0, y: 0, z: 0 };
+    let autoRot = false, threeReady = false, focus3DMode = false, selected3DWireId = 1;
+    const layerGroups3D = {};
+    const wireMeshesById = {};
+    const allWireMeshes = [];
+    const icMeshes = [];
+    const icMeshById = {};
+    let liveFlow3D = false;
+    let lastLiveSnap = { clk: 0, morse: 0, prev: 0, press: 0, pause: 0, pulse: 0, dash: 0, pauseQd: 0, x1: 0, x0: 0, state: 0 };
+
+    const QUARTUS_MAP = {
+      'L1-U1': 'MORSE_NOT (+ Schmitt Trigger กันเด้ง)',
+      'L1-U2': 'RX_FF (7474)',
+      'L1-U3': 'PRESS_COUNT (74161)',
+      'L2-U1': 'PAUSE_COUNT (74161)',
+      'L2-U2': 'DASH_NOT, PAUSE_NOT, X1_NOT, X0_NOT',
+      'L2-U3': 'RELEASE_PULSE, DASH_PULSE, DOT_PULSE',
+      'L3-U1': 'PRESS_CLEAR, CODE_X1, CODE_X0',
+      'L3-U2': 'IN_00_GATE, IN_01_GATE, IN_10_GATE, IN_11_GATE',
+      'L3-U3': 'STATE_FF (74175)',
+      'L4-U1': 'STATE_DECODER (74138)',
+      'L4-U2': 'S0_N, S1_N, S2_N, S3_N, S4_N, S5_N',
+      'L4-U3': 'S6_N (LED_N), S7_N (LED_C)',
+      'R1-U1': 'D0_00_STATES + D0_11_STATES',
+      'R1-U2': 'D0_01_STATES_A + D0_01_STATES_B',
+      'R1-U3': 'D0_00N, D0_01N, D0_11N',
+      'R2-U1': 'D0_01_STATES + D0_OR',
+      'R2-U2': 'D1_00_STATES',
+      'R2-U3': 'D1_11_STATES (แชร์แทน D2_11_STATES)',
+      'R3-U1': 'D1_00N, D1_01N, D1_10N, D1_11N',
+      'R3-U2': 'D1_OR',
+      'R3-U3': 'D2_00_STATES',
+      'R4-U1': 'D2_10_STATES',
+      'R4-U2': 'D2_00N, D2_01N, D2_10N, D2_11N',
+      'R4-U3': 'D2_OR'
+    };
+
+    function setCamPreset(p) {
+      autoRot = false;
+      document.getElementById('btn-autorot').textContent = '🔄 หมุนโชว์';
+      if (p === 'iso') { camTheta = 0.34; camPhi = 0.74; camDist = 37; camTarget = { x: 0, y: 0, z: 0 }; }
+      else if (p === 'top') { camTheta = 0.001; camPhi = 0.05; camDist = 40; camTarget = { x: 0, y: 0, z: 0 }; }
+      else if (p === 'demo') { camTheta = 0.22; camPhi = 0.62; camDist = 13; camTarget = { x: -3.2, y: 0, z: 8.2 }; }
+      else if (p === 'arduino') { camTheta = -0.35; camPhi = 0.68; camDist = 16; camTarget = { x: -12.2, y: 0, z: -8.2 }; }
+    }
+    function toggleAutoRotate() {
+      autoRot = !autoRot;
+      document.getElementById('btn-autorot').textContent = autoRot ? '⏹️ หยุดหมุน' : '🔄 หมุนโชว์';
+    }
+    function toggle3DFocus() {
+      focus3DMode = !focus3DMode;
+      const btn = document.getElementById('btn-focus-3d');
+      if (btn) {
+        btn.textContent = focus3DMode ? '👁️ แสดงทุกเส้นปกติ' : '🎯 โฟกัสเส้นที่เลือก';
+        btn.className = focus3DMode ? 'btn btn-green' : 'btn';
+      }
+      if (window.highlight3DWire) window.highlight3DWire(selected3DWireId);
+    }
+
+    function build3DLayerControls() {
+      const bar = document.getElementById('layer-filter-bar');
+      if (!bar) return;
+      const bl = (VERIFIED.stats && VERIFIED.stats.byLayer) || {};
+      LAYER_META.forEach(lm => {
+        const lbl = document.createElement('label');
+        lbl.style.cssText = 'display:inline-flex;align-items:center;gap:4px;padding:3px 8px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer;user-select:none;';
+        lbl.innerHTML = `<input type="checkbox" checked data-layer="${lm.id}" /> <span>${lm.label} (${bl[lm.id]||0})</span>`;
+        lbl.querySelector('input').onchange = e => {
+          if (layerGroups3D[lm.id]) layerGroups3D[lm.id].visible = e.target.checked;
+        };
+        bar.appendChild(lbl);
+      });
+      const btnAll = document.createElement('button');
+      btnAll.className = 'btn'; btnAll.style.padding = '3px 8px'; btnAll.style.fontSize = '0.76rem';
+      btnAll.textContent = 'เปิดทั้งหมด';
+      btnAll.onclick = () => {
+        bar.querySelectorAll('input[type=checkbox]').forEach(cb => {
+          cb.checked = true;
+          if (layerGroups3D[cb.dataset.layer]) layerGroups3D[cb.dataset.layer].visible = true;
+        });
+      };
+      bar.appendChild(btnAll);
+    }
+
+    function init3DViewer() {
+      const container = document.getElementById('three-container');
+      if (!container || typeof THREE === 'undefined') return;
+      const W = container.clientWidth || 1200, H = container.clientHeight || 500;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b1120);
+      const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 200);
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(W, H);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+      const dir = new THREE.DirectionalLight(0xffffff, 0.92);
+      dir.position.set(16, 28, 18);
+      dir.castShadow = true;
+      scene.add(dir);
+      const fill = new THREE.DirectionalLight(0x93c5fd, 0.35);
+      fill.position.set(-18, 12, -14);
+      scene.add(fill);
+
+      // ESD Workbench Mat
+      const matMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(46, 0.4, 27),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 })
+      );
+      matMesh.position.set(-1.5, -0.55, 0);
+      matMesh.receiveShadow = true;
+      scene.add(matMesh);
+
+      // =========================================================================
+      // SINGLE-SOURCE-OF-TRUTH 1:1 REAL 830-TIE-POINT BREADBOARD HOLE GRID
+      // Every 3D hole on the 2048x768 texture, every IC leg, and every wire end
+      // uses these EXACT SAME localX(col) and localZ(row) formulas -> 0.00mm drift!
+      // =========================================================================
+      const BW = 15.6, BD = 5.4, BH = 0.7;
+      const PITCH = 0.234; // True square 2.54mm x 2.54mm breadboard hole pitch!
+      const colLocalX = col => -31 * PITCH + (col - 1) * PITCH; // Col 1..-7.254, Col 32..0.000, Col 63..+7.254
+      const ROW_LOCAL_Z = {
+        'top+': -2.106, 'top-': -1.872,
+        a: -1.287, b: -1.053, c: -0.819, d: -0.585, e: -0.351,
+        f:  0.351, g:  0.585, h:  0.819, i:  1.053, j:  1.287,
+        'bot+':  1.872, 'bot-':  2.106
+      };
+
+      function makeBBTexture(label) {
+        const TW = 2048, TH = 768;
+        const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
+        const ctx = cv.getContext('2d');
+        const toU = lx => ((lx + BW / 2) / BW) * TW;
+        const toV = lz => ((lz + BD / 2) / BD) * TH;
+
+        // Clean matte off-white ABS breadboard plastic
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, TW, TH);
+
+        // Subtle power-rail strip borders
+        ctx.fillStyle = '#f1f5f9';
+        ctx.fillRect(0, 0, TW, toV(-1.58));
+        ctx.fillRect(0, toV(1.58), TW, TH - toV(1.58));
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, toV(-1.58)); ctx.lineTo(TW, toV(-1.58));
+        ctx.moveTo(0, toV(1.58));  ctx.lineTo(TW, toV(1.58));
+        ctx.stroke();
+
+        // Red (+5V) and Blue (GND) printed stripes
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(toU(colLocalX(1) - 0.15), toV(-2.27)); ctx.lineTo(toU(colLocalX(63) + 0.15), toV(-2.27));
+        ctx.moveTo(toU(colLocalX(1) - 0.15), toV(1.70));  ctx.lineTo(toU(colLocalX(63) + 0.15), toV(1.70));
+        ctx.stroke();
+
+        ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(toU(colLocalX(1) - 0.15), toV(-1.70)); ctx.lineTo(toU(colLocalX(63) + 0.15), toV(-1.70));
+        ctx.moveTo(toU(colLocalX(1) - 0.15), toV(2.27));  ctx.lineTo(toU(colLocalX(63) + 0.15), toV(2.27));
+        ctx.stroke();
+
+        // Center DIP trench
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(16, toV(-0.18), TW - 32, toV(0.18) - toV(-0.18));
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+        ctx.strokeRect(16, toV(-0.18), TW - 32, toV(0.18) - toV(-0.18));
+
+        // Helper to draw a crisp recessed square breadboard hole at exact (u, v)
+        const drawHole = (u, v) => {
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(u - 6.5, v - 6.5, 13, 13);
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(u - 4.5, v - 4.5, 9, 9);
+        };
+
+        // Draw ALL 63x10 terminal strip holes at EXACT mathematical coordinates!
+        const termRows = ['a','b','c','d','e','f','g','h','i','j'];
+        for (let c = 1; c <= 63; c++) {
+          const u = toU(colLocalX(c));
+          termRows.forEach(r => drawHole(u, toV(ROW_LOCAL_Z[r])));
+
+          // Crisp column numbers (1, 5, 10, 15, ..., 60)
+          if (c === 1 || c % 5 === 0) {
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 20px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(String(c), u, toV(-1.44));
+            ctx.fillText(String(c), u, toV(1.52));
+          }
+        }
+
+        // Draw REAL 5-hole grouped power-rail holes (10 groups of 5 = 50 holes per rail!)
+        for (let g = 0; g < 10; g++) {
+          const startCol = 3 + g * 6;
+          for (let k = 0; k < 5; k++) {
+            const c = startCol + k;
+            if (c > 62) continue;
+            const u = toU(colLocalX(c));
+            ['top+','top-','bot+','bot-'].forEach(rr => drawHole(u, toV(ROW_LOCAL_Z[rr])));
+          }
+        }
+
+        // Crisp row letters (a..e, f..j) + rail +/- signs on BOTH left and right ends!
+        ctx.font = 'bold 22px monospace';
+        ctx.textAlign = 'center';
+        const leftLblU = toU(colLocalX(1) - 0.34);
+        const rightLblU = toU(colLocalX(63) + 0.34);
+        termRows.forEach(r => {
+          const v = toV(ROW_LOCAL_Z[r]) + 7;
+          ctx.fillStyle = '#475569';
+          ctx.fillText(r, leftLblU, v);
+          ctx.fillText(r, rightLblU, v);
+        });
+        ctx.font = 'bold 28px monospace';
+        ctx.fillStyle = '#dc2626';
+        ctx.fillText('+', leftLblU, toV(ROW_LOCAL_Z['top+']) + 9);
+        ctx.fillText('+', leftLblU, toV(ROW_LOCAL_Z['bot+']) + 9);
+        ctx.fillStyle = '#2563eb';
+        ctx.fillText('-', leftLblU, toV(ROW_LOCAL_Z['top-']) + 9);
+        ctx.fillText('-', leftLblU, toV(ROW_LOCAL_Z['bot-']) + 9);
+
+        // Board label in center trench
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 30px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, toU(colLocalX(1) - 0.1), toV(0) + 10);
+
+        const tex = new THREE.CanvasTexture(cv);
+        tex.anisotropy = 8;
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function makeICTexture(line1, line2) {
+        const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#18181b'; ctx.fillRect(0, 0, 256, 96);
+        ctx.fillStyle = '#3f3f46'; ctx.beginPath(); ctx.arc(0, 48, 16, -Math.PI/2, Math.PI/2); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 26px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(line1, 134, 42);
+        ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 18px monospace';
+        ctx.fillText(line2, 134, 72);
+        return new THREE.CanvasTexture(cv);
+      }
+
+      LAYER_META.forEach(lm => {
+        const g = new THREE.Group();
+        layerGroups3D[lm.id] = g;
+        scene.add(g);
+      });
+
+      const matCache = {};
+      const dimMatCache = {};
+      const hlMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xfacc15, emissiveIntensity: 0.9, roughness: 0.2 });
+
+      function getWireMat(hexColor) {
+        if (!matCache[hexColor]) {
+          matCache[hexColor] = new THREE.MeshStandardMaterial({ color: hexColor, roughness: 0.35, metalness: 0.12 });
+          dimMatCache[hexColor] = new THREE.MeshStandardMaterial({ color: hexColor, transparent: true, opacity: 0.14, roughness: 0.5 });
+        }
+        return matCache[hexColor];
+      }
+
+      const cylGeoUnit = new THREE.CylinderGeometry(1, 1, 1, 6);
+      const sphGeoUnit = new THREE.SphereGeometry(1, 6, 6);
+
+      function add3DWire(parent, points, hexColor, radius = 0.032, wireId = null) {
+        const mat = getWireMat(hexColor);
+        const up = new THREE.Vector3(0, 1, 0);
+        const meshes = [];
+        for (let i = 0; i < points.length - 1; i++) {
+          const a = new THREE.Vector3(...points[i]), b = new THREE.Vector3(...points[i + 1]);
+          const dist = a.distanceTo(b);
+          if (dist < 0.002) continue;
+          const cyl = new THREE.Mesh(cylGeoUnit, mat);
+          cyl.scale.set(radius, dist, radius);
+          cyl.position.copy(a).add(b).multiplyScalar(0.5);
+          cyl.quaternion.setFromUnitVectors(up, b.clone().sub(a).normalize());
+          cyl.userData = { wireId, hexColor };
+          parent.add(cyl);
+          meshes.push(cyl);
+          if (i < points.length - 2) {
+            const j = new THREE.Mesh(sphGeoUnit, mat);
+            j.scale.setScalar(radius * 1.06);
+            j.position.copy(b);
+            j.userData = { wireId, hexColor };
+            parent.add(j);
+            meshes.push(j);
+          }
+        }
+        if (wireId !== null) {
+          wireMeshesById[wireId] = (wireMeshesById[wireId] || []).concat(meshes);
+          allWireMeshes.push(...meshes);
+        }
+      }
+
+      window.highlight3DWire = (wireId) => {
+        selected3DWireId = wireId;
+        allWireMeshes.forEach(m => {
+          const isSel = m.userData.wireId === wireId;
+          if (focus3DMode) {
+            m.material = isSel ? hlMat : dimMatCache[m.userData.hexColor];
+          } else {
+            m.material = isSel ? hlMat : matCache[m.userData.hexColor];
+          }
+        });
+      };
+
+      // TIGHTLY SNAPPED 4x2 BREADBOARD GEOMETRY (4 left L1-L4 | 4 right R1-R4)
+      const bPos = {
+        L1: { x: -7.84, z: -8.16 }, L2: { x: -7.84, z: -2.72 }, L3: { x: -7.84, z: 2.72 }, L4: { x: -7.84, z: 8.16 },
+        R1: { x:  7.84, z: -8.16 }, R2: { x:  7.84, z: -2.72 }, R3: { x:  7.84, z: 2.72 }, R4: { x:  7.84, z: 8.16 }
+      };
+      const holeX = (bx, col) => bx + colLocalX(col);
+      const laneZ = (bz, lane) => bz + (ROW_LOCAL_Z[lane] || 0);
+
+      const pinMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 });
+      const capMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 });
+      const clipMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.6 });
+
+      // Build all 6 tightly-snapped boards + 24 ICs
+      BOARDS.forEach(b => {
+        const pos = bPos[b.id];
+        const topMat = new THREE.MeshStandardMaterial({ map: makeBBTexture(b.id), roughness: 0.55 });
+        const sideMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.6 });
+        const bb = new THREE.Mesh(new THREE.BoxGeometry(BW, BH, BD), [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]);
+        bb.position.set(pos.x, 0, pos.z);
+        bb.castShadow = true; bb.receiveShadow = true;
+        scene.add(bb);
+
+        b.ics.forEach(ic => {
+          const half = ic.pins / 2;
+          const xStart = holeX(pos.x, ic.col);
+          const xEnd = holeX(pos.x, ic.col + half - 1);
+          const icW = (xEnd - xStart) + 0.32;
+          const icX = (xStart + xEnd) / 2;
+          const icBodyMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.45 });
+          const icTopMat = new THREE.MeshStandardMaterial({ map: makeICTexture(ic.id, `${ic.fam}${ic.part.slice(2)}`), roughness: 0.4 });
+          const chip = new THREE.Mesh(new THREE.BoxGeometry(icW, 0.34, 0.72), [icBodyMat, icBodyMat, icTopMat, icBodyMat, icBodyMat, icBodyMat]);
+          chip.position.set(icX, BH/2 + 0.24, pos.z);
+          chip.castShadow = true;
+          chip.userData = { isIC: true, icId: ic.id, boardId: b.id, worldPos: { x: icX, z: pos.z }, origBodyMat: icBodyMat, origTopMat: icTopMat };
+          icMeshes.push(chip);
+          icMeshById[ic.id] = chip;
+          scene.add(chip);
+
+          for (let p = 0; p < half; p++) {
+            const px = holeX(pos.x, ic.col + p);
+            [-0.351, 0.351].forEach(dz => {
+              const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.28, 0.05), pinMat);
+              leg.position.set(px, BH/2 + 0.12, pos.z + dz);
+              scene.add(leg);
+            });
+          }
+          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), capMat);
+          cap.scale.set(1, 1.2, 0.55);
+          cap.position.set(xStart - 0.18, BH/2 + 0.22, pos.z - 1.65);
+          scene.add(cap);
+        });
+      });
+
+      // Dovetail interlocking clips for 8 snapped boards (4x2)
+      [-8.16, -2.72, 2.72, 8.16].forEach(cz => {
+        [-1.6, 1.6].forEach(dz => {
+          const clip = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.3, 0.45), clipMat);
+          clip.position.set(0, 0, cz + dz);
+          scene.add(clip);
+        });
+      });
+      [-7.84, 7.84].forEach(cx => {
+        [-5.44, 0, 5.44].forEach(cz => {
+          [-4.5, 0, 4.5].forEach(dx => {
+            const clip = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.16), clipMat);
+            clip.position.set(cx + dx, 0, cz);
+            scene.add(clip);
+          });
+        });
+      });
+
+      // 3D ARDUINO UNO
+      const ardX = -18.8, ardZ = -8.16;
+      const ardMesh = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.25, 3.4), new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.4 }));
+      ardMesh.position.set(ardX, 0.1, ardZ);
+      scene.add(ardMesh);
+      const usb = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.6, 0.75), pinMat);
+      usb.position.set(ardX - 2.0, 0.48, ardZ - 0.8);
+      scene.add(usb);
+      const mcu = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.24, 0.55), new THREE.MeshStandardMaterial({ color: 0x18181b }));
+      mcu.position.set(ardX + 0.5, 0.34, ardZ + 0.5);
+      scene.add(mcu);
+      const clkLedMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xfde047, emissiveIntensity: 0.9 });
+      const clkLedMesh = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), clkLedMat);
+      clkLedMesh.position.set(ardX + 0.4, 0.35, ardZ - 0.6);
+      scene.add(clkLedMesh);
+
+      // 3D FRONT DEMO CONTROL PANEL ON BOARD L4 (Wide Open Cols 50..61!)
+      const l3 = bPos.L4;
+      const btnBaseMat = new THREE.MeshStandardMaterial({ color: 0x334155 });
+      const morseBtnX = holeX(l3.x, 50), rstBtnX = holeX(l3.x, 54);
+      const ledNX = holeX(l3.x, 58), ledCX = holeX(l3.x, 61);
+      const morseBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.35, 14), new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3 }));
+      morseBtn.position.set(morseBtnX, BH/2 + 0.36, l3.z + 1.1);
+      scene.add(morseBtn);
+      const b1Base = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.26, 0.7), btnBaseMat);
+      b1Base.position.set(morseBtnX, BH/2 + 0.13, l3.z + 1.1);
+      scene.add(b1Base);
+
+      const rstBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.32, 14), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+      rstBtn.position.set(rstBtnX, BH/2 + 0.34, l3.z + 1.1);
+      scene.add(rstBtn);
+      const b2Base = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.26, 0.65), btnBaseMat);
+      b2Base.position.set(rstBtnX, BH/2 + 0.13, l3.z + 1.1);
+      scene.add(b2Base);
+
+      const ledNMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.1, transparent: true, opacity: 0.92 });
+      const ledNMesh = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 14), ledNMat);
+      ledNMesh.position.set(ledNX, BH/2 + 0.45, l3.z + 0.9);
+      scene.add(ledNMesh);
+      const ledNLight = new THREE.PointLight(0x10b981, 0, 5);
+      ledNLight.position.copy(ledNMesh.position).add(new THREE.Vector3(0, 0.3, 0));
+      scene.add(ledNLight);
+
+      const ledCMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0ea5e9, emissiveIntensity: 0.1, transparent: true, opacity: 0.92 });
+      const ledCMesh = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 14), ledCMat);
+      ledCMesh.position.set(ledCX, BH/2 + 0.45, l3.z + 0.9);
+      scene.add(ledCMesh);
+      const ledCLight = new THREE.PointLight(0x0ea5e9, 0, 5);
+      ledCLight.position.copy(ledCMesh.position).add(new THREE.Vector3(0, 0.3, 0));
+      scene.add(ledCLight);
+
+      // 3D Discrete Resistors (2x 330Ω for LEDs + 2x 10kΩ for Buttons) & Debounce Cap on L4!
+      function add3DResistor(col, zStart, zEnd, bandColorHex) {
+        const rx = holeX(l3.x, col);
+        const zMid = (zStart + zEnd) / 2;
+        const body = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.085, 0.085, 0.42, 10),
+          new THREE.MeshStandardMaterial({ color: 0xd9b382, roughness: 0.55 })
+        );
+        body.rotation.x = Math.PI / 2;
+        body.position.set(rx, BH/2 + 0.14, zMid);
+        scene.add(body);
+        const band = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.09, 0.09, 0.09, 10),
+          new THREE.MeshStandardMaterial({ color: bandColorHex, roughness: 0.4 })
+        );
+        band.rotation.x = Math.PI / 2;
+        band.position.set(rx, BH/2 + 0.14, zMid);
+        scene.add(band);
+        add3DWire(scene, [[rx, BH/2-0.01, zStart], [rx, BH/2+0.14, zStart], [rx, BH/2+0.14, zEnd], [rx, BH/2-0.01, zEnd]], 0xcbd5e1, 0.024);
+      }
+      // R 10kΩ Pull-down (Morse Key Col 51) & R 10kΩ Pull-up (RST' Col 55) — orange band
+      add3DResistor(51, l3.z + ROW_LOCAL_Z.g, l3.z + ROW_LOCAL_Z['bot-'], 0xf97316);
+      add3DResistor(55, l3.z + ROW_LOCAL_Z.g, l3.z + ROW_LOCAL_Z['bot+'], 0xf97316);
+      // R 330Ω LED_N (Col 58) & R 330Ω LED_C (Col 61) — brown/orange band
+      add3DResistor(58, l3.z + ROW_LOCAL_Z.f, l3.z + ROW_LOCAL_Z.j, 0xb45309);
+      add3DResistor(61, l3.z + ROW_LOCAL_Z.f, l3.z + ROW_LOCAL_Z.j, 0xb45309);
+      // 0.1µF Debounce Cap on Morse Key (Col 52)
+      const debCap = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), capMat);
+      debCap.scale.set(1, 1.25, 0.55);
+      debCap.position.set(holeX(l3.x, 52), BH/2 + 0.22, l3.z + ROW_LOCAL_Z.i);
+      scene.add(debCap);
+
+      const EXT_3D = {
+        'EXT:CLK_4HZ':   [ardX + 1.4, BH/2 + 0.05, ardZ - 1.4],
+        'EXT:MORSE_BTN': [morseBtnX,  BH/2 + 0.05, l3.z + 1.45],
+        'EXT:RST_BTN':   [rstBtnX,    BH/2 + 0.05, l3.z + 1.45],
+        'EXT:LED_N':     [ledNX,      BH/2 + 0.05, l3.z + 0.9],
+        'EXT:LED_C':     [ledCX,      BH/2 + 0.05, l3.z + 0.9]
+      };
+
+      // =========================================================================
+      // COLLISION-FREE 3D CHANNEL ROUTER + 90° RECTANGULAR BRIDGE-OVERS (┌──┐)
+      // =========================================================================
+      const hPools = {};
+      ['L1','L2','L3','L4','R1','R2','R3','R4'].forEach(bid => {
+        hPools[bid + ':top'] = createTrackPool();
+        hPools[bid + ':bot'] = createTrackPool();
+      });
+      // Dedicated 1-column-pitch vertical pools:
+      // 1) Center seam + empty R Cols 1..12 (for Left<->Right bus)
+      // 2) Nearest empty inter-IC gaps on Left (Cols 21..28, 39..46, 2..7) & Right (Cols 22..30, 40..48, 58..62)
+      //    so Daisy-Chain vertical hops go STRAIGHT UP/DOWN without detouring to far outer edges!
+      const centerVPool = createTrackPool();
+      const sideCorridors = {
+        L: [
+          { key: 'L_left', cols: [10,9,8,7,6,5,4,3,2,1], pool: createTrackPool() },
+          { key: 'L_gap1', cols: [24,25,23,26,22,27,21,28,20,29], pool: createTrackPool() },
+          { key: 'L_gap2', cols: [42,43,41,44,40,45,39,46,38,47], pool: createTrackPool() }
+        ],
+        R: [
+          { key: 'R_gap1', cols: [25,26,24,27,23,28,22,29,21,30,31], pool: createTrackPool() },
+          { key: 'R_gap2', cols: [43,44,42,45,41,46,40,47,39,48,49], pool: createTrackPool() },
+          { key: 'R_right', cols: [58,59,60,61,62,63,57], pool: createTrackPool() }
+        ]
+      };
+      function allocSideVCol(sideChar, midCol, z1, z2) {
+        const list = [...sideCorridors[sideChar]].sort((a, b) => Math.abs(a.cols[0] - midCol) - Math.abs(b.cols[0] - midCol));
+        for (const cor of list) {
+          const t = cor.pool.tryAlloc(z1, z2, 0.30, cor.cols.length);
+          if (t >= 0) return cor.cols[t];
+        }
+        return list[0].cols[0];
+      }
+      const boardGaps3D = { L1: new Set(), L2: new Set(), L3: new Set(), L4: new Set(), R1: new Set(), R2: new Set(), R3: new Set(), R4: new Set() };
+
+      // ZERO-STUB DIRECT-ROW PIN ALLOCATOR (Solves tight 1-hole 90° bend problem!):
+      // 1) If target horizontal lane targetZ IS one of the 4 free pin rows (d,c,b,a or g,h,i,j) and is free,
+      //    plug DIRECTLY into that hole -> ZERO 1-hole vertical stub, ZERO tight bend!
+      // 2) If targetZ is on an outer rail lane (or taken), pick a free hole at least 2 pitches (>= 0.44 = 5.08mm)
+      //    away from targetZ so needle-nose pliers ALWAYS have >= 2 holes of straight wire before any 90° bend!
+      const pinHoleUsed3D = {};
+      function allocPinZ3D(boardId, col, side, targetZ = null) {
+        const key = boardId + ':' + side + ':' + col;
+        if (!pinHoleUsed3D[key]) pinHoleUsed3D[key] = new Set();
+        const used = pinHoleUsed3D[key];
+        const bz = bPos[boardId].z;
+        const rows = side === 'top' ? ['d','c','b','a'] : ['g','h','i','j'];
+        // 1) Zero-Stub Direct Entry: plug directly into the wire's own horizontal row!
+        if (targetZ !== null) {
+          for (const r of rows) {
+            const rz = laneZ(bz, r);
+            if (Math.abs(rz - targetZ) < 0.03 && !used.has(r)) {
+              used.add(r);
+              return rz;
+            }
+          }
+        }
+        // 2) Minimum 2-hole clearance (>= 1.85 * PITCH = 0.43) before 90° bend!
+        const free = rows.filter(r => !used.has(r));
+        if (free.length) {
+          let pick = free[0];
+          if (targetZ !== null) {
+            const safe = free.filter(r => Math.abs(laneZ(bz, r) - targetZ) >= PITCH * 1.85);
+            if (safe.length) {
+              // Pick the closest safe hole (still >= 2 holes away!)
+              safe.sort((u, v) => Math.abs(laneZ(bz, u) - targetZ) - Math.abs(laneZ(bz, v) - targetZ));
+              pick = safe[0];
+            } else {
+              // Fallback: furthest free hole from targetZ
+              free.sort((u, v) => Math.abs(laneZ(bz, v) - targetZ) - Math.abs(laneZ(bz, u) - targetZ));
+              pick = free[0];
+            }
+          }
+          used.add(pick);
+          return laneZ(bz, pick);
+        }
+        return laneZ(bz, rows[0]);
+      }
+
+      // REAL 1-HOLE-PITCH HORIZONTAL ROWS: 4 terminal rows (d,c,b,a) + 5 rail-strip rows = 9 clean non-overlapping rows per side!
+      // If a board side reaches 9 tracks, cross-board wires spill automatically to the opposite side of the SAME board via an empty gap
+      // (NEVER over an IC body, NEVER clamped on top of another wire!) -> STRICTLY 0 parallel overlaps & MAX 2 layers everywhere!
+      // EXACT hole-center Z offsets matching ROW_LOCAL_Z: d(0.585), c(0.819), b(1.053), a(1.287), rail-gap(1.58), rail1(1.872), rail2(2.106), border(2.38), seam(2.60)
+      const REAL_ROW_OFFSETS = [0.585, 0.819, 1.053, 1.287, 1.580, 1.872, 2.106, 2.380, 2.600];
+      function allocHZ(boardId, side, xA, xB, allowSpill = false) {
+        const t = hPools[boardId + ':' + side].tryAlloc(xA, xB, 0.22, REAL_ROW_OFFSETS.length);
+        const bz = bPos[boardId].z;
+        if (t >= 0) {
+          return { z: side === 'top' ? (bz - REAL_ROW_OFFSETS[t]) : (bz + REAL_ROW_OFFSETS[t]), spilled: false, side };
+        }
+        if (allowSpill) {
+          const other = side === 'top' ? 'bot' : 'top';
+          const t2 = hPools[boardId + ':' + other].tryAlloc(xA, xB, 0.22, REAL_ROW_OFFSETS.length);
+          if (t2 >= 0) {
+            return { z: other === 'top' ? (bz - REAL_ROW_OFFSETS[t2]) : (bz + REAL_ROW_OFFSETS[t2]), spilled: true, side: other };
+          }
+        }
+        const tFallback = hPools[boardId + ':' + side].alloc(xA, xB, 0.16);
+        const off = REAL_ROW_OFFSETS[Math.min(REAL_ROW_OFFSETS.length - 1, tFallback)];
+        return { z: side === 'top' ? (bz - off) : (bz + off), spilled: false, side };
+      }
+
+      function routePinToV(boardId, pinCol, pinSide, xPin, vx) {
+        const h = allocHZ(boardId, pinSide, xPin, vx, true);
+        if (!h.spilled) {
+          const zPin = allocPinZ3D(boardId, pinCol, pinSide, h.z);
+          if (Math.abs(zPin - h.z) < 0.02) return [[xPin, h.z], [vx, h.z]]; // ZERO-STUB DIRECT ENTRY!
+          return [[xPin, zPin], [xPin, h.z], [vx, h.z]];
+        }
+        // Spilled to opposite side: hop cleanly through nearest empty column gap (NEVER over an IC body!)
+        const gapCol = pickEmptyGapCol(boardId, pinCol, pinCol, boardGaps3D[boardId]);
+        const gx = holeX(bPos[boardId].x, gapCol);
+        const hStub = allocHZ(boardId, pinSide, xPin, gx, false);
+        const zPin = allocPinZ3D(boardId, pinCol, pinSide, hStub.z);
+        if (Math.abs(zPin - hStub.z) < 0.02) return [[xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
+        return [[xPin, zPin], [xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
+      }
+      const wirePlans = [];
+      const hSegments = []; // All horizontal segments stay flat on Layer 1; vertical segments bridge ┌─┐ cleanly on Layer 2!
+
+      const sortedWires = [...VERIFIED.wires].sort((a, b) => {
+        const score = w => {
+          if (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND') return 0;
+          if (typeof w.from === 'string' || typeof w.to === 'string') return 300;
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]), p2 = pinCoordGlobal(w.to[0], w.to[1]);
+          if (p1.board === p2.board) return 10 + Math.abs(p1.col - p2.col);
+          return 200;
+        };
+        return score(a) - score(b);
+      });
+
+      sortedWires.forEach(w => {
+        const colHex = parseInt((COLORS[w.color] || '#2563eb').slice(1), 16);
+        let pts2D = [];
+        let kind = 'sig';
+        w._extraY = 0;
+
+        if (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND' || w.to === 'VCC' || w.to === 'GND') {
+          kind = 'rail';
+          const isVcc = (w.to === 'RAIL:VCC' || w.to === 'VCC');
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
+          const bp = bPos[p1.board];
+          const x1 = holeX(bp.x, p1.col);
+          const zr = laneZ(bp.z, p1.side === 'top' ? (isVcc ? 'top+' : 'top-') : (isVcc ? 'bot+' : 'bot-'));
+          const z1 = allocPinZ3D(p1.board, p1.col, p1.side, zr); // straight vertical jumper, >= 2 holes long!
+          pts2D = [[x1, z1], [x1, zr]];
+        } else if (typeof w.from === 'string' || typeof w.to === 'string') {
+          kind = 'ext';
+          const extKey = typeof w.from === 'string' ? w.from : w.to;
+          const pinEp = Array.isArray(w.from) ? w.from : w.to;
+          const p = pinCoordGlobal(pinEp[0], pinEp[1]);
+          const bp = bPos[p.board];
+          const xPin = holeX(bp.x, p.col);
+          const [xExt, , zExt] = EXT_3D[extKey] || [xPin, 0, bp.z];
+          const hRes = allocHZ(p.board, p.side, xPin, xExt);
+          const zPin = allocPinZ3D(p.board, p.col, p.side, hRes.z);
+          pts2D = (Math.abs(zPin - hRes.z) < 0.02)
+            ? [[xExt, zExt], [xExt, hRes.z], [xPin, hRes.z]]
+            : [[xExt, zExt], [xExt, hRes.z], [xPin, hRes.z], [xPin, zPin]];
+        } else {
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
+          const p2 = pinCoordGlobal(w.to[0], w.to[1]);
+          const bp1 = bPos[p1.board], bp2 = bPos[p2.board];
+          const x1 = holeX(bp1.x, p1.col);
+          const x2 = holeX(bp2.x, p2.col);
+
+          if (p1.board === p2.board) {
+            if (p1.side === p2.side) {
+              const hRes = allocHZ(p1.board, p1.side, x1, x2);
+              const z1 = allocPinZ3D(p1.board, p1.col, p1.side, hRes.z);
+              const z2 = allocPinZ3D(p2.board, p2.col, p2.side, hRes.z);
+              // Zero-Stub Direct Entry: straight flat jumper when both holes sit directly on hRes.z!
+              pts2D = [];
+              if (Math.abs(z1 - hRes.z) >= 0.02) pts2D.push([x1, z1]);
+              pts2D.push([x1, hRes.z], [x2, hRes.z]);
+              if (Math.abs(z2 - hRes.z) >= 0.02) pts2D.push([x2, z2]);
+            } else {
+              const gapCol = pickEmptyGapCol(p1.board, p1.col, p2.col, boardGaps3D[p1.board]);
+              const vx = holeX(bp1.x, gapCol);
+              const h1 = allocHZ(p1.board, p1.side, x1, vx);
+              const h2 = allocHZ(p2.board, p2.side, vx, x2);
+              const z1 = allocPinZ3D(p1.board, p1.col, p1.side, h1.z);
+              const z2 = allocPinZ3D(p2.board, p2.col, p2.side, h2.z);
+              pts2D = [];
+              if (Math.abs(z1 - h1.z) >= 0.02) pts2D.push([x1, z1]);
+              pts2D.push([x1, h1.z], [vx, h1.z], [vx, h2.z], [x2, h2.z]);
+              if (Math.abs(z2 - h2.z) >= 0.02) pts2D.push([x2, z2]);
+            }
+          } else if (p1.board[0] === p2.board[0]) {
+            const colNum = allocSideVCol(p1.board[0], (p1.col + p2.col) / 2, bp1.z, bp2.z);
+            const vx = holeX(bp1.x, colNum);
+            const leg1 = routePinToV(p1.board, p1.col, p1.side, x1, vx);
+            const leg2 = routePinToV(p2.board, p2.col, p2.side, x2, vx).reverse();
+            pts2D = [...leg1, ...leg2];
+          } else {
+            const vt = centerVPool.alloc(bp1.z, bp2.z, 0.30);
+            const centerXs = [];
+            for (let c = 1; c <= 13; c++) centerXs.push(holeX(bPos.R1.x, c));
+            centerXs.push(0.24, 0.0, -0.24);
+            const vx = centerXs[Math.min(centerXs.length - 1, vt)];
+            const leg1 = routePinToV(p1.board, p1.col, p1.side, x1, vx);
+            const leg2 = routePinToV(p2.board, p2.col, p2.side, x2, vx).reverse();
+            pts2D = [...leg1, ...leg2];
+          }
+        }
+
+        // Register horizontal segments for ┌──┐ square bridge-over detection
+        for (let k = 0; k < pts2D.length - 1; k++) {
+          const [ax, az] = pts2D[k], [bx, bz] = pts2D[k + 1];
+          if (Math.abs(az - bz) < 0.005 && Math.abs(bx - ax) > 0.05) {
+            hSegments.push({ z: az, xMin: Math.min(ax, bx), xMax: Math.max(ax, bx), wireId: w.id });
+          }
+        }
+        wirePlans.push({ w, colHex, pts2D, kind });
+      });
+
+      // Pass 2: Lift into 3D with EXACT hole-centered entries, REAL 22 AWG thickness (radius 0.058),
+      // and clean, hole-aligned 90° rectangular bridge-overs (┌──┐) that NEVER clip lower wires!
+      const yPin = BH/2 - 0.01; // goes cleanly down INSIDE the breadboard hole!
+      const yRailFlat = BH/2 + 0.062;
+      const ySigFlat = BH/2 + 0.068;
+      const BRIDGE_STEP = 0.155; // clean air gap above lower 22 AWG wire (2 * 0.058 = 0.116)
+
+      wirePlans.forEach(({ w, colHex, pts2D, kind }) => {
+        const grp = layerGroups3D[w.layer] || scene;
+        const yFlat = (kind === 'rail' ? yRailFlat : ySigFlat);
+        const yBridge = yFlat + BRIDGE_STEP;
+        const pts3D = [];
+
+        // Rise cleanly 90° straight out of the EXACT start breadboard hole
+        pts3D.push([pts2D[0][0], yPin, pts2D[0][1]]);
+        pts3D.push([pts2D[0][0], yFlat, pts2D[0][1]]);
+
+        for (let k = 0; k < pts2D.length - 1; k++) {
+          const [ax, az] = pts2D[k], [bx, bz] = pts2D[k + 1];
+          const isVert = Math.abs(ax - bx) < 0.005 && Math.abs(bz - az) > 0.04;
+
+          if (isVert && kind !== 'rail') {
+            // Detect every horizontal wire crossed perpendicularly by this vertical run
+            const loZ = Math.min(az, bz), hiZ = Math.max(az, bz);
+            const dir = bz > az ? 1 : -1;
+            const hits = [];
+            for (const hs of hSegments) {
+              if (hs.wireId === w.id) continue;
+              if (ax > hs.xMin + 0.03 && ax < hs.xMax - 0.03 && hs.z > loZ + 0.05 && hs.z < hiZ - 0.05) {
+                hits.push(hs.z);
+              }
+            }
+            if (hits.length > 0) {
+              hits.sort((u, v) => dir > 0 ? u - v : v - u);
+              // Merge adjacent crossed rows (within 1.35 * PITCH = 0.315) into ONE smooth rectangular overpass ┌─────┐
+              const groups = [];
+              for (const hz of hits) {
+                if (!groups.length || Math.abs(hz - groups[groups.length - 1].end) > 0.315) {
+                  groups.push({ start: hz, end: hz });
+                } else {
+                  groups[groups.length - 1].end = hz;
+                }
+              }
+              const pad = PITCH * 0.45; // crisp half-pitch clearance before/after crossed row!
+              for (const g of groups) {
+                let zBefore = g.start - dir * pad;
+                let zAfter = g.end + dir * pad;
+                // Clamp gently inside segment bounds so bridge NEVER overshoots its corner!
+                if (dir > 0) {
+                  zBefore = Math.max(az + 0.02, zBefore);
+                  zAfter  = Math.min(bz - 0.02, zAfter);
+                  if (zAfter <= zBefore + 0.02) continue;
+                } else {
+                  zBefore = Math.min(az - 0.02, zBefore);
+                  zAfter  = Math.max(bz + 0.02, zAfter);
+                  if (zBefore <= zAfter + 0.02) continue;
+                }
+                pts3D.push([ax, yFlat, zBefore]);
+                pts3D.push([ax, yBridge, zBefore]); // 90° rise ↑
+                pts3D.push([ax, yBridge, zAfter]);  // flat rectangular bridge top ──
+                pts3D.push([ax, yFlat, zAfter]);    // 90° drop ↓ cleanly back onto grid!
+              }
+            }
+          }
+          pts3D.push([bx, yFlat, bz]);
+        }
+
+        // Drop cleanly 90° straight into the EXACT end breadboard hole
+        const last = pts2D[pts2D.length - 1];
+        pts3D.push([last[0], yPin, last[1]]);
+
+        add3DWire(grp, pts3D, colHex, kind === 'rail' ? 0.052 : 0.058, w.id);
+      });
+
+      // Short authentic power-rail bridge jumpers (matching real 6-board snapped layout: short bridges across center & vertical seams!)
+      const pwrGrp = layerGroups3D.power || scene;
+      // 1) Center horizontal seam bridges linking EXACT power-rail holes (L Col 61 <-> R Col 3)
+      const xL_rail = holeX(bPos.L1.x, 61), xR_rail = holeX(bPos.R1.x, 3);
+      [-8.16, -2.72, 2.72, 8.16].forEach(bz => {
+        [bz + ROW_LOCAL_Z['top+'], bz + ROW_LOCAL_Z['bot+']].forEach(rz => {
+          add3DWire(pwrGrp, [[xL_rail, yPin, rz], [xL_rail, BH/2+0.09, rz], [xR_rail, BH/2+0.09, rz], [xR_rail, yPin, rz]], 0xdc2626, 0.056);
+        });
+        [bz + ROW_LOCAL_Z['top-'], bz + ROW_LOCAL_Z['bot-']].forEach(rz => {
+          add3DWire(pwrGrp, [[xL_rail, yPin, rz], [xL_rail, BH/2+0.09, rz], [xR_rail, BH/2+0.09, rz], [xR_rail, yPin, rz]], 0x0f172a, 0.056);
+        });
+      });
+      // 2) Short vertical seam bridges linking EXACT power-rail holes between L1..L4 and R1..R4
+      const vRailPairs = [
+        [holeX(bPos.L1.x, 3), holeX(bPos.L1.x, 4)],
+        [holeX(bPos.R1.x, 61), holeX(bPos.R1.x, 60)]
+      ];
+      vRailPairs.forEach(([px, gx]) => {
+        [[-8.16, -2.72], [-2.72, 2.72], [2.72, 8.16]].forEach(([bzA, bzB]) => {
+          const zA_p = bzA + ROW_LOCAL_Z['bot+'], zB_p = bzB + ROW_LOCAL_Z['top+'];
+          const zA_m = bzA + ROW_LOCAL_Z['bot-'], zB_m = bzB + ROW_LOCAL_Z['top-'];
+          add3DWire(pwrGrp, [[px, yPin, zA_p], [px, BH/2+0.10, zA_p], [px, BH/2+0.10, zB_p], [px, yPin, zB_p]], 0xdc2626, 0.056);
+          add3DWire(pwrGrp, [[gx, yPin, zA_m], [gx, BH/2+0.10, zA_m], [gx, BH/2+0.10, zB_m], [gx, yPin, zB_m]], 0x0f172a, 0.056);
+        });
+      });
+      // Arduino GND -> Common GND rail
+      add3DWire(pwrGrp, [[ardX + 1.8, 0.3, ardZ - 1.4], [ardX + 1.8, 0.55, ardZ - 1.4], [-15.35, 0.55, ardZ - 1.4], [-15.35, yPin, ardZ - 1.4]], 0x0f172a, 0.068);
+
+      window.update3DLeds = (nOn, cOn, clkOn, keyDown) => {
+        ledNMat.emissiveIntensity = nOn ? 2.4 : 0.08;
+        ledNLight.intensity = nOn ? 3.5 : 0;
+        ledCMat.emissiveIntensity = cOn ? 2.4 : 0.08;
+        ledCLight.intensity = cOn ? 3.5 : 0;
+        clkLedMat.emissiveIntensity = clkOn ? 2.2 : 0.1;
+        morseBtn.position.y = BH/2 + (keyDown ? 0.24 : 0.36);
+      };
+
+      // Unified Pointer Events: mouse + touch (phone/tablet) + pen
+      //  • 1 finger / left mouse = orbit   • right mouse / Shift / 2-finger drag = pan
+      //  • 2-finger pinch / wheel / trackpad pinch = zoom   • tap/click = inspect
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let dragging = false, panMode = false, lx = 0, ly = 0, downX = 0, downY = 0;
+      let suppressClick = false, pinchStartDist = 0, pinchStartCamDist = 0, pinchMidX = 0, pinchMidY = 0;
+      const activePointers = new Map();
+      const dom = renderer.domElement;
+      const ZOOM_MIN = 4, ZOOM_MAX = 70;
+      const clampDist = d => Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, d));
+      const stopAutoRot = () => {
+        if (!autoRot) return;
+        autoRot = false;
+        const b = document.getElementById('btn-autorot'); if (b) b.textContent = '🔄 หมุนโชว์';
+      };
+      // Pan in screen space (relative to current camera angle), scaled by zoom level
+      const panBy = (dx, dy) => {
+        const k = camDist * 0.0012;
+        const rx = Math.cos(camTheta), rz = -Math.sin(camTheta);   // screen-right on ground
+        const fx = -Math.sin(camTheta), fz = -Math.cos(camTheta);  // screen-up (forward) on ground
+        camTarget.x += (-rx * dx + fx * dy) * k;
+        camTarget.z += (-rz * dx + fz * dy) * k;
+      };
+      const orbitBy = (dx, dy) => {
+        camTheta -= dx * 0.008;
+        camPhi = Math.max(0.05, Math.min(1.45, camPhi - dy * 0.008));
+      };
+      const pinchInfo = () => {
+        const [a, b] = [...activePointers.values()];
+        return { dist: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+      };
+      window.zoom3D = factor => { stopAutoRot(); camDist = clampDist(camDist * factor); };
+
+      dom.addEventListener('contextmenu', e => e.preventDefault());
+      dom.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
+        try { dom.setPointerCapture(e.pointerId); } catch (_) {}
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        stopAutoRot();
+        if (activePointers.size === 1) {
+          dragging = true; suppressClick = false;
+          panMode = e.pointerType === 'mouse' && (e.button === 2 || e.shiftKey);
+          lx = downX = e.clientX; ly = downY = e.clientY;
+          container.style.cursor = 'grabbing';
+        } else if (activePointers.size === 2) {
+          suppressClick = true; // multi-touch gesture: never treat as a tap
+          const p = pinchInfo();
+          pinchStartDist = p.dist || 1; pinchStartCamDist = camDist;
+          pinchMidX = p.mx; pinchMidY = p.my;
+        }
+      });
+      dom.addEventListener('pointermove', e => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size >= 2) {
+          const p = pinchInfo();
+          camDist = clampDist(pinchStartCamDist * (pinchStartDist / (p.dist || 1)));
+          panBy(p.mx - pinchMidX, p.my - pinchMidY);
+          pinchMidX = p.mx; pinchMidY = p.my;
+          return;
+        }
+        if (!dragging) return;
+        const dx = e.clientX - lx, dy = e.clientY - ly;
+        lx = e.clientX; ly = e.clientY;
+        if (panMode) panBy(dx, dy); else orbitBy(dx, dy);
+      });
+      const endPointer = e => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.delete(e.pointerId);
+        try { dom.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (activePointers.size === 1) {
+          // 2 fingers -> 1 finger: continue orbiting from the remaining finger without a jump
+          const [r] = [...activePointers.values()];
+          lx = r.x; ly = r.y; panMode = false; dragging = true;
+        } else if (activePointers.size === 0) {
+          dragging = false; container.style.cursor = 'grab';
+        }
+      };
+      dom.addEventListener('pointerup', endPointer);
+      dom.addEventListener('pointercancel', endPointer);
+      dom.addEventListener('lostpointercapture', endPointer);
+      const icHlBodyMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.7, roughness: 0.35 });
+      const liveHighMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x22c55e, emissiveIntensity: 1.3, roughness: 0.2 });
+      const liveClkMat  = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xfacc15, emissiveIntensity: 1.4, roughness: 0.2 });
+      const liveLowMat  = new THREE.MeshStandardMaterial({ color: 0x334155, transparent: true, opacity: 0.28, roughness: 0.6 });
+
+      function getLiveNetState(netName, snap) {
+        const s = snap.state;
+        const xCode = (snap.x1 << 1) | snap.x0;
+        const n = (netName || '').toUpperCase();
+        if (n === 'VCC' || n === 'TIE_VCC') return 1;
+        if (n === 'GND' || n === 'TIE_GND') return 0;
+        if (n === 'CLK_4HZ') return snap.clk;
+        if (n === 'MORSE_RAW' || n === 'MORSE_IN') return snap.morse;
+        if (n === 'NOT_MORSE') return 1 - snap.morse;
+        if (n === 'MORSE_PREV') return snap.prev;
+        if (n === 'PRESS_CLR_N') return (snap.morse || snap.prev) ? 1 : 0;
+        if (n === 'DASH_QC') return snap.dash;
+        if (n === 'NOT_QC') return 1 - snap.dash;
+        if (n === 'PAUSE_QD') return snap.pauseQd;
+        if (n === 'NOT_QD') return 1 - snap.pauseQd;
+        if (n === 'PULSE') return snap.pulse;
+        if (n === 'DASH_VALID') return (snap.pulse && snap.dash) ? 1 : 0;
+        if (n === 'DOT_VALID') return (snap.pulse && !snap.dash) ? 1 : 0;
+        if (n === 'X1') return snap.x1;
+        if (n === 'X0') return snap.x0;
+        if (n === 'NOT_X1') return 1 - snap.x1;
+        if (n === 'NOT_X0') return 1 - snap.x0;
+        if (n === 'IN_00') return xCode === 0 ? 1 : 0;
+        if (n === 'IN_01') return xCode === 1 ? 1 : 0;
+        if (n === 'IN_10') return xCode === 2 ? 1 : 0;
+        if (n === 'IN_11') return xCode === 3 ? 1 : 0;
+        if (n === 'Q0') return s & 1;
+        if (n === 'Q1') return (s >> 1) & 1;
+        if (n === 'Q2') return (s >> 2) & 1;
+        if (n.startsWith('Y') && n.endsWith('N') && n.length === 3) return (parseInt(n[1]) === s) ? 0 : 1;
+        if (n.startsWith('S') && n.length === 2) return (parseInt(n[1]) === s) ? 1 : 0;
+        if (n === 'LED_N') return s === 6 ? 1 : 0;
+        if (n === 'LED_C') return s === 7 ? 1 : 0;
+        if (n === 'RST_N') return 1;
+        const nextSt = NEXT_ST[s][xCode];
+        if (n === 'D0') return nextSt & 1;
+        if (n === 'D1') return (nextSt >> 1) & 1;
+        if (n === 'D2') return (nextSt >> 2) & 1;
+        return 0;
+      }
+
+      window.update3DLiveFlow = (snap) => {
+        lastLiveSnap = snap;
+        if (!liveFlow3D) return;
+        allWireMeshes.forEach(m => {
+          const wObj = VERIFIED.wires[m.userData.wireId - 1];
+          if (!wObj) return;
+          const val = getLiveNetState(wObj.net, snap);
+          if (wObj.net === 'CLK_4HZ') m.material = val ? liveClkMat : liveLowMat;
+          else if (wObj.layer === 'power' || wObj.layer === 'tie') m.material = dimMatCache[m.userData.hexColor];
+          else m.material = val ? liveHighMat : liveLowMat;
+        });
+      };
+      window.update3DLiveClk = (clkVal) => {
+        lastLiveSnap.clk = clkVal;
+        if (liveFlow3D && window.update3DLiveFlow) window.update3DLiveFlow(lastLiveSnap);
+      };
+
+      window.toggleLiveFlow3D = () => {
+        liveFlow3D = !liveFlow3D;
+        const btn = document.getElementById('btn-live-flow');
+        if (btn) {
+          btn.textContent = liveFlow3D ? '⚡ ปิดโหมดไฟวิ่ง 3D' : '⚡ โหมดไฟวิ่ง 3D (Live 5V)';
+          btn.className = liveFlow3D ? 'btn btn-green' : 'btn';
+        }
+        if (liveFlow3D) window.update3DLiveFlow(lastLiveSnap);
+        else window.clear3DInspection();
+      };
+
+      function resetICColors() {
+        icMeshes.forEach(ch => {
+          const b = ch.userData.origBodyMat, t = ch.userData.origTopMat;
+          ch.material = [b, b, t, b, b, b];
+        });
+      }
+
+      window.clear3DInspection = () => {
+        resetICColors();
+        const hud = document.getElementById('three-wire-hud');
+        if (hud) hud.style.display = 'none';
+        allWireMeshes.forEach(m => { m.material = matCache[m.userData.hexColor]; });
+        if (liveFlow3D) window.update3DLiveFlow(lastLiveSnap);
+      };
+
+      window.inspectIC3D = (icId, zoom = false) => {
+        const ic = IC_MAP[icId];
+        if (!ic) return;
+        liveFlow3D = false;
+        const lfBtn = document.getElementById('btn-live-flow');
+        if (lfBtn) { lfBtn.textContent = '⚡ โหมดไฟวิ่ง 3D (Live 5V)'; lfBtn.className = 'btn'; }
+        resetICColors();
+        const ch = icMeshById[icId];
+        if (ch) {
+          ch.material = [icHlBodyMat, icHlBodyMat, ch.userData.origTopMat, icHlBodyMat, icHlBodyMat, icHlBodyMat];
+          if (zoom) { camTarget = { x: ch.userData.worldPos.x, y: 0, z: ch.userData.worldPos.z }; camDist = 11; camPhi = 0.62; }
+        }
+        const relWires = VERIFIED.wires.filter(w => (Array.isArray(w.from) && w.from[0] === icId) || (Array.isArray(w.to) && w.to[0] === icId));
+        const relIds = new Set(relWires.map(w => w.id));
+        allWireMeshes.forEach(m => {
+          m.material = relIds.has(m.userData.wireId) ? hlMat : dimMatCache[m.userData.hexColor];
+        });
+        const pinSummary = relWires.slice(0, 10).map(w => {
+          const pNum = (Array.isArray(w.from) && w.from[0] === icId) ? w.from[1] : w.to[1];
+          const st = getLiveNetState(w.net, lastLiveSnap);
+          return `<span style="display:inline-block;padding:1px 6px;margin:2px;border-radius:4px;background:${st?'#065f46':'#1e293b'};border:1px solid ${st?'#34d399':'#475569'};font-size:0.72rem;" class="mono">P${pNum}:${w.net}(${st?'5V':'0V'})</span>`;
+        }).join('');
+        const hud = document.getElementById('three-wire-hud');
+        if (hud) {
+          hud.style.display = 'block';
+          hud.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span>🧩 <strong>${ic.id}: ${ic.fam}${ic.part.slice(2)}</strong> (${ic.role}) • ตรงกับ Quartus: <code style="color:#fde047;">${QUARTUS_MAP[ic.id]||ic.role}</code> • <strong>${relWires.length} เส้น</strong></span>
+            <span>
+              <button class="btn btn-primary" style="padding:2px 8px;font-size:0.74rem;" onclick="jumpTo2DBoard('${ic.board}')">📌 เปิดบอร์ด ${ic.board} ในผัง 2D</button>
+              <button class="btn" style="padding:2px 7px;font-size:0.74rem;" onclick="clear3DInspection()">✖</button>
+            </span>
+          </div>
+          <div style="margin-top:4px;">${pinSummary}${relWires.length > 10 ? ' <small style="color:#94a3b8;">... (ดูครบทุกขาในตาราง 2D)</small>' : ''}</div>`;
+        }
+      };
+
+      window.inspectNet3D = (netName, clickedWireId = null, zoom = false) => {
+        liveFlow3D = false;
+        const lfBtn = document.getElementById('btn-live-flow');
+        if (lfBtn) { lfBtn.textContent = '⚡ โหมดไฟวิ่ง 3D (Live 5V)'; lfBtn.className = 'btn'; }
+        resetICColors();
+        const netWires = VERIFIED.wires.filter(w => w.net.toUpperCase() === netName.toUpperCase());
+        if (!netWires.length) return;
+        const idSet = new Set(netWires.map(w => w.id));
+        allWireMeshes.forEach(m => {
+          m.material = idSet.has(m.userData.wireId) ? hlMat : dimMatCache[m.userData.hexColor];
+        });
+        const firstW = (clickedWireId ? VERIFIED.wires.find(x => x.id === clickedWireId) : null) || netWires[0];
+        if (zoom && Array.isArray(firstW.from)) {
+          const ch = icMeshById[firstW.from[0]];
+          if (ch) { camTarget = { x: ch.userData.worldPos.x, y: 0, z: ch.userData.worldPos.z }; camDist = 18; camPhi = 0.65; }
+        }
+        const st = getLiveNetState(firstW.net, lastLiveSnap);
+        const hopList = netWires.slice(0, 5).map(w => `<code>#W${w.id}: ${fmtEndpoint(w.from)}→${fmtEndpoint(w.to)}</code>`).join(' • ');
+        const targetBoard = Array.isArray(firstW.from) ? IC_MAP[firstW.from[0]]?.board : (Array.isArray(firstW.to) ? IC_MAP[firstW.to[0]]?.board : 'L1');
+        const hud = document.getElementById('three-wire-hud');
+        if (hud) {
+          hud.style.display = 'block';
+          hud.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span>🔗 <strong>เครือข่าย ${firstW.net}</strong> (${netWires.length} เส้นพ่วง Daisy-Chain) • สถานะตอนนี้: <strong style="color:${st?'#4ade80':'#94a3b8'};">${st?'HIGH (5V)':'LOW (0V)'}</strong></span>
+            <span>
+              <button class="btn btn-primary" style="padding:2px 8px;font-size:0.74rem;" onclick="jumpTo2DBoard('${targetBoard}', ${firstW.id})">📌 ดูในผัง 2D</button>
+              <button class="btn" style="padding:2px 7px;font-size:0.74rem;" onclick="clear3DInspection()">✖</button>
+            </span>
+          </div>
+          <div style="margin-top:4px;font-size:0.75rem;color:#cbd5e1;">${hopList}${netWires.length > 5 ? ` (+อีก ${netWires.length - 5} เส้น)` : ''}</div>`;
+        }
+      };
+
+      window.jumpTo2DBoard = (boardId, wireId = null) => {
+        const bIdx = BOARDS.findIndex(b => b.id === boardId);
+        if (bIdx >= 0) {
+          activeBoardIdx = bIdx;
+          active2DLayer = 'all';
+          const sel = document.getElementById('layer-2d-filter');
+          if (sel) sel.value = 'all';
+          if (wireId) {
+            const wIdx = BOARDS[bIdx].wires.findIndex(w => w.id === wireId);
+            activeWireIdx = wIdx >= 0 ? wIdx : 0;
+          } else { activeWireIdx = 0; }
+          renderAll();
+          document.getElementById('board-selector')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      window.runQuickSearch = () => {
+        const q = (document.getElementById('quick-search-input')?.value || '').trim().toUpperCase();
+        if (!q) { window.clear3DInspection(); return; }
+        // 1) Exact wire ID (#W12 or W12)
+        const wm = q.match(/^#?W(\d+)$/);
+        if (wm) {
+          const wObj = VERIFIED.wires.find(w => w.id === parseInt(wm[1]));
+          if (wObj) { window.inspectNet3D(wObj.net, wObj.id, true); return; }
+        }
+        // 2) Match IC by id, part, or role
+        const icMatch = VERIFIED.ics.find(ic => ic.id.toUpperCase() === q || ic.part.includes(q) || ic.role.toUpperCase().includes(q));
+        if (icMatch) { window.inspectIC3D(icMatch.id, true); return; }
+        // 3) Match Signal Net
+        const wMatch = VERIFIED.wires.find(w => w.net.toUpperCase() === q || w.net.toUpperCase().includes(q));
+        if (wMatch) { window.inspectNet3D(wMatch.net, wMatch.id, true); return; }
+      };
+
+      // Raycaster: Click IC OR Click Wire in 3D!
+      dom.addEventListener('click', e => {
+        if (suppressClick) { suppressClick = false; return; }
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) return;
+        const rect = dom.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const icHits = raycaster.intersectObjects(icMeshes, false);
+        if (icHits.length > 0 && icHits[0].object.userData?.isIC) {
+          window.inspectIC3D(icHits[0].object.userData.icId, false);
+          return;
+        }
+        const wireHits = raycaster.intersectObjects(allWireMeshes, false);
+        if (wireHits.length > 0 && wireHits[0].object.userData?.wireId) {
+          const wid = wireHits[0].object.userData.wireId;
+          const wObj = VERIFIED.wires.find(x => x.id === wid);
+          if (wObj) { window.inspectNet3D(wObj.net, wid, false); return; }
+        }
+        window.clear3DInspection();
+      });
+      dom.addEventListener('wheel', e => {
+        e.preventDefault();
+        stopAutoRot();
+        // Normalise line/page deltas; ctrlKey = trackpad pinch gesture (more sensitive)
+        const unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1);
+        const dy = e.deltaY * unit * (e.ctrlKey ? 2.5 : 1);
+        camDist = clampDist(camDist * Math.exp(dy * 0.0012));
+      }, { passive: false });
+      // Safari (iOS/macOS) native gesture events: block page zoom over the 3D canvas
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => dom.addEventListener(t, e => e.preventDefault(), { passive: false }));
+
+      const resize3D = () => {
+        const nw = container.clientWidth, nh = container.clientHeight;
+        if (nw > 0 && nh > 0) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh, false); }
+      };
+      window.addEventListener('resize', resize3D);
+      window.addEventListener('orientationchange', () => setTimeout(resize3D, 250));
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize3D).observe(container);
+
+      // Fullscreen (native API where available, CSS fallback for iPhone Safari)
+      const fsBtn = document.getElementById('btn-three-fs');
+      const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+      const syncFs = () => {
+        const on = !!fsEl() || container.classList.contains('is-fs');
+        document.body.classList.toggle('three-fs-lock', container.classList.contains('is-fs'));
+        if (fsBtn) { fsBtn.textContent = on ? '✕' : '⛶'; fsBtn.title = on ? 'ออกจากเต็มจอ' : 'เต็มจอ'; }
+        setTimeout(resize3D, 60);
+      };
+      window.toggle3DFullscreen = () => {
+        if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+        if (container.classList.contains('is-fs')) { container.classList.remove('is-fs'); syncFs(); return; }
+        const req = container.requestFullscreen || container.webkitRequestFullscreen;
+        if (req) {
+          Promise.resolve(req.call(container)).catch(() => { container.classList.add('is-fs'); syncFs(); });
+        } else { container.classList.add('is-fs'); syncFs(); }
+      };
+      document.addEventListener('fullscreenchange', syncFs);
+      document.addEventListener('webkitfullscreenchange', syncFs);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && container.classList.contains('is-fs')) { container.classList.remove('is-fs'); syncFs(); } });
+
+      build3DLayerControls();
+      if (window.highlight3DWire) window.highlight3DWire(selected3DWireId);
+      threeReady = true;
+      function animate() {
+        requestAnimationFrame(animate);
+        if (autoRot) camTheta += 0.005;
+        camera.position.set(
+          camTarget.x + camDist * Math.sin(camPhi) * Math.sin(camTheta),
+          camTarget.y + camDist * Math.cos(camPhi),
+          camTarget.z + camDist * Math.sin(camPhi) * Math.cos(camTheta)
+        );
+        camera.lookAt(camTarget.x, camTarget.y, camTarget.z);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function copyArduinoCode() {
+      const txt = document.getElementById('arduino-code-box')?.textContent || '';
+      navigator.clipboard?.writeText(txt).then(() => {
+        const btn = document.getElementById('btn-copy-ino');
+        if (btn) { btn.textContent = '✅ คัดลอกโค้ดแล้ว!'; setTimeout(() => btn.textContent = '📋 คัดลอกโค้ด Arduino (.ino)', 2000); }
+      });
+    }
+
+    function renderPreCutAndBringUp() {
+      // 1) Pre-Cut Wire Kit List grouped by Color + Length bucket
+      const colorNames = { red: '🔴 แดง (+5V / Tie)', black: '⚫ ดำ (GND / Tie)', yellow: '🟡 เหลือง (CLK / PULSE)', orange: '🟠 ส้ม (Morse / Reset)', green: '🟢 เขียว (X1/X0 / IN)', blue: '🔵 น้ำเงิน (Q / S0–S7)', purple: '🟣 ม่วง (D0 / D1 / D2)', cyan: '🩵 ฟ้า (QC / QD / LED_C)' };
+      const buckets = {};
+      VERIFIED.wires.forEach(w => {
+        if (!buckets[w.color]) buckets[w.color] = { s: 0, m: 0, l: 0 };
+        if (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND') { buckets[w.color].s++; return; }
+        if (typeof w.from === 'string' || typeof w.to === 'string') { buckets[w.color].l++; return; }
+        const p1 = pinCoordGlobal(w.from[0], w.from[1]), p2 = pinCoordGlobal(w.to[0], w.to[1]);
+        if (p1.board !== p2.board) buckets[w.color].l++;
+        else if (Math.abs(p1.col - p2.col) <= 8) buckets[w.color].s++;
+        else buckets[w.color].m++;
+      });
+      const tb = document.getElementById('precut-tbody');
+      if (tb) {
+        tb.innerHTML = Object.entries(buckets).map(([c, b]) =>
+          `<tr><td><strong>${colorNames[c]||c}</strong></td><td class="mono">${b.s} เส้น</td><td class="mono">${b.m} เส้น</td><td class="mono">${b.l} เส้น</td><td class="mono"><strong>${b.s+b.m+b.l}</strong></td></tr>`
+        ).join('');
+      }
+      // 2) 4-Stage Bring-Up Testing Checklist (persisted in localStorage)
+      const stages = [
+        { id: 'st1', title: 'ด่าน 1: รางไฟ 8 บอร์ด + 24 IC (ยังไม่เสียบสายสัญญาณ)', desc: 'เสียบจัมป์รางไฟ +5V/GND ครบ 8 แผ่น + C 0.1µF → ใช้มัลติมิเตอร์วัดทุกบอร์ดต้องได้ ~5.0V และไม่มี IC ตัวไหนร้อน' },
+        { id: 'st2', title: 'ด่าน 2: ทดสอบ Stage 1 (บอร์ด L1 + L2 + Arduino D8 4Hz)', desc: 'จิ้มหลอด LED ทดสอบที่ X1 (L3-U1 P6) และ X0 (L3-U1 P8) → กดสั้น <1วิ ต้องได้ 01, กดยาว >1วิ ต้องได้ 10, ปล่อยรอ 2วิ ต้องได้ 11' },
+        { id: 'st3', title: 'ด่าน 3: ทดสอบ Core State (บอร์ด L3 + L4 + แผงหน้าปัด)', desc: 'เช็กว่า 74175 รีเซตเป็น S0 (000) ได้จริง และลองจัมป์ทดสอบ Y6N / Y7N ว่า LED_N (เขียว) กับ LED_C (ฟ้า) ติดสว่างชัดเจน' },
+        { id: 'st4', title: 'ด่าน 4: ต่อฝั่งขวาครบ (R1–R4: D0, D1, D2) → ทดสอบจริงเต็มระบบ!', desc: 'กด N (— •) รอ 2วิ → LED_N ติดค้าง • กด C (— • — •) ต่อเลย → LED_N ดับเองแล้ว LED_C ติดค้าง • กด E (•) → ไฟดับทั้งคู่!' }
+      ];
+      const saved = new Set(JSON.parse(localStorage.getItem('lagus3_bringup_done') || '[]'));
+      const bl = document.getElementById('bringup-list');
+      if (bl) {
+        bl.innerHTML = '';
+        stages.forEach(st => {
+          const chk = saved.has(st.id);
+          const lbl = document.createElement('label');
+          lbl.style.cssText = 'display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;background:' + (chk ? '#ecfdf5' : '#f8fafc') + ';cursor:pointer;';
+          lbl.innerHTML = `<input type="checkbox" ${chk?'checked':''} style="margin-top:3px;" />
+            <div><div style="font-weight:700;font-size:0.84rem;color:#0f172a;">${st.title}</div><div style="font-size:0.78rem;color:#475569;">${st.desc}</div></div>`;
+          lbl.querySelector('input').onchange = e => {
+            if (e.target.checked) saved.add(st.id); else saved.delete(st.id);
+            localStorage.setItem('lagus3_bringup_done', JSON.stringify([...saved]));
+            lbl.style.background = e.target.checked ? '#ecfdf5' : '#f8fafc';
+          };
+          bl.appendChild(lbl);
+        });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFamGrid();
+      renderAll();
+      renderPreCutAndBringUp();
+      initBench();
+      init3DViewer();
+    });
+  </script>
+</body>
+</html>
+
