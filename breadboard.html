@@ -4935,7 +4935,8 @@ void loop() {
         return [[xPin, zPin], [xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
       }
       const wirePlans = [];
-      const hSegments = []; // All horizontal segments stay flat on Layer 1; vertical segments bridge ┌─┐ cleanly on Layer 2!
+      const hSegments = [];     // Horizontal segments (signal + seam bridges) -> vertical wires jump over at yVBridge
+      const vRailSegments = []; // Vertical VCC/GND/tie-off & seam jumpers -> horizontal signal wires jump over at yHBridge!
 
       const sortedWires = [...VERIFIED.wires].sort((a, b) => {
         const score = w => {
@@ -5023,27 +5024,61 @@ void loop() {
           }
         }
 
-        // Register horizontal segments for ┌──┐ square bridge-over detection
+        // Register horizontal segments for vertical ┌──┐ bridges AND vertical rail segments for horizontal ┌──┐ bridges!
         for (let k = 0; k < pts2D.length - 1; k++) {
           const [ax, az] = pts2D[k], [bx, bz] = pts2D[k + 1];
           if (Math.abs(az - bz) < 0.005 && Math.abs(bx - ax) > 0.05) {
             hSegments.push({ z: az, xMin: Math.min(ax, bx), xMax: Math.max(ax, bx), wireId: w.id });
+          } else if (kind === 'rail' && Math.abs(ax - bx) < 0.005 && Math.abs(bz - az) > 0.04) {
+            vRailSegments.push({ x: ax, zMin: Math.min(az, bz), zMax: Math.max(az, bz), wireId: w.id });
           }
         }
         wirePlans.push({ w, colHex, pts2D, kind });
       });
 
-      // Pass 2: Lift into 3D with EXACT hole-centered entries, REAL 22 AWG thickness (radius 0.058),
-      // and clean, hole-aligned 90° rectangular bridge-overs (┌──┐) that NEVER clip lower wires!
       const yPin = BH/2 - 0.01; // goes cleanly down INSIDE the breadboard hole!
       const yRailFlat = BH/2 + 0.062;
-      const ySigFlat = BH/2 + 0.068;
-      const BRIDGE_STEP = 0.155; // clean air gap above lower 22 AWG wire (2 * 0.058 = 0.116)
+      const ySigFlat = BH/2 + 0.072;
+      const H_BRIDGE_STEP = 0.22; // crisp ┌──┐ overpass when horizontal signal wires cross vertical rail/tie-off jumpers
+      const V_BRIDGE_STEP = 0.32; // unmistakable ┌──┐ overpass when vertical signal wires cross horizontal wires (visible from iso 3D!)
 
+      // Short authentic power-rail bridge jumpers placed flat on yRailFlat & registered BEFORE Pass 2 so cross-board wires bridge cleanly over them!
+      const pwrGrp = layerGroups3D.power || scene;
+      // 1) Center horizontal seam bridges linking EXACT power-rail holes (L Col 61 <-> R Col 3)
+      const xL_rail = holeX(bPos.L1.x, 61), xR_rail = holeX(bPos.R1.x, 3);
+      [-8.16, -2.72, 2.72, 8.16].forEach(bz => {
+        [bz + ROW_LOCAL_Z['top+'], bz + ROW_LOCAL_Z['bot+']].forEach(rz => {
+          add3DWire(pwrGrp, [[xL_rail, yPin, rz], [xL_rail, yRailFlat, rz], [xR_rail, yRailFlat, rz], [xR_rail, yPin, rz]], 0xdc2626, 0.056);
+          hSegments.push({ z: rz, xMin: Math.min(xL_rail, xR_rail), xMax: Math.max(xL_rail, xR_rail), wireId: -1 });
+        });
+        [bz + ROW_LOCAL_Z['top-'], bz + ROW_LOCAL_Z['bot-']].forEach(rz => {
+          add3DWire(pwrGrp, [[xL_rail, yPin, rz], [xL_rail, yRailFlat, rz], [xR_rail, yRailFlat, rz], [xR_rail, yPin, rz]], 0x0f172a, 0.056);
+          hSegments.push({ z: rz, xMin: Math.min(xL_rail, xR_rail), xMax: Math.max(xL_rail, xR_rail), wireId: -1 });
+        });
+      });
+      // 2) Short vertical seam bridges linking EXACT power-rail holes between L1..L4 and R1..R4
+      const vRailPairs = [
+        [holeX(bPos.L1.x, 3), holeX(bPos.L1.x, 4)],
+        [holeX(bPos.R1.x, 61), holeX(bPos.R1.x, 60)]
+      ];
+      vRailPairs.forEach(([px, gx]) => {
+        [[-8.16, -2.72], [-2.72, 2.72], [2.72, 8.16]].forEach(([bzA, bzB]) => {
+          const zA_p = bzA + ROW_LOCAL_Z['bot+'], zB_p = bzB + ROW_LOCAL_Z['top+'];
+          const zA_m = bzA + ROW_LOCAL_Z['bot-'], zB_m = bzB + ROW_LOCAL_Z['top-'];
+          add3DWire(pwrGrp, [[px, yPin, zA_p], [px, yRailFlat, zA_p], [px, yRailFlat, zB_p], [px, yPin, zB_p]], 0xdc2626, 0.056);
+          vRailSegments.push({ x: px, zMin: Math.min(zA_p, zB_p), zMax: Math.max(zA_p, zB_p), wireId: -1 });
+          add3DWire(pwrGrp, [[gx, yPin, zA_m], [gx, yRailFlat, zA_m], [gx, yRailFlat, zB_m], [gx, yPin, zB_m]], 0x0f172a, 0.056);
+          vRailSegments.push({ x: gx, zMin: Math.min(zA_m, zB_m), zMax: Math.max(zA_m, zB_m), wireId: -1 });
+        });
+      });
+
+      // Pass 2: Lift into 3D with EXACT hole-centered entries, REAL 22 AWG thickness (radius 0.058),
+      // and clean, hole-aligned 90° rectangular bridge-overs (┌──┐) over EVERY crossing (0 clipping)!
       wirePlans.forEach(({ w, colHex, pts2D, kind }) => {
         const grp = layerGroups3D[w.layer] || scene;
         const yFlat = (kind === 'rail' ? yRailFlat : ySigFlat);
-        const yBridge = yFlat + BRIDGE_STEP;
+        const yHBridge = ySigFlat + H_BRIDGE_STEP;
+        const yVBridge = ySigFlat + V_BRIDGE_STEP;
         const pts3D = [];
 
         // Rise cleanly 90° straight out of the EXACT start breadboard hole
@@ -5052,10 +5087,11 @@ void loop() {
 
         for (let k = 0; k < pts2D.length - 1; k++) {
           const [ax, az] = pts2D[k], [bx, bz] = pts2D[k + 1];
-          const isVert = Math.abs(ax - bx) < 0.005 && Math.abs(bz - az) > 0.04;
+          const isVert  = Math.abs(ax - bx) < 0.005 && Math.abs(bz - az) > 0.04;
+          const isHoriz = Math.abs(az - bz) < 0.005 && Math.abs(bx - ax) > 0.04;
 
           if (isVert && kind !== 'rail') {
-            // Detect every horizontal wire crossed perpendicularly by this vertical run
+            // Case A: Vertical signal wire jumps over every horizontal wire / center seam bridge at yVBridge
             const loZ = Math.min(az, bz), hiZ = Math.max(az, bz);
             const dir = bz > az ? 1 : -1;
             const hits = [];
@@ -5067,10 +5103,10 @@ void loop() {
             }
             if (hits.length > 0) {
               hits.sort((u, v) => dir > 0 ? u - v : v - u);
-              // Merge adjacent crossed rows (within 1.35 * PITCH = 0.315) into ONE smooth rectangular overpass ┌─────┐
+              // Merge adjacent crossed rows (within 1.45 * PITCH = 0.34) into ONE smooth rectangular overpass ┌─────┐
               const groups = [];
               for (const hz of hits) {
-                if (!groups.length || Math.abs(hz - groups[groups.length - 1].end) > 0.315) {
+                if (!groups.length || Math.abs(hz - groups[groups.length - 1].end) > 0.34) {
                   groups.push({ start: hz, end: hz });
                 } else {
                   groups[groups.length - 1].end = hz;
@@ -5091,9 +5127,49 @@ void loop() {
                   if (zBefore <= zAfter + 0.02) continue;
                 }
                 pts3D.push([ax, yFlat, zBefore]);
-                pts3D.push([ax, yBridge, zBefore]); // 90° rise ↑
-                pts3D.push([ax, yBridge, zAfter]);  // flat rectangular bridge top ──
-                pts3D.push([ax, yFlat, zAfter]);    // 90° drop ↓ cleanly back onto grid!
+                pts3D.push([ax, yVBridge, zBefore]); // 90° rise ↑
+                pts3D.push([ax, yVBridge, zAfter]);  // flat rectangular bridge top ──
+                pts3D.push([ax, yFlat, zAfter]);     // 90° drop ↓ cleanly back onto grid!
+              }
+            }
+          } else if (isHoriz && kind !== 'rail') {
+            // Case B: Horizontal signal wire jumps over vertical VCC/GND/tie-off/seam jumpers at yHBridge (matches 2D!)
+            const loX = Math.min(ax, bx), hiX = Math.max(ax, bx);
+            const dirX = bx > ax ? 1 : -1;
+            const hitsX = [];
+            for (const vr of vRailSegments) {
+              if (vr.wireId === w.id) continue;
+              if (vr.x > loX + 0.04 && vr.x < hiX - 0.04 && az > vr.zMin + 0.02 && az < vr.zMax - 0.02) {
+                hitsX.push(vr.x);
+              }
+            }
+            if (hitsX.length > 0) {
+              hitsX.sort((u, v) => dirX > 0 ? u - v : v - u);
+              const groupsX = [];
+              for (const hx of hitsX) {
+                if (!groupsX.length || Math.abs(hx - groupsX[groupsX.length - 1].end) > 0.351) {
+                  groupsX.push({ start: hx, end: hx });
+                } else {
+                  groupsX[groupsX.length - 1].end = hx;
+                }
+              }
+              const padX = PITCH * 0.45;
+              for (const g of groupsX) {
+                let xBefore = g.start - dirX * padX;
+                let xAfter  = g.end + dirX * padX;
+                if (dirX > 0) {
+                  xBefore = Math.max(ax + 0.02, xBefore);
+                  xAfter  = Math.min(bx - 0.02, xAfter);
+                  if (xAfter <= xBefore + 0.02) continue;
+                } else {
+                  xBefore = Math.min(ax - 0.02, xBefore);
+                  xAfter  = Math.max(bx + 0.02, xAfter);
+                  if (xBefore <= xAfter + 0.02) continue;
+                }
+                pts3D.push([xBefore, yFlat, az]);
+                pts3D.push([xBefore, yHBridge, az]); // 90° rise ↑
+                pts3D.push([xAfter, yHBridge, az]);  // flat rectangular bridge top ──
+                pts3D.push([xAfter, yFlat, az]);     // 90° drop ↓ cleanly back onto grid!
               }
             }
           }
@@ -5107,31 +5183,6 @@ void loop() {
         add3DWire(grp, pts3D, colHex, kind === 'rail' ? 0.052 : 0.058, w.id);
       });
 
-      // Short authentic power-rail bridge jumpers (matching real 6-board snapped layout: short bridges across center & vertical seams!)
-      const pwrGrp = layerGroups3D.power || scene;
-      // 1) Center horizontal seam bridges linking EXACT power-rail holes (L Col 61 <-> R Col 3)
-      const xL_rail = holeX(bPos.L1.x, 61), xR_rail = holeX(bPos.R1.x, 3);
-      [-8.16, -2.72, 2.72, 8.16].forEach(bz => {
-        [bz + ROW_LOCAL_Z['top+'], bz + ROW_LOCAL_Z['bot+']].forEach(rz => {
-          add3DWire(pwrGrp, [[xL_rail, yPin, rz], [xL_rail, BH/2+0.09, rz], [xR_rail, BH/2+0.09, rz], [xR_rail, yPin, rz]], 0xdc2626, 0.056);
-        });
-        [bz + ROW_LOCAL_Z['top-'], bz + ROW_LOCAL_Z['bot-']].forEach(rz => {
-          add3DWire(pwrGrp, [[xL_rail, yPin, rz], [xL_rail, BH/2+0.09, rz], [xR_rail, BH/2+0.09, rz], [xR_rail, yPin, rz]], 0x0f172a, 0.056);
-        });
-      });
-      // 2) Short vertical seam bridges linking EXACT power-rail holes between L1..L4 and R1..R4
-      const vRailPairs = [
-        [holeX(bPos.L1.x, 3), holeX(bPos.L1.x, 4)],
-        [holeX(bPos.R1.x, 61), holeX(bPos.R1.x, 60)]
-      ];
-      vRailPairs.forEach(([px, gx]) => {
-        [[-8.16, -2.72], [-2.72, 2.72], [2.72, 8.16]].forEach(([bzA, bzB]) => {
-          const zA_p = bzA + ROW_LOCAL_Z['bot+'], zB_p = bzB + ROW_LOCAL_Z['top+'];
-          const zA_m = bzA + ROW_LOCAL_Z['bot-'], zB_m = bzB + ROW_LOCAL_Z['top-'];
-          add3DWire(pwrGrp, [[px, yPin, zA_p], [px, BH/2+0.10, zA_p], [px, BH/2+0.10, zB_p], [px, yPin, zB_p]], 0xdc2626, 0.056);
-          add3DWire(pwrGrp, [[gx, yPin, zA_m], [gx, BH/2+0.10, zA_m], [gx, BH/2+0.10, zB_m], [gx, yPin, zB_m]], 0x0f172a, 0.056);
-        });
-      });
       // Arduino GND -> Common GND rail
       add3DWire(pwrGrp, [[ardX + 1.8, 0.3, ardZ - 1.4], [ardX + 1.8, 0.55, ardZ - 1.4], [-15.35, 0.55, ardZ - 1.4], [-15.35, yPin, ardZ - 1.4]], 0x0f172a, 0.068);
 
