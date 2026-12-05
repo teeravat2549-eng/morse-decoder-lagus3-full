@@ -3477,7 +3477,7 @@ window.VERIFIED_BB = {
       <div class="step-banner" id="step-banner"></div>
 
       <div class="svg-wrap">
-        <svg id="bb-svg" viewBox="0 0 1320 330" width="100%" style="min-width:1080px; height:auto;"></svg>
+        <svg id="bb-svg" viewBox="-16 -34 1352 402" width="100%" style="min-width:1080px; height:auto;"></svg>
       </div>
 
       <h3 style="margin:14px 0 8px; font-size:0.98rem;">📋 รายการสายแข็งบนบอร์ดนี้ (เรียงตามลำดับการเสียบจริง: ไฟเลี้ยง → แถวใน d/g → แถวกลาง c/h → แถวนอก a/b/i/j)</h3>
@@ -3771,7 +3771,379 @@ void loop() {
       };
     }
 
-    // Build BOARDS with collision-free interval-packed 2D tracks (ZERO parallel overlap!)
+    // =========================================================================
+    // SINGLE-SOURCE-OF-TRUTH 1:1 REAL 830-TIE-POINT BREADBOARD GEOMETRY & ROUTER
+    // Shared by BOTH 3D WebGL viewer and 2D SVG planner (0.00mm drift!)
+    // =========================================================================
+    const BW = 15.6, BD = 5.4, BH = 0.7, PITCH = 0.234;
+    const colLocalX = col => -31 * PITCH + (col - 1) * PITCH;
+    const ROW_LOCAL_Z = {
+      'top+': -2.106, 'top-': -1.872,
+      a: -1.287, b: -1.053, c: -0.819, d: -0.585, e: -0.351,
+      f:  0.351, g:  0.585, h:  0.819, i:  1.053, j:  1.287,
+      'bot+':  1.872, 'bot-':  2.106
+    };
+    const bPos = {
+      L1: { x: -7.84, z: -8.16 }, L2: { x: -7.84, z: -2.72 }, L3: { x: -7.84, z: 2.72 }, L4: { x: -7.84, z: 8.16 },
+      R1: { x:  7.84, z: -8.16 }, R2: { x:  7.84, z: -2.72 }, R3: { x:  7.84, z: 2.72 }, R4: { x:  7.84, z: 8.16 }
+    };
+    const holeX = (bx, col) => bx + colLocalX(col);
+    const laneZ = (bz, lane) => bz + (ROW_LOCAL_Z[lane] || 0);
+    const ardX = -18.8, ardZ = -8.16;
+    const morseBtnX = holeX(bPos.L4.x, 50), rstBtnX = holeX(bPos.L4.x, 54), ledNX = holeX(bPos.L4.x, 58), ledCX = holeX(bPos.L4.x, 61);
+    const EXT_3D = {
+      'EXT:CLK_4HZ':   [ardX + 1.4, BH/2 + 0.05, ardZ - 1.4],
+      'EXT:MORSE_BTN': [morseBtnX,  BH/2 + 0.05, bPos.L4.z + 1.45],
+      'EXT:RST_BTN':   [rstBtnX,    BH/2 + 0.05, bPos.L4.z + 1.45],
+      'EXT:LED_N':     [ledNX,      BH/2 + 0.05, bPos.L4.z + 0.9],
+      'EXT:LED_C':     [ledCX,      BH/2 + 0.05, bPos.L4.z + 0.9]
+    };
+
+    function buildMasterRouting() {
+      const hPools = {};
+      ['L1','L2','L3','L4','R1','R2','R3','R4'].forEach(bid => {
+        hPools[bid + ':top'] = createTrackPool();
+        hPools[bid + ':bot'] = createTrackPool();
+      });
+      const centerVPool = createTrackPool();
+      const sideCorridors = {
+        L: [
+          { key: 'L_left', cols: [10,9,8,7,6,5,4,3,2,1], pool: createTrackPool() },
+          { key: 'L_gap1', cols: [24,25,23,26,22,27,21,28,20,29], pool: createTrackPool() },
+          { key: 'L_gap2', cols: [42,43,41,44,40,45,39,46,38,47], pool: createTrackPool() }
+        ],
+        R: [
+          { key: 'R_gap1', cols: [25,26,24,27,23,28,22,29,21,30,31], pool: createTrackPool() },
+          { key: 'R_gap2', cols: [43,44,42,45,41,46,40,47,39,48,49], pool: createTrackPool() },
+          { key: 'R_right', cols: [58,59,60,61,62,63,57], pool: createTrackPool() }
+        ]
+      };
+      function allocSideVCol(sideChar, midCol, z1, z2) {
+        const list = [...sideCorridors[sideChar]].sort((a, b) => Math.abs(a.cols[0] - midCol) - Math.abs(b.cols[0] - midCol));
+        for (const cor of list) {
+          const t = cor.pool.tryAlloc(z1, z2, 0.30, cor.cols.length);
+          if (t >= 0) return cor.cols[t];
+        }
+        return list[0].cols[0];
+      }
+      const boardGaps3D = { L1: new Set(), L2: new Set(), L3: new Set(), L4: new Set(), R1: new Set(), R2: new Set(), R3: new Set(), R4: new Set() };
+
+      const pinHoleUsed3D = {};
+      function allocPinZ3D(boardId, col, side, targetZ = null) {
+        const key = boardId + ':' + side + ':' + col;
+        if (!pinHoleUsed3D[key]) pinHoleUsed3D[key] = new Set();
+        const used = pinHoleUsed3D[key];
+        const bz = bPos[boardId].z;
+        const rows = side === 'top' ? ['d','c','b','a'] : ['g','h','i','j'];
+        if (targetZ !== null) {
+          for (const r of rows) {
+            const rz = laneZ(bz, r);
+            if (Math.abs(rz - targetZ) < 0.03 && !used.has(r)) {
+              used.add(r);
+              return rz;
+            }
+          }
+        }
+        const free = rows.filter(r => !used.has(r));
+        if (free.length) {
+          let pick = free[0];
+          if (targetZ !== null) {
+            const safe = free.filter(r => Math.abs(laneZ(bz, r) - targetZ) >= PITCH * 1.85);
+            if (safe.length) {
+              safe.sort((u, v) => Math.abs(laneZ(bz, u) - targetZ) - Math.abs(laneZ(bz, v) - targetZ));
+              pick = safe[0];
+            } else {
+              free.sort((u, v) => Math.abs(laneZ(bz, v) - targetZ) - Math.abs(laneZ(bz, u) - targetZ));
+              pick = free[0];
+            }
+          }
+          used.add(pick);
+          return laneZ(bz, pick);
+        }
+        return laneZ(bz, rows[0]);
+      }
+
+      const REAL_ROW_OFFSETS = [0.585, 0.819, 1.053, 1.287, 1.580, 1.872, 2.106, 2.380, 2.600];
+      function allocHZ(boardId, side, xA, xB, allowSpill = false) {
+        const t = hPools[boardId + ':' + side].tryAlloc(xA, xB, 0.22, REAL_ROW_OFFSETS.length);
+        const bz = bPos[boardId].z;
+        if (t >= 0) {
+          return { z: side === 'top' ? (bz - REAL_ROW_OFFSETS[t]) : (bz + REAL_ROW_OFFSETS[t]), spilled: false, side };
+        }
+        if (allowSpill) {
+          const other = side === 'top' ? 'bot' : 'top';
+          const t2 = hPools[boardId + ':' + other].tryAlloc(xA, xB, 0.22, REAL_ROW_OFFSETS.length);
+          if (t2 >= 0) {
+            return { z: other === 'top' ? (bz - REAL_ROW_OFFSETS[t2]) : (bz + REAL_ROW_OFFSETS[t2]), spilled: true, side: other };
+          }
+        }
+        const tFallback = hPools[boardId + ':' + side].alloc(xA, xB, 0.16);
+        const off = REAL_ROW_OFFSETS[Math.min(REAL_ROW_OFFSETS.length - 1, tFallback)];
+        return { z: side === 'top' ? (bz - off) : (bz + off), spilled: false, side };
+      }
+
+      function routePinToV(boardId, pinCol, pinSide, xPin, vx) {
+        const h = allocHZ(boardId, pinSide, xPin, vx, true);
+        if (!h.spilled) {
+          const zPin = allocPinZ3D(boardId, pinCol, pinSide, h.z);
+          if (Math.abs(zPin - h.z) < 0.02) return [[xPin, h.z], [vx, h.z]];
+          return [[xPin, zPin], [xPin, h.z], [vx, h.z]];
+        }
+        const gapCol = pickEmptyGapCol(boardId, pinCol, pinCol, boardGaps3D[boardId]);
+        const gx = holeX(bPos[boardId].x, gapCol);
+        const hStub = allocHZ(boardId, pinSide, xPin, gx, false);
+        const zPin = allocPinZ3D(boardId, pinCol, pinSide, hStub.z);
+        if (Math.abs(zPin - hStub.z) < 0.02) return [[xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
+        return [[xPin, zPin], [xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
+      }
+
+      const wirePlans = [];
+      const planById = {};
+      const hSegments = [];
+      const vRailSegments = [];
+
+      const sortedWires = [...VERIFIED.wires].sort((a, b) => {
+        const score = w => {
+          if (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND') return 0;
+          if (typeof w.from === 'string' || typeof w.to === 'string') return 300;
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]), p2 = pinCoordGlobal(w.to[0], w.to[1]);
+          if (p1.board === p2.board) return 10 + Math.abs(p1.col - p2.col);
+          return 200;
+        };
+        return score(a) - score(b);
+      });
+
+      sortedWires.forEach(w => {
+        const colHex = parseInt((COLORS[w.color] || '#2563eb').slice(1), 16);
+        let pts2D = [];
+        let kind = 'sig';
+        w._extraY = 0;
+
+        if (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND' || w.to === 'VCC' || w.to === 'GND') {
+          kind = 'rail';
+          const isVcc = (w.to === 'RAIL:VCC' || w.to === 'VCC');
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
+          const bp = bPos[p1.board];
+          const x1 = holeX(bp.x, p1.col);
+          const zr = laneZ(bp.z, p1.side === 'top' ? (isVcc ? 'top+' : 'top-') : (isVcc ? 'bot+' : 'bot-'));
+          const z1 = allocPinZ3D(p1.board, p1.col, p1.side, zr);
+          pts2D = [[x1, z1], [x1, zr]];
+        } else if (typeof w.from === 'string' || typeof w.to === 'string') {
+          kind = 'ext';
+          const extKey = typeof w.from === 'string' ? w.from : w.to;
+          const pinEp = Array.isArray(w.from) ? w.from : w.to;
+          const p = pinCoordGlobal(pinEp[0], pinEp[1]);
+          const bp = bPos[p.board];
+          const xPin = holeX(bp.x, p.col);
+          const [xExt, , zExt] = EXT_3D[extKey] || [xPin, 0, bp.z];
+          const hRes = allocHZ(p.board, p.side, xPin, xExt);
+          const zPin = allocPinZ3D(p.board, p.col, p.side, hRes.z);
+          pts2D = (Math.abs(zPin - hRes.z) < 0.02)
+            ? [[xExt, zExt], [xExt, hRes.z], [xPin, hRes.z]]
+            : [[xExt, zExt], [xExt, hRes.z], [xPin, hRes.z], [xPin, zPin]];
+        } else {
+          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
+          const p2 = pinCoordGlobal(w.to[0], w.to[1]);
+          const bp1 = bPos[p1.board], bp2 = bPos[p2.board];
+          const x1 = holeX(bp1.x, p1.col);
+          const x2 = holeX(bp2.x, p2.col);
+
+          if (p1.board === p2.board) {
+            if (p1.side === p2.side) {
+              const hRes = allocHZ(p1.board, p1.side, x1, x2);
+              const z1 = allocPinZ3D(p1.board, p1.col, p1.side, hRes.z);
+              const z2 = allocPinZ3D(p2.board, p2.col, p2.side, hRes.z);
+              pts2D = [];
+              if (Math.abs(z1 - hRes.z) >= 0.02) pts2D.push([x1, z1]);
+              pts2D.push([x1, hRes.z], [x2, hRes.z]);
+              if (Math.abs(z2 - hRes.z) >= 0.02) pts2D.push([x2, z2]);
+            } else {
+              const gapCol = pickEmptyGapCol(p1.board, p1.col, p2.col, boardGaps3D[p1.board]);
+              const vx = holeX(bp1.x, gapCol);
+              const h1 = allocHZ(p1.board, p1.side, x1, vx);
+              const h2 = allocHZ(p2.board, p2.side, vx, x2);
+              const z1 = allocPinZ3D(p1.board, p1.col, p1.side, h1.z);
+              const z2 = allocPinZ3D(p2.board, p2.col, p2.side, h2.z);
+              pts2D = [];
+              if (Math.abs(z1 - h1.z) >= 0.02) pts2D.push([x1, z1]);
+              pts2D.push([x1, h1.z], [vx, h1.z], [vx, h2.z], [x2, h2.z]);
+              if (Math.abs(z2 - h2.z) >= 0.02) pts2D.push([x2, z2]);
+            }
+          } else if (p1.board[0] === p2.board[0]) {
+            const colNum = allocSideVCol(p1.board[0], (p1.col + p2.col) / 2, bp1.z, bp2.z);
+            const vx = holeX(bp1.x, colNum);
+            const leg1 = routePinToV(p1.board, p1.col, p1.side, x1, vx);
+            const leg2 = routePinToV(p2.board, p2.col, p2.side, x2, vx).reverse();
+            pts2D = [...leg1, ...leg2];
+          } else {
+            const vt = centerVPool.alloc(bp1.z, bp2.z, 0.30);
+            const centerXs = [];
+            for (let c = 1; c <= 13; c++) centerXs.push(holeX(bPos.R1.x, c));
+            centerXs.push(0.24, 0.0, -0.24);
+            const vx = centerXs[Math.min(centerXs.length - 1, vt)];
+            const leg1 = routePinToV(p1.board, p1.col, p1.side, x1, vx);
+            const leg2 = routePinToV(p2.board, p2.col, p2.side, x2, vx).reverse();
+            pts2D = [...leg1, ...leg2];
+          }
+        }
+
+        for (let k = 0; k < pts2D.length - 1; k++) {
+          const [ax, az] = pts2D[k], [bx, bz] = pts2D[k + 1];
+          if (Math.abs(az - bz) < 0.005 && Math.abs(bx - ax) > 0.05) {
+            hSegments.push({ z: az, xMin: Math.min(ax, bx), xMax: Math.max(ax, bx), wireId: w.id });
+          } else if (kind === 'rail' && Math.abs(ax - bx) < 0.005 && Math.abs(bz - az) > 0.04) {
+            vRailSegments.push({ x: ax, zMin: Math.min(az, bz), zMax: Math.max(az, bz), wireId: w.id });
+          }
+        }
+        const plan = { w, colHex, pts2D, kind };
+        wirePlans.push(plan);
+        planById[w.id] = plan;
+      });
+
+      return { wirePlans, planById, hSegments, vRailSegments };
+    }
+
+    const {
+      wirePlans: MASTER_WIRE_PLANS,
+      planById: MASTER_PLAN_BY_ID,
+      hSegments: MASTER_H_SEGMENTS,
+      vRailSegments: MASTER_V_RAIL_SEGMENTS
+    } = buildMasterRouting();
+
+    // Exact 1:1 World-to-2D SVG Projection & Parametric Boundary Clipping
+    const Z_TO_Y_KNOTS = [
+      [-2.600, 2], [-2.380, 10], [-2.106, 20], [-1.872, 36], [-1.580, 51],
+      [-1.287, 66], [-1.053, 84], [-0.819, 102], [-0.585, 120], [-0.351, 142],
+      [0.351, 188], [0.585, 210], [0.819, 228], [1.053, 246], [1.287, 264],
+      [1.580, 279], [1.872, 294], [2.106, 310], [2.380, 320], [2.600, 328]
+    ];
+
+    function worldXToSvgX(boardId, wx) {
+      return 42 + ((wx - bPos[boardId].x) / PITCH + 31) * 20;
+    }
+
+    function worldZToSvgY(boardId, wz) {
+      const lz = wz - bPos[boardId].z;
+      const slope = 8 / 0.22;
+      if (lz <= Z_TO_Y_KNOTS[0][0]) {
+        return Z_TO_Y_KNOTS[0][1] + (lz - Z_TO_Y_KNOTS[0][0]) * slope;
+      }
+      const last = Z_TO_Y_KNOTS[Z_TO_Y_KNOTS.length - 1];
+      if (lz >= last[0]) {
+        return last[1] + (lz - last[0]) * slope;
+      }
+      for (let i = 0; i < Z_TO_Y_KNOTS.length - 1; i++) {
+        const [z0, y0] = Z_TO_Y_KNOTS[i];
+        const [z1, y1] = Z_TO_Y_KNOTS[i + 1];
+        if (lz >= z0 && lz <= z1) {
+          return y0 + ((lz - z0) / (z1 - z0)) * (y1 - y0);
+        }
+      }
+      return 165;
+    }
+
+    function projectWireToBoard2D(boardId, w) {
+      const plan = MASTER_PLAN_BY_ID[w.id];
+      if (!plan || !plan.pts2D.length) return { pts: [], exitDir: null, destLabel: null };
+      const isRail = w.isRail || (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND' || w.to === 'VCC' || w.to === 'GND');
+      const fromBoard = w.fromBoard !== undefined ? w.fromBoard : (Array.isArray(w.from) ? IC_MAP[w.from[0]]?.board : null);
+      const toBoard = w.toBoard !== undefined ? w.toBoard : (Array.isArray(w.to) ? IC_MAP[w.to[0]]?.board : null);
+      const touchesFrom = w.touchesFrom !== undefined ? w.touchesFrom : (fromBoard === boardId);
+      const touchesTo = w.touchesTo !== undefined ? w.touchesTo : (toBoard === boardId);
+
+      if (isRail || (touchesFrom && touchesTo)) {
+        const pts = plan.pts2D.map(([wx, wz]) => [worldXToSvgX(boardId, wx), worldZToSvgY(boardId, wz)]);
+        return { pts, exitDir: null, destLabel: null };
+      }
+
+      const isExt = w.isExt !== undefined ? w.isExt : ((typeof w.from === 'string' && w.from.startsWith('EXT:')) || (typeof w.to === 'string' && w.to.startsWith('EXT:')));
+      const raw = isExt ? [...plan.pts2D].reverse() : (touchesFrom ? plan.pts2D : [...plan.pts2D].reverse());
+      const svgPts = raw.map(([wx, wz]) => [worldXToSvgX(boardId, wx), worldZToSvgY(boardId, wz)]);
+
+      const B = { minX: 12, maxX: 1308, minY: -8, maxY: 336 };
+      const inside = p => p[0] >= B.minX && p[0] <= B.maxX && p[1] >= B.minY && p[1] <= B.maxY;
+      const pts = [svgPts[0]];
+      let exitDir = null;
+
+      for (let i = 0; i < svgPts.length - 1; i++) {
+        const [x1, y1] = svgPts[i];
+        const [x2, y2] = svgPts[i + 1];
+        if (inside(svgPts[i + 1])) {
+          pts.push(svgPts[i + 1]);
+          continue;
+        }
+        const dx = x2 - x1, dy = y2 - y1;
+        let bestT = Infinity, hitDir = null;
+        if (dx < -1e-6 && x2 < B.minX) {
+          const t = (B.minX - x1) / dx;
+          if (t >= 0 && t <= 1 && t < bestT) { bestT = t; hitDir = 'left'; }
+        }
+        if (dx > 1e-6 && x2 > B.maxX) {
+          const t = (B.maxX - x1) / dx;
+          if (t >= 0 && t <= 1 && t < bestT) { bestT = t; hitDir = 'right'; }
+        }
+        if (dy < -1e-6 && y2 < B.minY) {
+          const t = (B.minY - y1) / dy;
+          if (t >= 0 && t <= 1 && t < bestT) { bestT = t; hitDir = 'up'; }
+        }
+        if (dy > 1e-6 && y2 > B.maxY) {
+          const t = (B.maxY - y1) / dy;
+          if (t >= 0 && t <= 1 && t < bestT) { bestT = t; hitDir = 'down'; }
+        }
+        if (hitDir) {
+          pts.push([x1 + bestT * dx, y1 + bestT * dy]);
+          exitDir = hitDir;
+        }
+        break;
+      }
+
+      const remote = touchesFrom ? w.to : w.from;
+      let baseLabel = '';
+      if (remote === 'EXT:CLK_4HZ') baseLabel = 'Arduino D8 (CLK 4Hz)';
+      else if (remote === 'EXT:MORSE_BTN') baseLabel = 'ปุ่ม Morse (L4 C50)';
+      else if (remote === 'EXT:RST_BTN') baseLabel = 'ปุ่ม Reset (L4 C54)';
+      else if (remote === 'EXT:LED_N') baseLabel = 'LED_N เขียว (L4 C58)';
+      else if (remote === 'EXT:LED_C') baseLabel = 'LED_C ฟ้า (L4 C61)';
+      else if (Array.isArray(remote)) baseLabel = `${remote[0]} P${remote[1]} (${w.net})`;
+      else baseLabel = `${String(remote)} (${w.net})`;
+
+      const prefixMap = { up: '↑ ไป ', down: '↓ ไป ', left: '← ไป ', right: '→ ไป ' };
+      const destLabel = (exitDir ? prefixMap[exitDir] : '→ ') + baseLabel;
+      return { pts, exitDir, destLabel };
+    }
+
+    function yToLaneLabel(y) {
+      const candidates = [
+        [20, 'top+'], [36, 'top-'],
+        [66, 'a'], [84, 'b'], [102, 'c'], [120, 'd'], [142, 'e'],
+        [188, 'f'], [210, 'g'], [228, 'h'], [246, 'i'], [264, 'j'],
+        [294, 'bot+'], [310, 'bot-']
+      ];
+      for (const [cy, lbl] of candidates) {
+        if (Math.abs(y - cy) < 2) return lbl;
+      }
+      return y < 165 ? 'ขอบบน' : 'ขอบล่าง';
+    }
+
+    function deriveLaneFromPts(w, pts) {
+      if (w.isRail) {
+        const p1 = pinCoordGlobal(w.from[0], w.from[1]);
+        return p1.side === 'top' ? (w.isVccRail ? 'top+' : 'top-') : (w.isVccRail ? 'bot+' : 'bot-');
+      }
+      if (!pts || !pts.length) return '-';
+      let bestH = null, bestLen = -1;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+        if (Math.abs(y1 - y2) < 0.5) {
+          const len = Math.abs(x2 - x1);
+          if (len >= bestLen) { bestLen = len; bestH = y1; }
+        }
+      }
+      if (bestH !== null) return yToLaneLabel(bestH);
+      return yToLaneLabel(pts[pts.length - 1][1]);
+    }
+
+    // Build BOARDS using 1:1 Single-Source-of-Truth projected paths from buildMasterRouting()
     const BOARDS = BOARD_META.map(bm => {
       const ics = VERIFIED.ics.filter(ic => ic.board === bm.id);
       const rawWires = [];
@@ -3788,61 +4160,13 @@ void loop() {
         const isExt = (typeof w.from === 'string' && w.from.startsWith('EXT:')) || (typeof w.to === 'string' && w.to.startsWith('EXT:'));
         const isCross = (fromBoard && toBoard && fromBoard !== toBoard);
 
-        let span = 0;
-        if (isRail) span = 0;
-        else if (touchesFrom && touchesTo) {
-          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
-          const p2 = pinCoordGlobal(w.to[0], w.to[1]);
-          span = Math.abs(p1.col - p2.col);
-        } else {
-          span = 100; // cross-board/ext wires go to outer lanes
-        }
-
-        rawWires.push({ ...w, fromBoard, toBoard, touchesFrom, touchesTo, isRail, isVccRail, isExt, isCross, span });
+        const wireObj = { ...w, fromBoard, toBoard, touchesFrom, touchesTo, isRail, isVccRail, isExt, isCross };
+        wireObj.projected2D = projectWireToBoard2D(bm.id, wireObj);
+        wireObj.lane = deriveLaneFromPts(wireObj, wireObj.projected2D.pts);
+        rawWires.push(wireObj);
       });
 
-      // Allocate collision-free 2D tracks (shortest span innermost, longest outermost!)
-      const topPool = createTrackPool();
-      const botPool = createTrackPool();
-      const usedGaps = new Set();
-      const sortedForAlloc = [...rawWires].sort((a, b) => a.span - b.span);
-
-      sortedForAlloc.forEach(w => {
-        if (w.isRail) {
-          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
-          w.lane = p1.side === 'top' ? (w.isVccRail ? 'top+' : 'top-') : (w.isVccRail ? 'bot+' : 'bot-');
-          w.trackIdx = -1;
-          return;
-        }
-        if (w.touchesFrom && w.touchesTo) {
-          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
-          const p2 = pinCoordGlobal(w.to[0], w.to[1]);
-          if (p1.side === p2.side) {
-            const pool = p1.side === 'top' ? topPool : botPool;
-            w.trackIdx = pool.alloc(p1.col, p2.col, 0.45);
-            w.trackSide = p1.side;
-            w.lane = (p1.side === 'top' ? ['d','c','b','a','ขอบบน1','ขอบบน2'] : ['g','h','i','j','ขอบล่าง1','ขอบล่าง2'])[Math.min(5, w.trackIdx)];
-          } else {
-            w.viaCol = pickEmptyGapCol(bm.id, p1.col, p2.col, usedGaps);
-            const pool1 = p1.side === 'top' ? topPool : botPool;
-            const pool2 = p2.side === 'top' ? topPool : botPool;
-            w.trackIdx1 = pool1.alloc(p1.col, w.viaCol, 0.45);
-            w.trackIdx = pool2.alloc(w.viaCol, p2.col, 0.45);
-            w.trackSide = p2.side;
-            w.lane = (p2.side === 'top' ? ['d','c','b','a','ขอบบน1','ขอบบน2'] : ['g','h','i','j','ขอบล่าง1','ขอบล่าง2'])[Math.min(5, w.trackIdx)];
-          }
-        } else {
-          const localEp = w.touchesFrom ? w.from : w.to;
-          const p = pinCoordGlobal(localEp[0], localEp[1]);
-          const edgeCol = bm.id.startsWith('L') ? 64 : 0;
-          const pool = p.side === 'top' ? topPool : botPool;
-          w.trackIdx = pool.alloc(p.col, edgeCol, 0.45);
-          w.trackSide = p.side;
-          w.lane = (p.side === 'top' ? ['d','c','b','a','ขอบบน1','ขอบบน2'] : ['g','h','i','j','ขอบล่าง1','ขอบล่าง2'])[Math.min(5, w.trackIdx)];
-        }
-      });
-
-      return { ...bm, ics, wires: rawWires, topTracks: topPool.count(), botTracks: botPool.count() };
+      return { ...bm, ics, wires: rawWires };
     });
 
     let activeBoardIdx = 0;
@@ -3863,14 +4187,6 @@ void loop() {
       'bot+': 294, 'bot-': 310
     };
     const colX = c => 42 + (c - 1) * 20;
-
-    // REAL 1:1 HOLE-PITCH 2D TRACKS: 1 wire = 1 exact breadboard row (d,c,b,a / g,h,i,j), NEVER 2 wires in 1 row!
-    const TOP_2D_Y = [120, 102, 84, 66, 48, 30, 14]; // d, c, b, a, then outer rail-gap lanes
-    const BOT_2D_Y = [210, 228, 246, 264, 282, 300, 316]; // g, h, i, j, then outer rail-gap lanes
-    function trackY2D(side, trackIdx) {
-      const arr = side === 'top' ? TOP_2D_Y : BOT_2D_Y;
-      return arr[Math.min(arr.length - 1, trackIdx)];
-    }
 
     function checkMixedWarning(w) {
       if (!Array.isArray(w.from) || !Array.isArray(w.to)) return '<span class="pill pill-ok">OK</span>';
@@ -3992,27 +4308,39 @@ void loop() {
         }
       });
 
-      // Pass 1: ZERO-STUB DIRECT ENTRY + MIN-2-HOLE BEND CLEARANCE in 2D!
-      // If a wire runs along row d/c/b/a (or g/h/i/j), plug DIRECTLY into that row's hole -> 0 tight 1-hole bends!
-      const holeUsed2D = {};
-      function allocHole2D(col, side, targetY) {
-        const key = side + ':' + col;
-        if (!holeUsed2D[key]) holeUsed2D[key] = new Set();
-        const used = holeUsed2D[key];
-        const rows = side === 'top' ? ['d','c','b','a'] : ['g','h','i','j'];
-        // 1) Direct-entry: if targetY matches one of the 4 free rows and it's free, plug right in!
-        for (const r of rows) {
-          if (Math.abs(ROW_Y[r] - targetY) < 2 && !used.has(r)) { used.add(r); return ROW_Y[r]; }
-        }
-        // 2) Otherwise prefer a free hole with >= 2-row clearance (>= 32px) from targetY so no tight 1-hole bend!
-        const free = rows.filter(r => !used.has(r));
-        if (free.length) {
-          const far = free.find(r => Math.abs(ROW_Y[r] - targetY) >= 32);
-          const pick = far || free[0];
-          used.add(pick);
-          return ROW_Y[pick];
-        }
-        return ROW_Y[rows[0]];
+      // Draw L4 Front Demo Control Panel discrete components BEFORE wires
+      if (b.id === 'L4') {
+        const drawL4Res = (col, y1, y2, bandCol, lbl) => {
+          const rx = colX(col), ym = (y1 + y2) / 2;
+          s += `<line x1="${rx}" y1="${y1}" x2="${rx}" y2="${y2}" stroke="#94a3b8" stroke-width="2" />`;
+          s += `<rect x="${rx-4}" y="${ym-11}" width="8" height="22" rx="3" fill="#d9b382" stroke="#92400e" stroke-width="1" />`;
+          s += `<rect x="${rx-4}" y="${ym-2}" width="8" height="4.5" fill="${bandCol}" />`;
+          s += `<text x="${rx+7}" y="${ym+3}" font-size="8" font-weight="700" fill="#92400e" class="mono">${lbl}</text>`;
+        };
+        // Tactile Pushbuttons: MORSE (Col 50, g..j) & RST (Col 54, g..j)
+        const btnMidY = (ROW_Y.g + ROW_Y.j) / 2;
+        s += `<rect x="${colX(50)-12}" y="${ROW_Y.g-4}" width="24" height="${ROW_Y.j - ROW_Y.g + 8}" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.2" />`;
+        s += `<circle cx="${colX(50)}" cy="${btnMidY}" r="9" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />`;
+        s += `<text x="${colX(50)}" y="${ROW_Y.j+16}" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626" class="mono">MORSE</text>`;
+
+        s += `<rect x="${colX(54)-12}" y="${ROW_Y.g-4}" width="24" height="${ROW_Y.j - ROW_Y.g + 8}" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.2" />`;
+        s += `<circle cx="${colX(54)}" cy="${btnMidY}" r="8.5" fill="#0f172a" stroke="#475569" stroke-width="1.5" />`;
+        s += `<text x="${colX(54)}" y="${ROW_Y.j+16}" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a" class="mono">RST'</text>`;
+
+        // Pull-down/up 10kΩ resistors (Col 51 g..bot-, Col 55 g..bot+) & 0.1µF debounce cap (Col 52 i)
+        drawL4Res(51, ROW_Y.g, ROW_Y['bot-'], '#f97316', '10k');
+        drawL4Res(55, ROW_Y.g, ROW_Y['bot+'], '#f97316', '10k');
+        s += `<ellipse cx="${colX(52)}" cy="${ROW_Y.i}" rx="6.5" ry="9" fill="#0284c7" stroke="#0369a1" stroke-width="1.2" />`;
+        s += `<text x="${colX(52)+9}" y="${ROW_Y.i+3}" font-size="8" font-weight="700" fill="#0369a1" class="mono">0.1µF</text>`;
+
+        // 330Ω Resistors + LED_N (Col 58 f..j) & LED_C (Col 61 f..j)
+        drawL4Res(58, ROW_Y.f, ROW_Y.j, '#b45309', '330Ω');
+        s += `<circle cx="${colX(58)}" cy="${ROW_Y.i}" r="8.5" fill="#10b981" stroke="#047857" stroke-width="1.5" />`;
+        s += `<text x="${colX(58)}" y="${ROW_Y.j+16}" text-anchor="middle" font-size="9" font-weight="800" fill="#047857" class="mono">LED_N</text>`;
+
+        drawL4Res(61, ROW_Y.f, ROW_Y.j, '#b45309', '330Ω');
+        s += `<circle cx="${colX(61)}" cy="${ROW_Y.i}" r="8.5" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5" />`;
+        s += `<text x="${colX(61)}" y="${ROW_Y.j+16}" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1" class="mono">LED_C</text>`;
       }
 
       const rendered = [];
@@ -4020,53 +4348,22 @@ void loop() {
       list.forEach((w, idx) => {
         if (viewMode === 'single' && idx !== activeWireIdx) return;
         if (viewMode === 'upto' && idx > activeWireIdx) return;
-        let pts = [];
-        if (w.isRail) {
-          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
-          const x1 = colX(p1.col);
-          const yR = ROW_Y[w.lane];
-          const yStart = allocHole2D(p1.col, p1.side, yR);
-          pts = [[x1, yStart], [x1, yR]];
-        } else if (w.touchesFrom && w.touchesTo) {
-          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
-          const p2 = pinCoordGlobal(w.to[0], w.to[1]);
-          const x1 = colX(p1.col), x2 = colX(p2.col);
-          const yL2 = trackY2D(p2.side, w.trackIdx, p2.side === 'top' ? b.topTracks : b.botTracks);
-          if (p1.side === p2.side) {
-            const yStart = allocHole2D(p1.col, p1.side, yL2);
-            const yEnd = allocHole2D(p2.col, p2.side, yL2);
-            pts = (Math.abs(yStart - yL2) < 1 && Math.abs(yEnd - yL2) < 1)
-              ? [[x1, yL2], [x2, yL2]]
-              : [[x1, yStart], [x1, yL2], [x2, yL2], [x2, yEnd]];
-          } else {
-            const vx = colX(w.viaCol || 3);
-            const yL1 = trackY2D(p1.side, w.trackIdx1 || 0, p1.side === 'top' ? b.topTracks : b.botTracks);
-            const yStart = allocHole2D(p1.col, p1.side, yL1);
-            const yEnd = allocHole2D(p2.col, p2.side, yL2);
-            pts = [[x1, yStart], [x1, yL1], [vx, yL1], [vx, yL2], [x2, yL2], [x2, yEnd]];
-          }
-        } else {
-          const localEp = w.touchesFrom ? w.from : w.to;
-          const p = pinCoordGlobal(localEp[0], localEp[1]);
-          const x1 = colX(p.col);
-          const yL = trackY2D(p.side, w.trackIdx, p.side === 'top' ? b.topTracks : b.botTracks);
-          const yStart = allocHole2D(p.col, p.side, yL);
-          const edgeX = b.id.startsWith('L') ? 1296 : 26;
-          pts = (Math.abs(yStart - yL) < 1)
-            ? [[x1, yL], [edgeX, yL]]
-            : [[x1, yStart], [x1, yL], [edgeX, yL]];
-        }
+        const proj = w.projected2D || projectWireToBoard2D(b.id, w);
+        const pts = proj.pts || [];
+        if (pts.length < 2) return;
         for (let k = 0; k < pts.length - 1; k++) {
           if (Math.abs(pts[k][0] - pts[k + 1][0]) < 0.2) {
             vSegs.push({ x: pts[k][0], yMin: Math.min(pts[k][1], pts[k + 1][1]), yMax: Math.max(pts[k][1], pts[k + 1][1]) });
           }
         }
-        rendered.push({ w, idx, pts });
+        rendered.push({ w, idx, pts, exitDir: proj.exitDir, destLabel: proj.destLabel });
       });
 
-      // Pass 2: Draw non-active wires first, active wire on top with bright halo
+      const escXml = txt => String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      // Pass 2: Draw non-active wires first, active wire on top with bright halo & callout pill
       rendered.sort((a, b) => (a.idx === activeWireIdx ? 1 : 0) - (b.idx === activeWireIdx ? 1 : 0));
-      rendered.forEach(({ w, idx, pts }) => {
+      rendered.forEach(({ w, idx, pts, exitDir, destLabel }) => {
         const isAct = idx === activeWireIdx;
         const colHex = COLORS[w.color] || '#2563eb';
         const opacity = viewMode === 'all' ? (isAct ? 1 : 0.45) : (isAct ? 1 : 0.6);
@@ -4078,7 +4375,38 @@ void loop() {
         s += `<path d="${pathD}" fill="none" stroke="${colHex}" stroke-width="${sw}" stroke-linecap="square" stroke-linejoin="miter" opacity="${opacity}" />`;
         s += `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="${isAct ? 4.5 : 2.5}" fill="${colHex}" opacity="${opacity}" />`;
         const last = pts[pts.length - 1];
-        s += `<circle cx="${last[0]}" cy="${last[1]}" r="${isAct ? 4.5 : 2.3}" fill="${colHex}" opacity="${opacity}" />`;
+        if (exitDir) {
+          const [lx, ly] = last;
+          const len = isAct ? 10 : 7;
+          const hw = isAct ? 5.5 : 4;
+          let polyPts = '';
+          if (exitDir === 'left') polyPts = `${lx-len},${ly} ${lx},${ly-hw} ${lx},${ly+hw}`;
+          else if (exitDir === 'right') polyPts = `${lx+len},${ly} ${lx},${ly-hw} ${lx},${ly+hw}`;
+          else if (exitDir === 'up') polyPts = `${lx},${ly-len} ${lx-hw},${ly} ${lx+hw},${ly}`;
+          else if (exitDir === 'down') polyPts = `${lx},${ly+len} ${lx-hw},${ly} ${lx+hw},${ly}`;
+          if (isAct) {
+            s += `<polygon points="${polyPts}" fill="#fde047" stroke="#fde047" stroke-width="3" opacity="0.95" />`;
+          }
+          s += `<polygon points="${polyPts}" fill="${colHex}" opacity="${opacity}" />`;
+        } else {
+          s += `<circle cx="${last[0]}" cy="${last[1]}" r="${isAct ? 4.5 : 2.3}" fill="${colHex}" opacity="${opacity}" />`;
+        }
+
+        if (isAct && destLabel) {
+          const [lx, ly] = last;
+          const pillW = Math.max(120, Math.min(290, Math.round(destLabel.length * 7.2 + 22)));
+          const pillH = 22;
+          let tx = lx - pillW / 2;
+          let ty = ly - pillH - 12;
+          if (exitDir === 'down') { ty = ly + 10; }
+          else if (exitDir === 'up') { ty = ly - pillH - 10; }
+          else if (exitDir === 'left') { tx = lx + 10; ty = ly - pillH / 2; }
+          else if (exitDir === 'right') { tx = lx - pillW - 10; ty = ly - pillH / 2; }
+          const px = Math.max(-12, Math.min(1332 - pillW, tx));
+          const py = Math.max(-30, Math.min(342, ty));
+          s += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pillW}" height="${pillH}" rx="6" fill="#0f172a" stroke="#fde047" stroke-width="2" />`;
+          s += `<text x="${(px + pillW / 2).toFixed(1)}" y="${(py + 15).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#fef08a">${escXml(destLabel)}</text>`;
+        }
       });
 
       svg.innerHTML = s;
@@ -4462,17 +4790,8 @@ void loop() {
       // =========================================================================
       // SINGLE-SOURCE-OF-TRUTH 1:1 REAL 830-TIE-POINT BREADBOARD HOLE GRID
       // Every 3D hole on the 2048x768 texture, every IC leg, and every wire end
-      // uses these EXACT SAME localX(col) and localZ(row) formulas -> 0.00mm drift!
+      // uses the hoisted shared BW/BD/BH/PITCH/colLocalX/ROW_LOCAL_Z -> 0.00mm drift!
       // =========================================================================
-      const BW = 15.6, BD = 5.4, BH = 0.7;
-      const PITCH = 0.234; // True square 2.54mm x 2.54mm breadboard hole pitch!
-      const colLocalX = col => -31 * PITCH + (col - 1) * PITCH; // Col 1..-7.254, Col 32..0.000, Col 63..+7.254
-      const ROW_LOCAL_Z = {
-        'top+': -2.106, 'top-': -1.872,
-        a: -1.287, b: -1.053, c: -0.819, d: -0.585, e: -0.351,
-        f:  0.351, g:  0.585, h:  0.819, i:  1.053, j:  1.287,
-        'bot+':  1.872, 'bot-':  2.106
-      };
 
       function makeBBTexture(label) {
         const TW = 2048, TH = 768;
@@ -4655,13 +4974,7 @@ void loop() {
         });
       };
 
-      // TIGHTLY SNAPPED 4x2 BREADBOARD GEOMETRY (4 left L1-L4 | 4 right R1-R4)
-      const bPos = {
-        L1: { x: -7.84, z: -8.16 }, L2: { x: -7.84, z: -2.72 }, L3: { x: -7.84, z: 2.72 }, L4: { x: -7.84, z: 8.16 },
-        R1: { x:  7.84, z: -8.16 }, R2: { x:  7.84, z: -2.72 }, R3: { x:  7.84, z: 2.72 }, R4: { x:  7.84, z: 8.16 }
-      };
-      const holeX = (bx, col) => bx + colLocalX(col);
-      const laneZ = (bz, lane) => bz + (ROW_LOCAL_Z[lane] || 0);
+      // TIGHTLY SNAPPED 4x2 BREADBOARD GEOMETRY (using hoisted bPos, holeX, laneZ)
 
       const pinMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 });
       const capMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 });
@@ -4726,8 +5039,7 @@ void loop() {
         });
       });
 
-      // 3D ARDUINO UNO
-      const ardX = -18.8, ardZ = -8.16;
+      // 3D ARDUINO UNO (using hoisted ardX, ardZ)
       const ardMesh = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.25, 3.4), new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.4 }));
       ardMesh.position.set(ardX, 0.1, ardZ);
       scene.add(ardMesh);
@@ -4745,8 +5057,6 @@ void loop() {
       // 3D FRONT DEMO CONTROL PANEL ON BOARD L4 (Wide Open Cols 50..61!)
       const l3 = bPos.L4;
       const btnBaseMat = new THREE.MeshStandardMaterial({ color: 0x334155 });
-      const morseBtnX = holeX(l3.x, 50), rstBtnX = holeX(l3.x, 54);
-      const ledNX = holeX(l3.x, 58), ledCX = holeX(l3.x, 61);
       const morseBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.35, 14), new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3 }));
       morseBtn.position.set(morseBtnX, BH/2 + 0.36, l3.z + 1.1);
       scene.add(morseBtn);
@@ -4809,238 +5119,18 @@ void loop() {
       debCap.position.set(holeX(l3.x, 52), BH/2 + 0.22, l3.z + ROW_LOCAL_Z.i);
       scene.add(debCap);
 
-      const EXT_3D = {
-        'EXT:CLK_4HZ':   [ardX + 1.4, BH/2 + 0.05, ardZ - 1.4],
-        'EXT:MORSE_BTN': [morseBtnX,  BH/2 + 0.05, l3.z + 1.45],
-        'EXT:RST_BTN':   [rstBtnX,    BH/2 + 0.05, l3.z + 1.45],
-        'EXT:LED_N':     [ledNX,      BH/2 + 0.05, l3.z + 0.9],
-        'EXT:LED_C':     [ledCX,      BH/2 + 0.05, l3.z + 0.9]
-      };
-
       // =========================================================================
       // COLLISION-FREE 3D CHANNEL ROUTER + 90° RECTANGULAR BRIDGE-OVERS (┌──┐)
+      // Uses hoisted MASTER_WIRE_PLANS, MASTER_H_SEGMENTS, MASTER_V_RAIL_SEGMENTS!
       // =========================================================================
-      const hPools = {};
-      ['L1','L2','L3','L4','R1','R2','R3','R4'].forEach(bid => {
-        hPools[bid + ':top'] = createTrackPool();
-        hPools[bid + ':bot'] = createTrackPool();
-      });
-      // Dedicated 1-column-pitch vertical pools:
-      // 1) Center seam + empty R Cols 1..12 (for Left<->Right bus)
-      // 2) Nearest empty inter-IC gaps on Left (Cols 21..28, 39..46, 2..7) & Right (Cols 22..30, 40..48, 58..62)
-      //    so Daisy-Chain vertical hops go STRAIGHT UP/DOWN without detouring to far outer edges!
-      const centerVPool = createTrackPool();
-      const sideCorridors = {
-        L: [
-          { key: 'L_left', cols: [10,9,8,7,6,5,4,3,2,1], pool: createTrackPool() },
-          { key: 'L_gap1', cols: [24,25,23,26,22,27,21,28,20,29], pool: createTrackPool() },
-          { key: 'L_gap2', cols: [42,43,41,44,40,45,39,46,38,47], pool: createTrackPool() }
-        ],
-        R: [
-          { key: 'R_gap1', cols: [25,26,24,27,23,28,22,29,21,30,31], pool: createTrackPool() },
-          { key: 'R_gap2', cols: [43,44,42,45,41,46,40,47,39,48,49], pool: createTrackPool() },
-          { key: 'R_right', cols: [58,59,60,61,62,63,57], pool: createTrackPool() }
-        ]
-      };
-      function allocSideVCol(sideChar, midCol, z1, z2) {
-        const list = [...sideCorridors[sideChar]].sort((a, b) => Math.abs(a.cols[0] - midCol) - Math.abs(b.cols[0] - midCol));
-        for (const cor of list) {
-          const t = cor.pool.tryAlloc(z1, z2, 0.30, cor.cols.length);
-          if (t >= 0) return cor.cols[t];
-        }
-        return list[0].cols[0];
-      }
-      const boardGaps3D = { L1: new Set(), L2: new Set(), L3: new Set(), L4: new Set(), R1: new Set(), R2: new Set(), R3: new Set(), R4: new Set() };
-
-      // ZERO-STUB DIRECT-ROW PIN ALLOCATOR (Solves tight 1-hole 90° bend problem!):
-      // 1) If target horizontal lane targetZ IS one of the 4 free pin rows (d,c,b,a or g,h,i,j) and is free,
-      //    plug DIRECTLY into that hole -> ZERO 1-hole vertical stub, ZERO tight bend!
-      // 2) If targetZ is on an outer rail lane (or taken), pick a free hole at least 2 pitches (>= 0.44 = 5.08mm)
-      //    away from targetZ so needle-nose pliers ALWAYS have >= 2 holes of straight wire before any 90° bend!
-      const pinHoleUsed3D = {};
-      function allocPinZ3D(boardId, col, side, targetZ = null) {
-        const key = boardId + ':' + side + ':' + col;
-        if (!pinHoleUsed3D[key]) pinHoleUsed3D[key] = new Set();
-        const used = pinHoleUsed3D[key];
-        const bz = bPos[boardId].z;
-        const rows = side === 'top' ? ['d','c','b','a'] : ['g','h','i','j'];
-        // 1) Zero-Stub Direct Entry: plug directly into the wire's own horizontal row!
-        if (targetZ !== null) {
-          for (const r of rows) {
-            const rz = laneZ(bz, r);
-            if (Math.abs(rz - targetZ) < 0.03 && !used.has(r)) {
-              used.add(r);
-              return rz;
-            }
-          }
-        }
-        // 2) Minimum 2-hole clearance (>= 1.85 * PITCH = 0.43) before 90° bend!
-        const free = rows.filter(r => !used.has(r));
-        if (free.length) {
-          let pick = free[0];
-          if (targetZ !== null) {
-            const safe = free.filter(r => Math.abs(laneZ(bz, r) - targetZ) >= PITCH * 1.85);
-            if (safe.length) {
-              // Pick the closest safe hole (still >= 2 holes away!)
-              safe.sort((u, v) => Math.abs(laneZ(bz, u) - targetZ) - Math.abs(laneZ(bz, v) - targetZ));
-              pick = safe[0];
-            } else {
-              // Fallback: furthest free hole from targetZ
-              free.sort((u, v) => Math.abs(laneZ(bz, v) - targetZ) - Math.abs(laneZ(bz, u) - targetZ));
-              pick = free[0];
-            }
-          }
-          used.add(pick);
-          return laneZ(bz, pick);
-        }
-        return laneZ(bz, rows[0]);
-      }
-
-      // REAL 1-HOLE-PITCH HORIZONTAL ROWS: 4 terminal rows (d,c,b,a) + 5 rail-strip rows = 9 clean non-overlapping rows per side!
-      // If a board side reaches 9 tracks, cross-board wires spill automatically to the opposite side of the SAME board via an empty gap
-      // (NEVER over an IC body, NEVER clamped on top of another wire!) -> STRICTLY 0 parallel overlaps & MAX 2 layers everywhere!
-      // EXACT hole-center Z offsets matching ROW_LOCAL_Z: d(0.585), c(0.819), b(1.053), a(1.287), rail-gap(1.58), rail1(1.872), rail2(2.106), border(2.38), seam(2.60)
-      const REAL_ROW_OFFSETS = [0.585, 0.819, 1.053, 1.287, 1.580, 1.872, 2.106, 2.380, 2.600];
-      function allocHZ(boardId, side, xA, xB, allowSpill = false) {
-        const t = hPools[boardId + ':' + side].tryAlloc(xA, xB, 0.22, REAL_ROW_OFFSETS.length);
-        const bz = bPos[boardId].z;
-        if (t >= 0) {
-          return { z: side === 'top' ? (bz - REAL_ROW_OFFSETS[t]) : (bz + REAL_ROW_OFFSETS[t]), spilled: false, side };
-        }
-        if (allowSpill) {
-          const other = side === 'top' ? 'bot' : 'top';
-          const t2 = hPools[boardId + ':' + other].tryAlloc(xA, xB, 0.22, REAL_ROW_OFFSETS.length);
-          if (t2 >= 0) {
-            return { z: other === 'top' ? (bz - REAL_ROW_OFFSETS[t2]) : (bz + REAL_ROW_OFFSETS[t2]), spilled: true, side: other };
-          }
-        }
-        const tFallback = hPools[boardId + ':' + side].alloc(xA, xB, 0.16);
-        const off = REAL_ROW_OFFSETS[Math.min(REAL_ROW_OFFSETS.length - 1, tFallback)];
-        return { z: side === 'top' ? (bz - off) : (bz + off), spilled: false, side };
-      }
-
-      function routePinToV(boardId, pinCol, pinSide, xPin, vx) {
-        const h = allocHZ(boardId, pinSide, xPin, vx, true);
-        if (!h.spilled) {
-          const zPin = allocPinZ3D(boardId, pinCol, pinSide, h.z);
-          if (Math.abs(zPin - h.z) < 0.02) return [[xPin, h.z], [vx, h.z]]; // ZERO-STUB DIRECT ENTRY!
-          return [[xPin, zPin], [xPin, h.z], [vx, h.z]];
-        }
-        // Spilled to opposite side: hop cleanly through nearest empty column gap (NEVER over an IC body!)
-        const gapCol = pickEmptyGapCol(boardId, pinCol, pinCol, boardGaps3D[boardId]);
-        const gx = holeX(bPos[boardId].x, gapCol);
-        const hStub = allocHZ(boardId, pinSide, xPin, gx, false);
-        const zPin = allocPinZ3D(boardId, pinCol, pinSide, hStub.z);
-        if (Math.abs(zPin - hStub.z) < 0.02) return [[xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
-        return [[xPin, zPin], [xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
-      }
-      const wirePlans = [];
-      const hSegments = [];     // Horizontal segments (signal + seam bridges) -> vertical wires jump over at yVBridge
-      const vRailSegments = []; // Vertical VCC/GND/tie-off & seam jumpers -> horizontal signal wires jump over at yHBridge!
-
-      const sortedWires = [...VERIFIED.wires].sort((a, b) => {
-        const score = w => {
-          if (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND') return 0;
-          if (typeof w.from === 'string' || typeof w.to === 'string') return 300;
-          const p1 = pinCoordGlobal(w.from[0], w.from[1]), p2 = pinCoordGlobal(w.to[0], w.to[1]);
-          if (p1.board === p2.board) return 10 + Math.abs(p1.col - p2.col);
-          return 200;
-        };
-        return score(a) - score(b);
-      });
-
-      sortedWires.forEach(w => {
-        const colHex = parseInt((COLORS[w.color] || '#2563eb').slice(1), 16);
-        let pts2D = [];
-        let kind = 'sig';
-        w._extraY = 0;
-
-        if (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND' || w.to === 'VCC' || w.to === 'GND') {
-          kind = 'rail';
-          const isVcc = (w.to === 'RAIL:VCC' || w.to === 'VCC');
-          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
-          const bp = bPos[p1.board];
-          const x1 = holeX(bp.x, p1.col);
-          const zr = laneZ(bp.z, p1.side === 'top' ? (isVcc ? 'top+' : 'top-') : (isVcc ? 'bot+' : 'bot-'));
-          const z1 = allocPinZ3D(p1.board, p1.col, p1.side, zr); // straight vertical jumper, >= 2 holes long!
-          pts2D = [[x1, z1], [x1, zr]];
-        } else if (typeof w.from === 'string' || typeof w.to === 'string') {
-          kind = 'ext';
-          const extKey = typeof w.from === 'string' ? w.from : w.to;
-          const pinEp = Array.isArray(w.from) ? w.from : w.to;
-          const p = pinCoordGlobal(pinEp[0], pinEp[1]);
-          const bp = bPos[p.board];
-          const xPin = holeX(bp.x, p.col);
-          const [xExt, , zExt] = EXT_3D[extKey] || [xPin, 0, bp.z];
-          const hRes = allocHZ(p.board, p.side, xPin, xExt);
-          const zPin = allocPinZ3D(p.board, p.col, p.side, hRes.z);
-          pts2D = (Math.abs(zPin - hRes.z) < 0.02)
-            ? [[xExt, zExt], [xExt, hRes.z], [xPin, hRes.z]]
-            : [[xExt, zExt], [xExt, hRes.z], [xPin, hRes.z], [xPin, zPin]];
-        } else {
-          const p1 = pinCoordGlobal(w.from[0], w.from[1]);
-          const p2 = pinCoordGlobal(w.to[0], w.to[1]);
-          const bp1 = bPos[p1.board], bp2 = bPos[p2.board];
-          const x1 = holeX(bp1.x, p1.col);
-          const x2 = holeX(bp2.x, p2.col);
-
-          if (p1.board === p2.board) {
-            if (p1.side === p2.side) {
-              const hRes = allocHZ(p1.board, p1.side, x1, x2);
-              const z1 = allocPinZ3D(p1.board, p1.col, p1.side, hRes.z);
-              const z2 = allocPinZ3D(p2.board, p2.col, p2.side, hRes.z);
-              // Zero-Stub Direct Entry: straight flat jumper when both holes sit directly on hRes.z!
-              pts2D = [];
-              if (Math.abs(z1 - hRes.z) >= 0.02) pts2D.push([x1, z1]);
-              pts2D.push([x1, hRes.z], [x2, hRes.z]);
-              if (Math.abs(z2 - hRes.z) >= 0.02) pts2D.push([x2, z2]);
-            } else {
-              const gapCol = pickEmptyGapCol(p1.board, p1.col, p2.col, boardGaps3D[p1.board]);
-              const vx = holeX(bp1.x, gapCol);
-              const h1 = allocHZ(p1.board, p1.side, x1, vx);
-              const h2 = allocHZ(p2.board, p2.side, vx, x2);
-              const z1 = allocPinZ3D(p1.board, p1.col, p1.side, h1.z);
-              const z2 = allocPinZ3D(p2.board, p2.col, p2.side, h2.z);
-              pts2D = [];
-              if (Math.abs(z1 - h1.z) >= 0.02) pts2D.push([x1, z1]);
-              pts2D.push([x1, h1.z], [vx, h1.z], [vx, h2.z], [x2, h2.z]);
-              if (Math.abs(z2 - h2.z) >= 0.02) pts2D.push([x2, z2]);
-            }
-          } else if (p1.board[0] === p2.board[0]) {
-            const colNum = allocSideVCol(p1.board[0], (p1.col + p2.col) / 2, bp1.z, bp2.z);
-            const vx = holeX(bp1.x, colNum);
-            const leg1 = routePinToV(p1.board, p1.col, p1.side, x1, vx);
-            const leg2 = routePinToV(p2.board, p2.col, p2.side, x2, vx).reverse();
-            pts2D = [...leg1, ...leg2];
-          } else {
-            const vt = centerVPool.alloc(bp1.z, bp2.z, 0.30);
-            const centerXs = [];
-            for (let c = 1; c <= 13; c++) centerXs.push(holeX(bPos.R1.x, c));
-            centerXs.push(0.24, 0.0, -0.24);
-            const vx = centerXs[Math.min(centerXs.length - 1, vt)];
-            const leg1 = routePinToV(p1.board, p1.col, p1.side, x1, vx);
-            const leg2 = routePinToV(p2.board, p2.col, p2.side, x2, vx).reverse();
-            pts2D = [...leg1, ...leg2];
-          }
-        }
-
-        // Register horizontal segments for vertical ┌──┐ bridges AND vertical rail segments for horizontal ┌──┐ bridges!
-        for (let k = 0; k < pts2D.length - 1; k++) {
-          const [ax, az] = pts2D[k], [bx, bz] = pts2D[k + 1];
-          if (Math.abs(az - bz) < 0.005 && Math.abs(bx - ax) > 0.05) {
-            hSegments.push({ z: az, xMin: Math.min(ax, bx), xMax: Math.max(ax, bx), wireId: w.id });
-          } else if (kind === 'rail' && Math.abs(ax - bx) < 0.005 && Math.abs(bz - az) > 0.04) {
-            vRailSegments.push({ x: ax, zMin: Math.min(az, bz), zMax: Math.max(az, bz), wireId: w.id });
-          }
-        }
-        wirePlans.push({ w, colHex, pts2D, kind });
-      });
+      const hSegments = [...MASTER_H_SEGMENTS];
+      const vRailSegments = [...MASTER_V_RAIL_SEGMENTS];
 
       const yPin = BH/2 - 0.01; // goes cleanly down INSIDE the breadboard hole!
       const yRailFlat = BH/2 + 0.062;
       const ySigFlat = BH/2 + 0.072;
-      const H_BRIDGE_STEP = 0.22; // crisp ┌──┐ overpass when horizontal signal wires cross vertical rail/tie-off jumpers
-      const V_BRIDGE_STEP = 0.32; // unmistakable ┌──┐ overpass when vertical signal wires cross horizontal wires (visible from iso 3D!)
+      const H_BRIDGE_STEP = 0.145; // crisp ┌──┐ overpass when horizontal signal wires cross vertical rail/tie-off jumpers (below IC top 0.34)
+      const V_BRIDGE_STEP = 0.215; // clean ┌──┐ overpass when vertical signal wires cross horizontal wires (below IC top 0.34)
 
       // Short authentic power-rail bridge jumpers placed flat on yRailFlat & registered BEFORE Pass 2 so cross-board wires bridge cleanly over them!
       const pwrGrp = layerGroups3D.power || scene;
@@ -5074,7 +5164,7 @@ void loop() {
 
       // Pass 2: Lift into 3D with EXACT hole-centered entries, REAL 22 AWG thickness (radius 0.058),
       // and clean, hole-aligned 90° rectangular bridge-overs (┌──┐) over EVERY crossing (0 clipping)!
-      wirePlans.forEach(({ w, colHex, pts2D, kind }) => {
+      MASTER_WIRE_PLANS.forEach(({ w, colHex, pts2D, kind }) => {
         const grp = layerGroups3D[w.layer] || scene;
         const yFlat = (kind === 'rail' ? yRailFlat : ySigFlat);
         const yHBridge = ySigFlat + H_BRIDGE_STEP;
