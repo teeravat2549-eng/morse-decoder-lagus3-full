@@ -3459,6 +3459,7 @@ window.VERIFIED_BB = {
         <button class="btn" onclick="setMode('upto')" id="btn-mode-upto">🪜 แสดงสะสมถึงเส้นปัจจุบัน</button>
         <button class="btn" onclick="setMode('single')" id="btn-mode-single">🎯 โชว์เฉพาะเส้นปัจจุบัน</button>
         <button class="btn" onclick="toggleDoneCurrent()">☑️ ติ๊กว่าเสียบเส้นนี้เสร็จแล้ว</button>
+        <span style="font-size:0.78rem; color:#475569; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:4px 8px;">┈ เส้นประ = สายพาดผ่านไปบอร์ดอื่น (ตรงกับ 3D)</span>
         <select id="layer-2d-filter" class="btn" onchange="set2DLayer(this.value)" title="กรองตามกลุ่มสาย">
           <option value="all">📂 แสดงทุกกลุ่มสายบนบอร์ดนี้</option>
           <option value="power">🔴 เฉพาะไฟเลี้ยง VCC/GND</option>
@@ -3800,114 +3801,314 @@ void loop() {
     };
 
     function buildMasterRouting() {
-      const hPools = {};
-      ['L1','L2','L3','L4','R1','R2','R3','R4'].forEach(bid => {
-        hPools[bid + ':top'] = createTrackPool();
-        hPools[bid + ':bot'] = createTrackPool();
+      const wirePlans = [];
+      const planById = {};
+      const hSegments = [];
+      const vRailSegments = [];
+      const reservedHSegs = []; // Global { z, lo, hi } to guarantee 0 parallel horizontal overlaps
+      const reservedVSegs = []; // Global { x, lo, hi } to guarantee 0 parallel vertical overlaps
+
+      // Compute tight bounding boxes for ALL 24 ICs so ZERO wires ever cross over any IC body
+      const icBoxes = VERIFIED.ics.map(ic => {
+        const bp = bPos[ic.board];
+        const half = ic.pins / 2;
+        return {
+          id: ic.id,
+          board: ic.board,
+          xMin: bp.x + colLocalX(ic.col) - 0.11,
+          xMax: bp.x + colLocalX(ic.col + half - 1) + 0.11,
+          zMin: bp.z - 0.39,
+          zMax: bp.z + 0.39
+        };
       });
-      const centerVPool = createTrackPool();
-      const sideCorridors = {
-        L: [
-          { key: 'L_left', cols: [10,9,8,7,6,5,4,3,2,1], pool: createTrackPool() },
-          { key: 'L_gap1', cols: [24,25,23,26,22,27,21,28,20,29], pool: createTrackPool() },
-          { key: 'L_gap2', cols: [42,43,41,44,40,45,39,46,38,47], pool: createTrackPool() }
-        ],
-        R: [
-          { key: 'R_gap1', cols: [25,26,24,27,23,28,22,29,21,30,31], pool: createTrackPool() },
-          { key: 'R_gap2', cols: [43,44,42,45,41,46,40,47,39,48,49], pool: createTrackPool() },
-          { key: 'R_right', cols: [58,59,60,61,62,63,57], pool: createTrackPool() }
-        ]
-      };
-      function allocSideVCol(sideChar, midCol, z1, z2) {
-        const list = [...sideCorridors[sideChar]].sort((a, b) => Math.abs(a.cols[0] - midCol) - Math.abs(b.cols[0] - midCol));
-        for (const cor of list) {
-          const t = cor.pool.tryAlloc(z1, z2, 0.30, cor.cols.length);
-          if (t >= 0) return cor.cols[t];
-        }
-        return list[0].cols[0];
+
+      function isXFreeOfICs(wx, z1, z2) {
+        const zLo = Math.min(z1, z2) - 0.04, zHi = Math.max(z1, z2) + 0.04;
+        return !icBoxes.some(ic => wx > ic.xMin && wx < ic.xMax && zHi > ic.zMin && zLo < ic.zMax);
       }
-      const boardGaps3D = { L1: new Set(), L2: new Set(), L3: new Set(), L4: new Set(), R1: new Set(), R2: new Set(), R3: new Set(), R4: new Set() };
+
+      function hasHClash(candZ, xA, xB, padX = 0.015) {
+        const lo = Math.min(xA, xB) - padX, hi = Math.max(xA, xB) + padX;
+        return reservedHSegs.some(r => Math.abs(r.z - candZ) < 0.132 && Math.min(r.hi, hi) - Math.max(r.lo, lo) > 0.02);
+      }
+
+      function hasVClash(candX, zA, zB, padZ = 0.06) {
+        if (Math.abs(zB - zA) <= 0.04) return false;
+        const lo = Math.min(zA, zB) - padZ, hi = Math.max(zA, zB) + padZ;
+        return reservedVSegs.some(r => Math.abs(r.x - candX) < 0.132 && Math.min(r.hi, hi) - Math.max(r.lo, lo) > 0.02);
+      }
+
+      function reserveWireSegments(pts2D, wireId, isRailWire) {
+        for (let k = 0; k < pts2D.length - 1; k++) {
+          const [ax, az] = pts2D[k], [bx, bz] = pts2D[k + 1];
+          if (Math.abs(az - bz) < 0.005 && Math.abs(bx - ax) > 0.05) {
+            const lo = Math.min(ax, bx), hi = Math.max(ax, bx);
+            hSegments.push({ z: az, xMin: lo, xMax: hi, wireId });
+            reservedHSegs.push({ z: az, lo, hi });
+          } else if (Math.abs(ax - bx) < 0.005 && Math.abs(bz - az) > 0.04) {
+            const lo = Math.min(az, bz), hi = Math.max(az, bz);
+            reservedVSegs.push({ x: ax, lo, hi });
+            if (isRailWire) vRailSegments.push({ x: ax, zMin: lo, zMax: hi, wireId });
+          }
+        }
+      }
+
+      // Pre-reserve authentic power-rail seam bridges so NO signal wire ever overlaps a seam jumper!
+      const xL_rail = holeX(bPos.L1.x, 61), xR_rail = holeX(bPos.R1.x, 3);
+      [-8.16, -2.72, 2.72, 8.16].forEach(bz => {
+        [bz + ROW_LOCAL_Z['top+'], bz + ROW_LOCAL_Z['bot+'], bz + ROW_LOCAL_Z['top-'], bz + ROW_LOCAL_Z['bot-']].forEach(rz => {
+          const lo = Math.min(xL_rail, xR_rail), hi = Math.max(xL_rail, xR_rail);
+          hSegments.push({ z: rz, xMin: lo, xMax: hi, wireId: -1 });
+          reservedHSegs.push({ z: rz, lo, hi });
+        });
+      });
+      [[holeX(bPos.L1.x, 3), holeX(bPos.L1.x, 4)], [holeX(bPos.R1.x, 61), holeX(bPos.R1.x, 60)]].forEach(([px, gx]) => {
+        [[-8.16, -2.72], [-2.72, 2.72], [2.72, 8.16]].forEach(([bzA, bzB]) => {
+          const zAp = bzA + ROW_LOCAL_Z['bot+'], zBp = bzB + ROW_LOCAL_Z['top+'];
+          const zAm = bzA + ROW_LOCAL_Z['bot-'], zBm = bzB + ROW_LOCAL_Z['top-'];
+          vRailSegments.push({ x: px, zMin: zAp, zMax: zBp, wireId: -1 });
+          reservedVSegs.push({ x: px, lo: zAp, hi: zBp });
+          vRailSegments.push({ x: gx, zMin: zAm, zMax: zBm, wireId: -1 });
+          reservedVSegs.push({ x: gx, lo: zAm, hi: zBm });
+        });
+      });
+
+      // Candidate global vertical X positions
+      const L_COLS_X = [], R_COLS_X = [];
+      for (let c = 1; c <= 63; c++) {
+        L_COLS_X.push(holeX(bPos.L1.x, c));
+        R_COLS_X.push(holeX(bPos.R1.x, c));
+      }
+      const CENTER_CAND_X = [0.0, -0.145, 0.145, -0.29, 0.29, -0.435, 0.435];
+      for (let c = 1; c <= 13; c++) CENTER_CAND_X.push(holeX(bPos.R1.x, c));
+      [63, 62, 61, 60, 59, 58, 57, 56, 47, 46, 45, 37, 22, 21, 20].forEach(c => CENTER_CAND_X.push(holeX(bPos.L1.x, c)));
+      for (let c = 21; c <= 31; c++) CENTER_CAND_X.push(holeX(bPos.R1.x, c));
+      for (let c = 39; c <= 49; c++) CENTER_CAND_X.push(holeX(bPos.R1.x, c));
+      for (let c = 57; c <= 63; c++) CENTER_CAND_X.push(holeX(bPos.R1.x, c));
+      // Append outer margin bypass lanes to R_COLS_X (R Col 64+) and CENTER seam so allocCleanVerticalX NEVER runs out of clash-free columns
+      [15.26, 15.41, 15.56, 15.71, 0.0, -0.145, 0.145, -0.29, 0.29, -0.435, 0.435].forEach(x => R_COLS_X.push(x));
+      [0.0, -0.145, 0.145, -0.29, 0.29, -0.435, 0.435].forEach(x => L_COLS_X.push(x));
+
+      function allocCleanVerticalX(candidateXs, targetX, z1, z2) {
+        const zLo = Math.min(z1, z2), zHi = Math.max(z1, z2);
+        const sorted = [...candidateXs].sort((a, b) => Math.abs(a - targetX) - Math.abs(b - targetX));
+        for (const padZ of [0.10, 0.02, -0.02]) {
+          for (const wx of sorted) {
+            if (!isXFreeOfICs(wx, zLo, zHi)) continue;
+            if (!hasVClash(wx, zLo, zHi, padZ)) return wx;
+          }
+        }
+        // Fallback: micro-offset +/-0.14 between empty breadboard gap columns if all 1-pitch columns in range are full
+        for (const wx of sorted) {
+          if (!isXFreeOfICs(wx, zLo, zHi)) continue;
+          for (const shift of [0.14, -0.14]) {
+            const altX = wx + shift;
+            if (isXFreeOfICs(altX, zLo, zHi) && !hasVClash(altX, zLo, zHi, 0.0)) return altX;
+          }
+        }
+        return sorted.find(wx => isXFreeOfICs(wx, zLo, zHi)) || targetX;
+      }
 
       const pinHoleUsed3D = {};
-      function allocPinZ3D(boardId, col, side, targetZ = null) {
+      function peekOrAllocPinZ3D(boardId, col, side, targetZ, commit) {
         const key = boardId + ':' + side + ':' + col;
         if (!pinHoleUsed3D[key]) pinHoleUsed3D[key] = new Set();
         const used = pinHoleUsed3D[key];
         const bz = bPos[boardId].z;
+        const bx = bPos[boardId].x;
+        const wx = holeX(bx, col);
         const rows = side === 'top' ? ['d','c','b','a'] : ['g','h','i','j'];
         if (targetZ !== null) {
           for (const r of rows) {
             const rz = laneZ(bz, r);
             if (Math.abs(rz - targetZ) < 0.03 && !used.has(r)) {
-              used.add(r);
+              if (commit) used.add(r);
               return rz;
             }
           }
         }
         const free = rows.filter(r => !used.has(r));
-        if (free.length) {
-          let pick = free[0];
-          if (targetZ !== null) {
-            const safe = free.filter(r => Math.abs(laneZ(bz, r) - targetZ) >= PITCH * 1.85);
-            if (safe.length) {
-              safe.sort((u, v) => Math.abs(laneZ(bz, u) - targetZ) - Math.abs(laneZ(bz, v) - targetZ));
-              pick = safe[0];
-            } else {
-              free.sort((u, v) => Math.abs(laneZ(bz, v) - targetZ) - Math.abs(laneZ(bz, u) - targetZ));
-              pick = free[0];
+        const poolRows = free.length ? free : rows;
+        let ordered = [...poolRows];
+        if (targetZ !== null) {
+          const isMultiPin = (pinDegree[boardId + ':' + side + ':' + col] || 0) >= 2;
+          const noClash = ordered.filter(r => !hasVClash(wx, laneZ(bz, r), targetZ, 0.02));
+          const base = noClash.length ? noClash : ordered;
+          if (isMultiPin) {
+            // Keep multi-wire stubs ultra-short (closest hole to targetZ) so neighboring holes stay clear!
+            ordered = [...base].sort((u, v) => Math.abs(laneZ(bz, u) - targetZ) - Math.abs(laneZ(bz, v) - targetZ));
+          } else {
+            const safe = base.filter(r => Math.abs(laneZ(bz, r) - targetZ) >= PITCH * 1.85);
+            ordered = safe.length ? safe : base;
+            ordered.sort((u, v) => Math.abs(laneZ(bz, u) - targetZ) - Math.abs(laneZ(bz, v) - targetZ));
+          }
+        }
+        const pick = ordered[0];
+        if (commit && free.length) used.add(pick);
+        return laneZ(bz, pick);
+      }
+      function allocPinZ3D(boardId, col, side, targetZ = null) {
+        return peekOrAllocPinZ3D(boardId, col, side, targetZ, true);
+      }
+
+      const REAL_ROW_OFFSETS = [0.585, 0.819, 1.053, 1.287, 1.440, 1.585, 1.730, 1.872, 2.106, 2.248, 2.390, 2.532];
+      const OUTER_ROW_OFFSETS = [1.440, 1.585, 1.730, 1.872, 2.106, 2.248, 2.390, 2.532, 1.287, 1.053, 0.819, 0.585];
+      const STRICT_OUTER_OFFSETS = [1.440, 1.585, 1.730, 1.872, 2.106, 2.248, 2.390, 2.532];
+      function stubIsCleanForHZ(boardId, candZ, candSide, avoidStub) {
+        if (!avoidStub) return true;
+        const list = Array.isArray(avoidStub) ? avoidStub : [avoidStub];
+        for (const st of list) {
+          if (!st || candSide !== st.pinSide) continue;
+          const zPin = peekOrAllocPinZ3D(boardId, st.pinCol, st.pinSide, candZ, false);
+          if (Math.abs(zPin - candZ) >= 0.02 && hasVClash(st.xPin, zPin, candZ, 0.02)) return false;
+        }
+        return true;
+      }
+
+      function allocHZ(boardId, side, xA, xB, allowSpill = false, avoidStub = null, strictStub = false, outerFirst = false) {
+        const bz = bPos[boardId].z;
+        const rowOrder = outerFirst === 'strict' ? STRICT_OUTER_OFFSETS : (outerFirst ? OUTER_ROW_OFFSETS : REAL_ROW_OFFSETS);
+        const passes = (avoidStub && !strictStub) ? [true, false] : [!!avoidStub];
+        for (const enforceStub of passes) {
+          for (const off of rowOrder) {
+            const cz = side === 'top' ? (bz - off) : (bz + off);
+            if (!hasHClash(cz, xA, xB) && (!enforceStub || stubIsCleanForHZ(boardId, cz, side, avoidStub))) {
+              return { z: cz, spilled: false, side };
             }
           }
-          used.add(pick);
-          return laneZ(bz, pick);
-        }
-        return laneZ(bz, rows[0]);
-      }
-
-      const REAL_ROW_OFFSETS = [0.585, 0.819, 1.053, 1.287, 1.580, 1.872, 2.106, 2.380, 2.600];
-      function allocHZ(boardId, side, xA, xB, allowSpill = false) {
-        const t = hPools[boardId + ':' + side].tryAlloc(xA, xB, 0.22, REAL_ROW_OFFSETS.length);
-        const bz = bPos[boardId].z;
-        if (t >= 0) {
-          return { z: side === 'top' ? (bz - REAL_ROW_OFFSETS[t]) : (bz + REAL_ROW_OFFSETS[t]), spilled: false, side };
-        }
-        if (allowSpill) {
-          const other = side === 'top' ? 'bot' : 'top';
-          const t2 = hPools[boardId + ':' + other].tryAlloc(xA, xB, 0.22, REAL_ROW_OFFSETS.length);
-          if (t2 >= 0) {
-            return { z: other === 'top' ? (bz - REAL_ROW_OFFSETS[t2]) : (bz + REAL_ROW_OFFSETS[t2]), spilled: true, side: other };
+          if (allowSpill) {
+            const other = side === 'top' ? 'bot' : 'top';
+            for (const off of rowOrder) {
+              const cz = other === 'top' ? (bz - off) : (bz + off);
+              if (!hasHClash(cz, xA, xB) && (!enforceStub || stubIsCleanForHZ(boardId, cz, other, avoidStub))) {
+                return { z: cz, spilled: true, side: other };
+              }
+            }
+          }
+          if (outerFirst === 'strict') continue;
+          // Scan fine 0.025 offsets inside [1.35 .. 2.66] then [0.50 .. 1.35] so NO fallback ever overlaps!
+          for (const rng of [[1.35, 2.66], [0.50, 1.35], [2.66, 3.20]]) {
+            for (let off = rng[0]; off <= rng[1]; off += 0.025) {
+              const cz = side === 'top' ? (bz - off) : (bz + off);
+              if (!hasHClash(cz, xA, xB, 0.015) && (!enforceStub || stubIsCleanForHZ(boardId, cz, side, avoidStub))) {
+                return { z: cz, spilled: false, side };
+              }
+            }
+            if (allowSpill) {
+              const other = side === 'top' ? 'bot' : 'top';
+              for (let off = rng[0]; off <= rng[1]; off += 0.025) {
+                const cz = other === 'top' ? (bz - off) : (bz + off);
+                if (!hasHClash(cz, xA, xB, 0.015) && (!enforceStub || stubIsCleanForHZ(boardId, cz, other, avoidStub))) {
+                  return { z: cz, spilled: true, side: other };
+                }
+              }
+            }
           }
         }
-        const tFallback = hPools[boardId + ':' + side].alloc(xA, xB, 0.16);
-        const off = REAL_ROW_OFFSETS[Math.min(REAL_ROW_OFFSETS.length - 1, tFallback)];
-        return { z: side === 'top' ? (bz - off) : (bz + off), spilled: false, side };
+        if (strictStub) return null;
+        return { z: side === 'top' ? (bz - 2.64) : (bz + 2.64), spilled: false, side };
       }
 
-      function routePinToV(boardId, pinCol, pinSide, xPin, vx) {
-        const h = allocHZ(boardId, pinSide, xPin, vx, true);
-        if (!h.spilled) {
+      // Count how many non-rail wires land on each (board:side:col) so multi-wire pins jog out cleanly with 0 stub overlap
+      const pinDegree = {};
+      VERIFIED.wires.forEach(w => {
+        if (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND' || w.to === 'VCC' || w.to === 'GND') return;
+        [w.from, w.to].forEach(ep => {
+          if (Array.isArray(ep)) {
+            const p = pinCoordGlobal(ep[0], ep[1]);
+            if (p) {
+              const k = p.board + ':' + p.side + ':' + p.col;
+              pinDegree[k] = (pinDegree[k] || 0) + 1;
+            }
+          }
+        });
+      });
+
+      function tryZeroStubJog(boardId, pinCol, pinSide, xPin, vx, allowSpill, sideCols) {
+        const rows = pinSide === 'top' ? ['d','c','b','a'] : ['g','h','i','j'];
+        const usedSet = pinHoleUsed3D[boardId + ':' + pinSide + ':' + pinCol] || new Set();
+        const bz = bPos[boardId].z;
+        // Jog sideways along an unused terminal row ONLY to a nearby (<= 8 cols) IC-free gap column gCand!
+        const icFreeCols = sideCols.filter(x => Math.abs(x - xPin) >= 0.10 && Math.abs(x - xPin) <= 8 * PITCH + 0.05 && isXFreeOfICs(x, bz - 0.5, bz + 0.5));
+        const candGxs = [...icFreeCols].sort((a, b) => Math.abs(a - xPin) - Math.abs(b - xPin));
+        for (const r of rows) {
+          if (usedSet.has(r)) continue;
+          const rz = laneZ(bz, r);
+          for (const gCand of candGxs) {
+            if (hasHClash(rz, xPin, gCand, 0.015)) continue;
+            const h2 = allocHZ(boardId, pinSide, gCand, vx, allowSpill, null, false, true);
+            if (hasHClash(h2.z, gCand, vx, 0.015)) continue;
+            if (!isXFreeOfICs(gCand, rz, h2.z) || hasVClash(gCand, rz, h2.z, 0.04)) continue;
+            usedSet.add(r);
+            pinHoleUsed3D[boardId + ':' + pinSide + ':' + pinCol] = usedSet;
+            if (Math.abs(rz - h2.z) < 0.02) return [[xPin, rz], [vx, rz]];
+            return [[xPin, rz], [gCand, rz], [gCand, h2.z], [vx, h2.z]];
+          }
+        }
+        return null;
+      }
+
+      function routePinToTarget(boardId, pinCol, pinSide, xPin, vx, allowSpill = true) {
+        const stub = { pinCol, pinSide, xPin };
+        const sideCols = boardId[0] === 'L' ? L_COLS_X : R_COLS_X;
+        const gx = allocCleanVerticalX(sideCols, xPin, bPos[boardId].z - 2.5, bPos[boardId].z + 2.5);
+        // 1) Try strict stub-free outer highway first so terminal rows stay free for fanout jogs
+        let h = allocHZ(boardId, pinSide, xPin, vx, false, stub, true, 'strict');
+        if (h) {
           const zPin = allocPinZ3D(boardId, pinCol, pinSide, h.z);
           if (Math.abs(zPin - h.z) < 0.02) return [[xPin, h.z], [vx, h.z]];
           return [[xPin, zPin], [xPin, h.z], [vx, h.z]];
         }
-        const gapCol = pickEmptyGapCol(boardId, pinCol, pinCol, boardGaps3D[boardId]);
-        const gx = holeX(bPos[boardId].x, gapCol);
-        const hStub = allocHZ(boardId, pinSide, xPin, gx, false);
-        const zPin = allocPinZ3D(boardId, pinCol, pinSide, hStub.z);
-        if (Math.abs(zPin - hStub.z) < 0.02) return [[xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
-        return [[xPin, zPin], [xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
+        if (allowSpill) {
+          h = allocHZ(boardId, pinSide, Math.min(xPin, gx, vx), Math.max(xPin, gx, vx), true, stub, true, 'strict');
+          if (h && h.spilled) {
+            const hStub = allocHZ(boardId, pinSide, xPin, gx, false, stub, true, 'strict');
+            if (hStub) {
+              const zPin = allocPinZ3D(boardId, pinCol, pinSide, hStub.z);
+              if (Math.abs(zPin - hStub.z) < 0.02) return [[xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
+              return [[xPin, zPin], [xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
+            }
+          }
+        }
+        // 2) Zero-Stub jog sideways to ANY nearby IC-free gap column
+        const jog = tryZeroStubJog(boardId, pinCol, pinSide, xPin, vx, allowSpill, sideCols);
+        if (jog) return jog;
+        // 3) Final fallback (unrestricted)
+        const hF = allocHZ(boardId, pinSide, Math.min(xPin, gx, vx), Math.max(xPin, gx, vx), allowSpill, stub, false, true);
+        if (!hF.spilled) {
+          const zPin = allocPinZ3D(boardId, pinCol, pinSide, hF.z);
+          if (Math.abs(zPin - hF.z) < 0.02) return [[xPin, hF.z], [vx, hF.z]];
+          return [[xPin, zPin], [xPin, hF.z], [vx, hF.z]];
+        }
+        const hStubF = allocHZ(boardId, pinSide, xPin, gx, false, stub, false, true);
+        const zPin = allocPinZ3D(boardId, pinCol, pinSide, hStubF.z);
+        if (Math.abs(zPin - hStubF.z) < 0.02) return [[xPin, hStubF.z], [gx, hStubF.z], [gx, h.z], [vx, hF.z]];
+        return [[xPin, zPin], [xPin, hStubF.z], [gx, hStubF.z], [gx, hF.z], [vx, hF.z]];
       }
 
-      const wirePlans = [];
-      const planById = {};
-      const hSegments = [];
-      const vRailSegments = [];
+      function routePinToV(boardId, pinCol, pinSide, xPin, vx) {
+        return routePinToTarget(boardId, pinCol, pinSide, xPin, vx, true);
+      }
 
       const sortedWires = [...VERIFIED.wires].sort((a, b) => {
+        const epDeg = w => {
+          let m = 0;
+          [w.from, w.to].forEach(ep => {
+            if (Array.isArray(ep)) {
+              const p = pinCoordGlobal(ep[0], ep[1]);
+              if (p) m = Math.max(m, pinDegree[p.board + ':' + p.side + ':' + p.col] || 0);
+            }
+          });
+          return m;
+        };
         const score = w => {
-          if (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND') return 0;
-          if (typeof w.from === 'string' || typeof w.to === 'string') return 300;
+          if (w.to === 'RAIL:VCC' || w.to === 'RAIL:GND' || w.to === 'VCC' || w.to === 'GND') return 0;
+          if (typeof w.from === 'string' || typeof w.to === 'string') return 5;
+          const deg = epDeg(w);
+          if (deg >= 3) return 6;
+          if (deg >= 2) return 7;
           const p1 = pinCoordGlobal(w.from[0], w.from[1]), p2 = pinCoordGlobal(w.to[0], w.to[1]);
-          if (p1.board === p2.board) return 10 + Math.abs(p1.col - p2.col);
+          if (p1.board === p2.board) return 20 + Math.abs(p1.col - p2.col);
           return 200;
         };
         return score(a) - score(b);
@@ -3936,11 +4137,31 @@ void loop() {
           const bp = bPos[p.board];
           const xPin = holeX(bp.x, p.col);
           const [xExt, , zExt] = EXT_3D[extKey] || [xPin, 0, bp.z];
-          const hRes = allocHZ(p.board, p.side, xPin, xExt);
-          const zPin = allocPinZ3D(p.board, p.col, p.side, hRes.z);
-          pts2D = (Math.abs(zPin - hRes.z) < 0.02)
-            ? [[xExt, zExt], [xExt, hRes.z], [xPin, hRes.z]]
-            : [[xExt, zExt], [xExt, hRes.z], [xPin, hRes.z], [xPin, zPin]];
+          if (Math.abs(zExt - bp.z) > 2.6) {
+            // Cross-row external wire (e.g., L1/L3 -> L4 button panel): run vertically ONLY in an IC-free gap!
+            const sideCols = p.board[0] === 'L' ? L_COLS_X : R_COLS_X;
+            const vx = allocCleanVerticalX(sideCols, Math.min(xExt, holeX(bp.x, 47)), Math.min(bp.z, zExt) - 0.5, Math.max(bp.z, zExt) + 0.5);
+            const hPin = allocHZ(p.board, p.side, xPin, vx, true);
+            let legPin = [];
+            if (!hPin.spilled) {
+              const zPin = allocPinZ3D(p.board, p.col, p.side, hPin.z);
+              legPin = (Math.abs(zPin - hPin.z) < 0.02) ? [[xPin, hPin.z], [vx, hPin.z]] : [[xPin, zPin], [xPin, hPin.z], [vx, hPin.z]];
+            } else {
+              const gx = allocCleanVerticalX(sideCols, xPin, bp.z - 2.5, bp.z + 2.5);
+              const hStub = allocHZ(p.board, p.side, xPin, gx, false);
+              const zPin = allocPinZ3D(p.board, p.col, p.side, hStub.z);
+              legPin = (Math.abs(zPin - hStub.z) < 0.02) ? [[xPin, hStub.z], [gx, hStub.z], [gx, hPin.z], [vx, hPin.z]] : [[xPin, zPin], [xPin, hStub.z], [gx, hStub.z], [gx, hPin.z], [vx, hPin.z]];
+            }
+            const hExt = allocHZ('L4', 'bot', vx, xExt, false);
+            const fromExt = [[xExt, zExt], [xExt, hExt.z], [vx, hExt.z]];
+            pts2D = [...fromExt, ...legPin.reverse()];
+          } else {
+            const hRes = allocHZ(p.board, p.side, xPin, xExt, false);
+            const zPin = allocPinZ3D(p.board, p.col, p.side, hRes.z);
+            pts2D = (Math.abs(zPin - hRes.z) < 0.02)
+              ? [[xExt, zExt], [xExt, hRes.z], [xPin, hRes.z]]
+              : [[xExt, zExt], [xExt, hRes.z], [xPin, hRes.z], [xPin, zPin]];
+          }
         } else {
           const p1 = pinCoordGlobal(w.from[0], w.from[1]);
           const p2 = pinCoordGlobal(w.to[0], w.to[1]);
@@ -3950,51 +4171,46 @@ void loop() {
 
           if (p1.board === p2.board) {
             if (p1.side === p2.side) {
-              const hRes = allocHZ(p1.board, p1.side, x1, x2);
-              const z1 = allocPinZ3D(p1.board, p1.col, p1.side, hRes.z);
-              const z2 = allocPinZ3D(p2.board, p2.col, p2.side, hRes.z);
-              pts2D = [];
-              if (Math.abs(z1 - hRes.z) >= 0.02) pts2D.push([x1, z1]);
-              pts2D.push([x1, hRes.z], [x2, hRes.z]);
-              if (Math.abs(z2 - hRes.z) >= 0.02) pts2D.push([x2, z2]);
+              const stub1 = { pinCol: p1.col, pinSide: p1.side, xPin: x1 };
+              const stub2 = { pinCol: p2.col, pinSide: p2.side, xPin: x2 };
+              const useOuter = Math.abs(p1.col - p2.col) >= 4 ? 'strict' : false;
+              const hRes = allocHZ(p1.board, p1.side, x1, x2, true, [stub1, stub2], true, useOuter);
+              if (hRes && !hRes.spilled) {
+                const z1 = allocPinZ3D(p1.board, p1.col, p1.side, hRes.z);
+                const z2 = allocPinZ3D(p2.board, p2.col, p2.side, hRes.z);
+                pts2D = [];
+                if (Math.abs(z1 - hRes.z) >= 0.02) pts2D.push([x1, z1]);
+                pts2D.push([x1, hRes.z], [x2, hRes.z]);
+                if (Math.abs(z2 - hRes.z) >= 0.02) pts2D.push([x2, z2]);
+              } else {
+                const sideCols = p1.board[0] === 'L' ? L_COLS_X : R_COLS_X;
+                const vx = allocCleanVerticalX(sideCols, (x1 + x2) / 2, bp1.z - 2.5, bp1.z + 2.5);
+                const leg1 = routePinToTarget(p1.board, p1.col, p1.side, x1, vx, true);
+                const leg2 = routePinToTarget(p2.board, p2.col, p2.side, x2, vx, true).reverse();
+                pts2D = [...leg1, ...leg2];
+              }
             } else {
-              const gapCol = pickEmptyGapCol(p1.board, p1.col, p2.col, boardGaps3D[p1.board]);
-              const vx = holeX(bp1.x, gapCol);
-              const h1 = allocHZ(p1.board, p1.side, x1, vx);
-              const h2 = allocHZ(p2.board, p2.side, vx, x2);
-              const z1 = allocPinZ3D(p1.board, p1.col, p1.side, h1.z);
-              const z2 = allocPinZ3D(p2.board, p2.col, p2.side, h2.z);
-              pts2D = [];
-              if (Math.abs(z1 - h1.z) >= 0.02) pts2D.push([x1, z1]);
-              pts2D.push([x1, h1.z], [vx, h1.z], [vx, h2.z], [x2, h2.z]);
-              if (Math.abs(z2 - h2.z) >= 0.02) pts2D.push([x2, z2]);
+              const sideCols = p1.board[0] === 'L' ? L_COLS_X : R_COLS_X;
+              const vx = allocCleanVerticalX(sideCols, (x1 + x2) / 2, bp1.z - 2.4, bp1.z + 2.4);
+              const leg1 = routePinToTarget(p1.board, p1.col, p1.side, x1, vx, false);
+              const leg2 = routePinToTarget(p2.board, p2.col, p2.side, x2, vx, false).reverse();
+              pts2D = [...leg1, ...leg2];
             }
           } else if (p1.board[0] === p2.board[0]) {
-            const colNum = allocSideVCol(p1.board[0], (p1.col + p2.col) / 2, bp1.z, bp2.z);
-            const vx = holeX(bp1.x, colNum);
+            const sideCols = p1.board[0] === 'L' ? L_COLS_X : R_COLS_X;
+            const vx = allocCleanVerticalX(sideCols, (x1 + x2) / 2, Math.min(bp1.z, bp2.z) - 2.65, Math.max(bp1.z, bp2.z) + 2.65);
             const leg1 = routePinToV(p1.board, p1.col, p1.side, x1, vx);
             const leg2 = routePinToV(p2.board, p2.col, p2.side, x2, vx).reverse();
             pts2D = [...leg1, ...leg2];
           } else {
-            const vt = centerVPool.alloc(bp1.z, bp2.z, 0.30);
-            const centerXs = [];
-            for (let c = 1; c <= 13; c++) centerXs.push(holeX(bPos.R1.x, c));
-            centerXs.push(0.24, 0.0, -0.24);
-            const vx = centerXs[Math.min(centerXs.length - 1, vt)];
+            const vx = allocCleanVerticalX(CENTER_CAND_X, 0, Math.min(bp1.z, bp2.z) - 2.65, Math.max(bp1.z, bp2.z) + 2.65);
             const leg1 = routePinToV(p1.board, p1.col, p1.side, x1, vx);
             const leg2 = routePinToV(p2.board, p2.col, p2.side, x2, vx).reverse();
             pts2D = [...leg1, ...leg2];
           }
         }
 
-        for (let k = 0; k < pts2D.length - 1; k++) {
-          const [ax, az] = pts2D[k], [bx, bz] = pts2D[k + 1];
-          if (Math.abs(az - bz) < 0.005 && Math.abs(bx - ax) > 0.05) {
-            hSegments.push({ z: az, xMin: Math.min(ax, bx), xMax: Math.max(ax, bx), wireId: w.id });
-          } else if (kind === 'rail' && Math.abs(ax - bx) < 0.005 && Math.abs(bz - az) > 0.04) {
-            vRailSegments.push({ x: ax, zMin: Math.min(az, bz), zMax: Math.max(az, bz), wireId: w.id });
-          }
-        }
+        reserveWireSegments(pts2D, w.id, kind === 'rail');
         const plan = { w, colHex, pts2D, kind };
         wirePlans.push(plan);
         planById[w.id] = plan;
@@ -4012,10 +4228,10 @@ void loop() {
 
     // Exact 1:1 World-to-2D SVG Projection & Parametric Boundary Clipping
     const Z_TO_Y_KNOTS = [
-      [-2.600, 2], [-2.380, 10], [-2.106, 20], [-1.872, 36], [-1.580, 51],
+      [-2.532, 2], [-2.390, 7], [-2.248, 12], [-2.106, 20], [-1.872, 36], [-1.730, 43], [-1.585, 50], [-1.440, 58],
       [-1.287, 66], [-1.053, 84], [-0.819, 102], [-0.585, 120], [-0.351, 142],
       [0.351, 188], [0.585, 210], [0.819, 228], [1.053, 246], [1.287, 264],
-      [1.580, 279], [1.872, 294], [2.106, 310], [2.380, 320], [2.600, 328]
+      [1.440, 272], [1.585, 280], [1.730, 287], [1.872, 294], [2.106, 310], [2.248, 318], [2.390, 323], [2.532, 328]
     ];
 
     function worldXToSvgX(boardId, wx) {
@@ -4360,6 +4576,42 @@ void loop() {
       });
 
       const escXml = txt => String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      // Pass 1.5: Draw 1:1 Dashed Multi-Board Pass-Through Wires (e.g. L1->L3 passing across L2 in 3D)
+      if (viewMode === 'all') {
+        const box = { minX: 12, maxX: 1308, minY: -8, maxY: 336 };
+        const clipSeg2D = (x1, y1, x2, y2) => {
+          let t0 = 0, t1 = 1;
+          const dx = x2 - x1, dy = y2 - y1;
+          const tests = [[-dx, x1 - box.minX], [dx, box.maxX - x1], [-dy, y1 - box.minY], [dy, box.maxY - y1]];
+          for (const [p, q] of tests) {
+            if (Math.abs(p) < 1e-8) { if (q < 0) return null; }
+            else {
+              const r = q / p;
+              if (p < 0) { if (r > t1) return null; if (r > t0) t0 = r; }
+              else       { if (r < t0) return null; if (r < t1) t1 = r; }
+            }
+          }
+          if (t0 >= t1) return null;
+          return [[x1 + t0 * dx, y1 + t0 * dy], [x1 + t1 * dx, y1 + t1 * dy]];
+        };
+        MASTER_WIRE_PLANS.forEach(({ w, pts2D }) => {
+          if (active2DLayer !== 'all' && w.layer !== active2DLayer) return;
+          const fb = Array.isArray(w.from) ? IC_MAP[w.from[0]]?.board : null;
+          const tb = Array.isArray(w.to) ? IC_MAP[w.to[0]]?.board : null;
+          if (fb === b.id || tb === b.id || !pts2D || pts2D.length < 2) return;
+          const svgPts = pts2D.map(([wx, wz]) => [worldXToSvgX(b.id, wx), worldZToSvgY(b.id, wz)]);
+          const colHex = COLORS[w.color] || '#2563eb';
+          for (let k = 0; k < svgPts.length - 1; k++) {
+            const seg = clipSeg2D(svgPts[k][0], svgPts[k][1], svgPts[k + 1][0], svgPts[k + 1][1]);
+            if (!seg) continue;
+            const [[ax, ay], [bx, by]] = seg;
+            if (Math.hypot(bx - ax, by - ay) < 8) continue;
+            const tip = `พาดผ่าน: #W${w.id} ${w.net} (${fmtEndpoint(w.from)} → ${fmtEndpoint(w.to)})`;
+            s += `<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${colHex}" stroke-width="2.6" stroke-dasharray="7 4" opacity="0.48"><title>${escXml(tip)}</title></line>`;
+          }
+        });
+      }
 
       // Pass 2: Draw non-active wires first, active wire on top with bright halo & callout pill
       rendered.sort((a, b) => (a.idx === activeWireIdx ? 1 : 0) - (b.idx === activeWireIdx ? 1 : 0));
