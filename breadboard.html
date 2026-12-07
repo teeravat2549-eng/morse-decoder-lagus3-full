@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LAGUS3 — 8-Board (4×2) 90° Solid-Core Breadboard Wiring Planner (3 IC/Board)</title>
+  <title>LAGUS3 — 6-Board (3×2) 90° Solid-Core Breadboard Wiring Planner (4 IC/Board)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script>
-// AUTO-GENERATED & PIN-LEVEL VERIFIED — 8-BOARD (4x2) DAISY-CHAIN (232 wires, 0 shorts, 0 floating, 32/32 + E2E PASS)
+// AUTO-GENERATED & PIN-LEVEL VERIFIED — 6-BOARD (3x2) DAISY-CHAIN (232 wires, 0 shorts, 0 floating, 32/32 + E2E PASS)
 window.VERIFIED_BB = {
   "ics": [
     {
       "id": "L1-U1",
       "board": "L1",
       "part": "7414",
-      "col": 12,
+      "col": 4,
       "role": "Debounce",
       "fam": "74HC"
     },
@@ -24,7 +24,7 @@ window.VERIFIED_BB = {
       "id": "L1-U2",
       "board": "L1",
       "part": "7474",
-      "col": 30,
+      "col": 18,
       "role": "RX_FF",
       "fam": "74HC"
     },
@@ -32,77 +32,77 @@ window.VERIFIED_BB = {
       "id": "L1-U3",
       "board": "L1",
       "part": "74161",
-      "col": 48,
+      "col": 33,
       "role": "PRESS_CNT",
+      "fam": "74HC"
+    },
+    {
+      "id": "L1-U4",
+      "board": "L1",
+      "part": "74161",
+      "col": 49,
+      "role": "PAUSE_CNT",
       "fam": "74HC"
     },
     {
       "id": "L2-U1",
       "board": "L2",
-      "part": "74161",
-      "col": 12,
-      "role": "PAUSE_CNT",
+      "part": "7404",
+      "col": 5,
+      "role": "S1_NOTs",
       "fam": "74HC"
     },
     {
       "id": "L2-U2",
       "board": "L2",
-      "part": "7404",
-      "col": 30,
-      "role": "S1_NOTs",
+      "part": "7408",
+      "col": 20,
+      "role": "PULSE_AND",
       "fam": "74HC"
     },
     {
       "id": "L2-U3",
       "board": "L2",
+      "part": "7432",
+      "col": 35,
+      "role": "X1_X0_OR",
+      "fam": "74HC"
+    },
+    {
+      "id": "L2-U4",
+      "board": "L2",
       "part": "7408",
-      "col": 48,
-      "role": "PULSE_AND",
+      "col": 50,
+      "role": "IN_DEC",
       "fam": "74HC"
     },
     {
       "id": "L3-U1",
       "board": "L3",
-      "part": "7432",
-      "col": 12,
-      "role": "X1_X0_OR",
+      "part": "74175",
+      "col": 3,
+      "role": "STATE_FF",
       "fam": "74HC"
     },
     {
       "id": "L3-U2",
       "board": "L3",
-      "part": "7408",
-      "col": 30,
-      "role": "IN_DEC",
+      "part": "74138",
+      "col": 15,
+      "role": "DEC_3to8",
       "fam": "74HC"
     },
     {
       "id": "L3-U3",
       "board": "L3",
-      "part": "74175",
-      "col": 48,
-      "role": "STATE_FF",
-      "fam": "74HC"
-    },
-    {
-      "id": "L4-U1",
-      "board": "L4",
-      "part": "74138",
-      "col": 8,
-      "role": "DEC_3to8",
-      "fam": "74HC"
-    },
-    {
-      "id": "L4-U2",
-      "board": "L4",
       "part": "7404",
-      "col": 23,
+      "col": 27,
       "role": "S0..S5",
       "fam": "74HC"
     },
     {
-      "id": "L4-U3",
-      "board": "L4",
+      "id": "L3-U4",
+      "board": "L3",
       "part": "7404",
       "col": 38,
       "role": "S6,S7+LED",
@@ -112,7 +112,7 @@ window.VERIFIED_BB = {
       "id": "R1-U1",
       "board": "R1",
       "part": "7432",
-      "col": 14,
+      "col": 5,
       "role": "D0_00+11",
       "fam": "74HC"
     },
@@ -120,7 +120,7 @@ window.VERIFIED_BB = {
       "id": "R1-U2",
       "board": "R1",
       "part": "7432",
-      "col": 32,
+      "col": 20,
       "role": "D0_01_AB",
       "fam": "74HC"
     },
@@ -128,77 +128,77 @@ window.VERIFIED_BB = {
       "id": "R1-U3",
       "board": "R1",
       "part": "7408",
-      "col": 50,
+      "col": 35,
       "role": "D0_AND",
+      "fam": "74HC"
+    },
+    {
+      "id": "R1-U4",
+      "board": "R1",
+      "part": "7432",
+      "col": 50,
+      "role": "D0_OR",
       "fam": "74HC"
     },
     {
       "id": "R2-U1",
       "board": "R2",
       "part": "7432",
-      "col": 14,
-      "role": "D0_OR",
+      "col": 6,
+      "role": "D1_00",
       "fam": "74HC"
     },
     {
       "id": "R2-U2",
       "board": "R2",
       "part": "7432",
-      "col": 32,
-      "role": "D1_00",
+      "col": 21,
+      "role": "D1_11*",
       "fam": "74HC"
     },
     {
       "id": "R2-U3",
       "board": "R2",
+      "part": "7408",
+      "col": 36,
+      "role": "D1_AND",
+      "fam": "74HC"
+    },
+    {
+      "id": "R2-U4",
+      "board": "R2",
       "part": "7432",
       "col": 50,
-      "role": "D1_11*",
+      "role": "D1_OR",
       "fam": "74HC"
     },
     {
       "id": "R3-U1",
       "board": "R3",
-      "part": "7408",
-      "col": 14,
-      "role": "D1_AND",
+      "part": "7432",
+      "col": 5,
+      "role": "D2_00",
       "fam": "74HC"
     },
     {
       "id": "R3-U2",
       "board": "R3",
       "part": "7432",
-      "col": 32,
-      "role": "D1_OR",
+      "col": 20,
+      "role": "D2_10",
       "fam": "74HC"
     },
     {
       "id": "R3-U3",
       "board": "R3",
-      "part": "7432",
-      "col": 50,
-      "role": "D2_00",
-      "fam": "74HC"
-    },
-    {
-      "id": "R4-U1",
-      "board": "R4",
-      "part": "7432",
-      "col": 14,
-      "role": "D2_10",
-      "fam": "74HC"
-    },
-    {
-      "id": "R4-U2",
-      "board": "R4",
       "part": "7408",
-      "col": 32,
+      "col": 35,
       "role": "D2_AND",
       "fam": "74HC"
     },
     {
-      "id": "R4-U3",
-      "board": "R4",
+      "id": "R3-U4",
+      "board": "R3",
       "part": "7432",
       "col": 50,
       "role": "D2_OR",
@@ -215,7 +215,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "L1-U1 (7414) VCC (+ C 0.1µF)"
+      "note": "L1-U1 (7414) VCC (+ C 0.1µF)",
+      "board": "L1"
     },
     {
       "net": "GND",
@@ -226,7 +227,8 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "L1-U1 (7414) GND"
+      "note": "L1-U1 (7414) GND",
+      "board": "L1"
     },
     {
       "net": "VCC",
@@ -237,7 +239,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "L1-U2 (7474) VCC (+ C 0.1µF)"
+      "note": "L1-U2 (7474) VCC (+ C 0.1µF)",
+      "board": "L1"
     },
     {
       "net": "GND",
@@ -248,7 +251,8 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "L1-U2 (7474) GND"
+      "note": "L1-U2 (7474) GND",
+      "board": "L1"
     },
     {
       "net": "VCC",
@@ -259,7 +263,8 @@ window.VERIFIED_BB = {
         16
       ],
       "to": "RAIL:VCC",
-      "note": "L1-U3 (74161) VCC (+ C 0.1µF)"
+      "note": "L1-U3 (74161) VCC (+ C 0.1µF)",
+      "board": "L1"
     },
     {
       "net": "GND",
@@ -270,7 +275,32 @@ window.VERIFIED_BB = {
         8
       ],
       "to": "RAIL:GND",
-      "note": "L1-U3 (74161) GND"
+      "note": "L1-U3 (74161) GND",
+      "board": "L1"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L1-U4",
+        16
+      ],
+      "to": "RAIL:VCC",
+      "note": "L1-U4 (74161) VCC (+ C 0.1µF)",
+      "board": "L1"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L1-U4",
+        8
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U4 (74161) GND",
+      "board": "L1"
     },
     {
       "net": "VCC",
@@ -278,10 +308,11 @@ window.VERIFIED_BB = {
       "color": "red",
       "from": [
         "L2-U1",
-        16
+        14
       ],
       "to": "RAIL:VCC",
-      "note": "L2-U1 (74161) VCC (+ C 0.1µF)"
+      "note": "L2-U1 (7404) VCC (+ C 0.1µF)",
+      "board": "L2"
     },
     {
       "net": "GND",
@@ -289,10 +320,11 @@ window.VERIFIED_BB = {
       "color": "black",
       "from": [
         "L2-U1",
-        8
+        7
       ],
       "to": "RAIL:GND",
-      "note": "L2-U1 (74161) GND"
+      "note": "L2-U1 (7404) GND",
+      "board": "L2"
     },
     {
       "net": "VCC",
@@ -303,7 +335,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "L2-U2 (7404) VCC (+ C 0.1µF)"
+      "note": "L2-U2 (7408) VCC (+ C 0.1µF)",
+      "board": "L2"
     },
     {
       "net": "GND",
@@ -314,7 +347,8 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "L2-U2 (7404) GND"
+      "note": "L2-U2 (7408) GND",
+      "board": "L2"
     },
     {
       "net": "VCC",
@@ -325,7 +359,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "L2-U3 (7408) VCC (+ C 0.1µF)"
+      "note": "L2-U3 (7432) VCC (+ C 0.1µF)",
+      "board": "L2"
     },
     {
       "net": "GND",
@@ -336,7 +371,32 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "L2-U3 (7408) GND"
+      "note": "L2-U3 (7432) GND",
+      "board": "L2"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "L2-U4",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "L2-U4 (7408) VCC (+ C 0.1µF)",
+      "board": "L2"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "L2-U4",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U4 (7408) GND",
+      "board": "L2"
     },
     {
       "net": "VCC",
@@ -344,10 +404,11 @@ window.VERIFIED_BB = {
       "color": "red",
       "from": [
         "L3-U1",
-        14
+        16
       ],
       "to": "RAIL:VCC",
-      "note": "L3-U1 (7432) VCC (+ C 0.1µF)"
+      "note": "L3-U1 (74175) VCC (+ C 0.1µF)",
+      "board": "L3"
     },
     {
       "net": "GND",
@@ -355,10 +416,11 @@ window.VERIFIED_BB = {
       "color": "black",
       "from": [
         "L3-U1",
-        7
+        8
       ],
       "to": "RAIL:GND",
-      "note": "L3-U1 (7432) GND"
+      "note": "L3-U1 (74175) GND",
+      "board": "L3"
     },
     {
       "net": "VCC",
@@ -366,10 +428,11 @@ window.VERIFIED_BB = {
       "color": "red",
       "from": [
         "L3-U2",
-        14
+        16
       ],
       "to": "RAIL:VCC",
-      "note": "L3-U2 (7408) VCC (+ C 0.1µF)"
+      "note": "L3-U2 (74138) VCC (+ C 0.1µF)",
+      "board": "L3"
     },
     {
       "net": "GND",
@@ -377,10 +440,11 @@ window.VERIFIED_BB = {
       "color": "black",
       "from": [
         "L3-U2",
-        7
+        8
       ],
       "to": "RAIL:GND",
-      "note": "L3-U2 (7408) GND"
+      "note": "L3-U2 (74138) GND",
+      "board": "L3"
     },
     {
       "net": "VCC",
@@ -388,10 +452,11 @@ window.VERIFIED_BB = {
       "color": "red",
       "from": [
         "L3-U3",
-        16
+        14
       ],
       "to": "RAIL:VCC",
-      "note": "L3-U3 (74175) VCC (+ C 0.1µF)"
+      "note": "L3-U3 (7404) VCC (+ C 0.1µF)",
+      "board": "L3"
     },
     {
       "net": "GND",
@@ -399,76 +464,35 @@ window.VERIFIED_BB = {
       "color": "black",
       "from": [
         "L3-U3",
-        8
-      ],
-      "to": "RAIL:GND",
-      "note": "L3-U3 (74175) GND"
-    },
-    {
-      "net": "VCC",
-      "layer": "power",
-      "color": "red",
-      "from": [
-        "L4-U1",
-        16
-      ],
-      "to": "RAIL:VCC",
-      "note": "L4-U1 (74138) VCC (+ C 0.1µF)"
-    },
-    {
-      "net": "GND",
-      "layer": "power",
-      "color": "black",
-      "from": [
-        "L4-U1",
-        8
-      ],
-      "to": "RAIL:GND",
-      "note": "L4-U1 (74138) GND"
-    },
-    {
-      "net": "VCC",
-      "layer": "power",
-      "color": "red",
-      "from": [
-        "L4-U2",
-        14
-      ],
-      "to": "RAIL:VCC",
-      "note": "L4-U2 (7404) VCC (+ C 0.1µF)"
-    },
-    {
-      "net": "GND",
-      "layer": "power",
-      "color": "black",
-      "from": [
-        "L4-U2",
         7
       ],
       "to": "RAIL:GND",
-      "note": "L4-U2 (7404) GND"
+      "note": "L3-U3 (7404) GND",
+      "board": "L3"
     },
     {
       "net": "VCC",
       "layer": "power",
       "color": "red",
       "from": [
-        "L4-U3",
+        "L3-U4",
         14
       ],
       "to": "RAIL:VCC",
-      "note": "L4-U3 (7404) VCC (+ C 0.1µF)"
+      "note": "L3-U4 (7404) VCC (+ C 0.1µF)",
+      "board": "L3"
     },
     {
       "net": "GND",
       "layer": "power",
       "color": "black",
       "from": [
-        "L4-U3",
+        "L3-U4",
         7
       ],
       "to": "RAIL:GND",
-      "note": "L4-U3 (7404) GND"
+      "note": "L3-U4 (7404) GND",
+      "board": "L3"
     },
     {
       "net": "VCC",
@@ -479,7 +503,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "R1-U1 (7432) VCC (+ C 0.1µF)"
+      "note": "R1-U1 (7432) VCC (+ C 0.1µF)",
+      "board": "R1"
     },
     {
       "net": "GND",
@@ -490,7 +515,8 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "R1-U1 (7432) GND"
+      "note": "R1-U1 (7432) GND",
+      "board": "R1"
     },
     {
       "net": "VCC",
@@ -501,7 +527,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "R1-U2 (7432) VCC (+ C 0.1µF)"
+      "note": "R1-U2 (7432) VCC (+ C 0.1µF)",
+      "board": "R1"
     },
     {
       "net": "GND",
@@ -512,7 +539,8 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "R1-U2 (7432) GND"
+      "note": "R1-U2 (7432) GND",
+      "board": "R1"
     },
     {
       "net": "VCC",
@@ -523,7 +551,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "R1-U3 (7408) VCC (+ C 0.1µF)"
+      "note": "R1-U3 (7408) VCC (+ C 0.1µF)",
+      "board": "R1"
     },
     {
       "net": "GND",
@@ -534,7 +563,32 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "R1-U3 (7408) GND"
+      "note": "R1-U3 (7408) GND",
+      "board": "R1"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R1-U4",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R1-U4 (7432) VCC (+ C 0.1µF)",
+      "board": "R1"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R1-U4",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R1-U4 (7432) GND",
+      "board": "R1"
     },
     {
       "net": "VCC",
@@ -545,7 +599,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "R2-U1 (7432) VCC (+ C 0.1µF)"
+      "note": "R2-U1 (7432) VCC (+ C 0.1µF)",
+      "board": "R2"
     },
     {
       "net": "GND",
@@ -556,7 +611,8 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "R2-U1 (7432) GND"
+      "note": "R2-U1 (7432) GND",
+      "board": "R2"
     },
     {
       "net": "VCC",
@@ -567,7 +623,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "R2-U2 (7432) VCC (+ C 0.1µF)"
+      "note": "R2-U2 (7432) VCC (+ C 0.1µF)",
+      "board": "R2"
     },
     {
       "net": "GND",
@@ -578,7 +635,8 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "R2-U2 (7432) GND"
+      "note": "R2-U2 (7432) GND",
+      "board": "R2"
     },
     {
       "net": "VCC",
@@ -589,7 +647,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "R2-U3 (7432) VCC (+ C 0.1µF)"
+      "note": "R2-U3 (7408) VCC (+ C 0.1µF)",
+      "board": "R2"
     },
     {
       "net": "GND",
@@ -600,7 +659,32 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "R2-U3 (7432) GND"
+      "note": "R2-U3 (7408) GND",
+      "board": "R2"
+    },
+    {
+      "net": "VCC",
+      "layer": "power",
+      "color": "red",
+      "from": [
+        "R2-U4",
+        14
+      ],
+      "to": "RAIL:VCC",
+      "note": "R2-U4 (7432) VCC (+ C 0.1µF)",
+      "board": "R2"
+    },
+    {
+      "net": "GND",
+      "layer": "power",
+      "color": "black",
+      "from": [
+        "R2-U4",
+        7
+      ],
+      "to": "RAIL:GND",
+      "note": "R2-U4 (7432) GND",
+      "board": "R2"
     },
     {
       "net": "VCC",
@@ -611,7 +695,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "R3-U1 (7408) VCC (+ C 0.1µF)"
+      "note": "R3-U1 (7432) VCC (+ C 0.1µF)",
+      "board": "R3"
     },
     {
       "net": "GND",
@@ -622,7 +707,8 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "R3-U1 (7408) GND"
+      "note": "R3-U1 (7432) GND",
+      "board": "R3"
     },
     {
       "net": "VCC",
@@ -633,7 +719,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "R3-U2 (7432) VCC (+ C 0.1µF)"
+      "note": "R3-U2 (7432) VCC (+ C 0.1µF)",
+      "board": "R3"
     },
     {
       "net": "GND",
@@ -644,7 +731,8 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "R3-U2 (7432) GND"
+      "note": "R3-U2 (7432) GND",
+      "board": "R3"
     },
     {
       "net": "VCC",
@@ -655,7 +743,8 @@ window.VERIFIED_BB = {
         14
       ],
       "to": "RAIL:VCC",
-      "note": "R3-U3 (7432) VCC (+ C 0.1µF)"
+      "note": "R3-U3 (7408) VCC (+ C 0.1µF)",
+      "board": "R3"
     },
     {
       "net": "GND",
@@ -666,73 +755,32 @@ window.VERIFIED_BB = {
         7
       ],
       "to": "RAIL:GND",
-      "note": "R3-U3 (7432) GND"
+      "note": "R3-U3 (7408) GND",
+      "board": "R3"
     },
     {
       "net": "VCC",
       "layer": "power",
       "color": "red",
       "from": [
-        "R4-U1",
+        "R3-U4",
         14
       ],
       "to": "RAIL:VCC",
-      "note": "R4-U1 (7432) VCC (+ C 0.1µF)"
+      "note": "R3-U4 (7432) VCC (+ C 0.1µF)",
+      "board": "R3"
     },
     {
       "net": "GND",
       "layer": "power",
       "color": "black",
       "from": [
-        "R4-U1",
+        "R3-U4",
         7
       ],
       "to": "RAIL:GND",
-      "note": "R4-U1 (7432) GND"
-    },
-    {
-      "net": "VCC",
-      "layer": "power",
-      "color": "red",
-      "from": [
-        "R4-U2",
-        14
-      ],
-      "to": "RAIL:VCC",
-      "note": "R4-U2 (7408) VCC (+ C 0.1µF)"
-    },
-    {
-      "net": "GND",
-      "layer": "power",
-      "color": "black",
-      "from": [
-        "R4-U2",
-        7
-      ],
-      "to": "RAIL:GND",
-      "note": "R4-U2 (7408) GND"
-    },
-    {
-      "net": "VCC",
-      "layer": "power",
-      "color": "red",
-      "from": [
-        "R4-U3",
-        14
-      ],
-      "to": "RAIL:VCC",
-      "note": "R4-U3 (7432) VCC (+ C 0.1µF)"
-    },
-    {
-      "net": "GND",
-      "layer": "power",
-      "color": "black",
-      "from": [
-        "R4-U3",
-        7
-      ],
-      "to": "RAIL:GND",
-      "note": "R4-U3 (7432) GND"
+      "note": "R3-U4 (7432) GND",
+      "board": "R3"
     },
     {
       "net": "CLK_4HZ",
@@ -743,7 +791,8 @@ window.VERIFIED_BB = {
         "L1-U2",
         3
       ],
-      "note": "STM32 PA8 (Open-Drain + R 1kΩ Pull-up 5V, 4 Hz) → 7474 CLK"
+      "note": "STM32 PA8 (Open-Drain + R 1kΩ Pull-up 5V, 4 Hz) → 7474 CLK",
+      "board": "L1"
     },
     {
       "net": "CLK_4HZ",
@@ -757,7 +806,8 @@ window.VERIFIED_BB = {
         "L1-U3",
         2
       ],
-      "note": "CLK → PRESS_CNT (74161)"
+      "note": "CLK → PRESS_CNT (74161)",
+      "board": "L1"
     },
     {
       "net": "CLK_4HZ",
@@ -768,24 +818,26 @@ window.VERIFIED_BB = {
         2
       ],
       "to": [
-        "L2-U1",
+        "L1-U4",
         2
       ],
-      "note": "CLK → PAUSE_CNT (74161)"
+      "note": "CLK → PAUSE_CNT (74161)",
+      "board": "L1"
     },
     {
       "net": "CLK_4HZ",
       "layer": "clock",
       "color": "yellow",
       "from": [
-        "L2-U1",
+        "L1-U4",
         2
       ],
       "to": [
-        "L3-U3",
+        "L3-U1",
         9
       ],
-      "note": "CLK → STATE_FF (74175)"
+      "note": "CLK → STATE_FF (74175)",
+      "board": "L1"
     },
     {
       "net": "RST_N",
@@ -793,24 +845,26 @@ window.VERIFIED_BB = {
       "color": "orange",
       "from": "EXT:RST_BTN",
       "to": [
-        "L3-U3",
+        "L3-U1",
         1
       ],
-      "note": "ปุ่ม Reset (Active-LOW) → 74175 CLRN"
+      "note": "ปุ่ม Reset (Active-LOW) → 74175 CLRN",
+      "board": "L3"
     },
     {
       "net": "RST_N",
       "layer": "stage1",
       "color": "orange",
       "from": [
-        "L3-U3",
+        "L3-U1",
         1
       ],
       "to": [
         "L1-U2",
         1
       ],
-      "note": "Reset → 7474 1CLRN"
+      "note": "Reset → 7474 1CLRN",
+      "board": "L3"
     },
     {
       "net": "MORSE_RAW",
@@ -821,7 +875,8 @@ window.VERIFIED_BB = {
         "L1-U1",
         1
       ],
-      "note": "ปุ่ม Morse (R10k+C0.1µF) → 7414 Pin 1"
+      "note": "ปุ่ม Morse (R10k+C0.1µF) → 7414 Pin 1",
+      "board": "L1"
     },
     {
       "net": "NOT_MORSE",
@@ -835,7 +890,8 @@ window.VERIFIED_BB = {
         "L1-U1",
         3
       ],
-      "note": "7414 Pin 2 → Pin 3 (Double Invert)"
+      "note": "7414 Pin 2 → Pin 3 (Double Invert)",
+      "board": "L1"
     },
     {
       "net": "NOT_MORSE",
@@ -846,24 +902,26 @@ window.VERIFIED_BB = {
         2
       ],
       "to": [
-        "L2-U1",
+        "L1-U4",
         1
       ],
-      "note": "NOT_MORSE → PAUSE_CNT CLRN"
+      "note": "NOT_MORSE → PAUSE_CNT CLRN",
+      "board": "L1"
     },
     {
       "net": "NOT_MORSE",
       "layer": "stage1",
       "color": "orange",
       "from": [
-        "L2-U1",
+        "L1-U4",
         1
       ],
       "to": [
-        "L2-U3",
+        "L2-U2",
         2
       ],
-      "note": "NOT_MORSE → PULSE_AND Pin 2"
+      "note": "NOT_MORSE → PULSE_AND Pin 2",
+      "board": "L1"
     },
     {
       "net": "MORSE_IN",
@@ -877,7 +935,8 @@ window.VERIFIED_BB = {
         "L1-U2",
         2
       ],
-      "note": "Morse_In → 7474 1D"
+      "note": "Morse_In → 7474 1D",
+      "board": "L1"
     },
     {
       "net": "MORSE_IN",
@@ -888,10 +947,11 @@ window.VERIFIED_BB = {
         2
       ],
       "to": [
-        "L3-U1",
+        "L2-U3",
         1
       ],
-      "note": "Morse_In → PRESS_CLR_N OR Pin 1"
+      "note": "Morse_In → PRESS_CLR_N OR Pin 1",
+      "board": "L1"
     },
     {
       "net": "MORSE_PREV",
@@ -902,38 +962,41 @@ window.VERIFIED_BB = {
         5
       ],
       "to": [
-        "L2-U3",
+        "L2-U2",
         1
       ],
-      "note": "7474 1Q (MORSE_PREV) → PULSE_AND Pin 1"
+      "note": "7474 1Q (MORSE_PREV) → PULSE_AND Pin 1",
+      "board": "L1"
     },
     {
       "net": "MORSE_PREV",
       "layer": "stage1",
       "color": "orange",
       "from": [
-        "L2-U3",
+        "L2-U2",
         1
       ],
       "to": [
-        "L3-U1",
+        "L2-U3",
         2
       ],
-      "note": "MORSE_PREV → PRESS_CLR_N OR Pin 2"
+      "note": "MORSE_PREV → PRESS_CLR_N OR Pin 2",
+      "board": "L2"
     },
     {
       "net": "PRESS_CLR_N",
       "layer": "stage1",
       "color": "orange",
       "from": [
-        "L3-U1",
+        "L2-U3",
         3
       ],
       "to": [
         "L1-U3",
         1
       ],
-      "note": "PRESS_CLR_N → PRESS_CNT CLRN"
+      "note": "PRESS_CLR_N → PRESS_CNT CLRN",
+      "board": "L2"
     },
     {
       "net": "DASH_QC",
@@ -944,38 +1007,41 @@ window.VERIFIED_BB = {
         12
       ],
       "to": [
-        "L2-U2",
+        "L2-U1",
         1
       ],
-      "note": "PRESS_CNT QC → NOT_QC (7404)"
+      "note": "PRESS_CNT QC → NOT_QC (7404)",
+      "board": "L1"
     },
     {
       "net": "DASH_QC",
       "layer": "stage1",
       "color": "cyan",
       "from": [
-        "L2-U2",
+        "L2-U1",
         1
       ],
       "to": [
-        "L2-U3",
+        "L2-U2",
         5
       ],
-      "note": "PRESS_CNT QC → DASH_VALID AND"
+      "note": "PRESS_CNT QC → DASH_VALID AND",
+      "board": "L2"
     },
     {
       "net": "NOT_QC",
       "layer": "stage1",
       "color": "cyan",
       "from": [
-        "L2-U2",
+        "L2-U1",
         2
       ],
       "to": [
         "L1-U3",
         7
       ],
-      "note": "NOT_QC → PRESS_CNT ENP (Clamp @4)"
+      "note": "NOT_QC → PRESS_CNT ENP (Clamp @4)",
+      "board": "L2"
     },
     {
       "net": "NOT_QC",
@@ -989,77 +1055,68 @@ window.VERIFIED_BB = {
         "L1-U3",
         10
       ],
-      "note": "PRESS_CNT ENP → ENT"
+      "note": "PRESS_CNT ENP → ENT",
+      "board": "L1"
     },
     {
       "net": "NOT_QC",
       "layer": "stage1",
       "color": "cyan",
       "from": [
-        "L2-U2",
+        "L2-U1",
         2
       ],
       "to": [
-        "L2-U3",
+        "L2-U2",
         10
       ],
-      "note": "NOT_QC → DOT_VALID AND"
+      "note": "NOT_QC → DOT_VALID AND",
+      "board": "L2"
     },
     {
       "net": "PAUSE_QD",
       "layer": "stage1",
       "color": "cyan",
       "from": [
-        "L2-U1",
+        "L1-U4",
         11
       ],
       "to": [
-        "L2-U2",
+        "L2-U1",
         3
       ],
-      "note": "PAUSE_CNT QD → NOT_QD (7404)"
+      "note": "PAUSE_CNT QD → NOT_QD (7404)",
+      "board": "L1"
     },
     {
       "net": "PAUSE_QD",
       "layer": "stage1",
       "color": "cyan",
       "from": [
-        "L2-U2",
+        "L2-U1",
         3
       ],
       "to": [
-        "L3-U1",
+        "L2-U3",
         5
       ],
-      "note": "PAUSE_QD → X1 OR Pin 5"
+      "note": "PAUSE_QD → X1 OR Pin 5",
+      "board": "L2"
     },
     {
       "net": "PAUSE_QD",
       "layer": "stage1",
       "color": "cyan",
       "from": [
-        "L3-U1",
+        "L2-U3",
         5
       ],
       "to": [
-        "L3-U1",
+        "L2-U3",
         10
       ],
-      "note": "PAUSE_QD → X0 OR Pin 10"
-    },
-    {
-      "net": "NOT_QD",
-      "layer": "stage1",
-      "color": "cyan",
-      "from": [
-        "L2-U2",
-        4
-      ],
-      "to": [
-        "L2-U1",
-        7
-      ],
-      "note": "NOT_QD → PAUSE_CNT ENP (Clamp @8)"
+      "note": "PAUSE_QD → X0 OR Pin 10",
+      "board": "L2"
     },
     {
       "net": "NOT_QD",
@@ -1067,777 +1124,848 @@ window.VERIFIED_BB = {
       "color": "cyan",
       "from": [
         "L2-U1",
+        4
+      ],
+      "to": [
+        "L1-U4",
+        7
+      ],
+      "note": "NOT_QD → PAUSE_CNT ENP (Clamp @8)",
+      "board": "L2"
+    },
+    {
+      "net": "NOT_QD",
+      "layer": "stage1",
+      "color": "cyan",
+      "from": [
+        "L1-U4",
         7
       ],
       "to": [
-        "L2-U1",
+        "L1-U4",
         10
       ],
-      "note": "PAUSE_CNT ENP → ENT"
+      "note": "PAUSE_CNT ENP → ENT",
+      "board": "L1"
     },
     {
       "net": "PULSE",
       "layer": "stage1",
       "color": "yellow",
       "from": [
-        "L2-U3",
+        "L2-U2",
         3
       ],
       "to": [
-        "L2-U3",
+        "L2-U2",
         4
       ],
-      "note": "PULSE → DASH_VALID AND Pin 4"
+      "note": "PULSE → DASH_VALID AND Pin 4",
+      "board": "L2"
     },
     {
       "net": "PULSE",
       "layer": "stage1",
       "color": "yellow",
       "from": [
-        "L2-U3",
+        "L2-U2",
         4
       ],
       "to": [
-        "L2-U3",
+        "L2-U2",
         9
       ],
-      "note": "PULSE → DOT_VALID AND Pin 9"
+      "note": "PULSE → DOT_VALID AND Pin 9",
+      "board": "L2"
     },
     {
       "net": "DASH_VALID",
       "layer": "stage1",
       "color": "green",
       "from": [
-        "L2-U3",
+        "L2-U2",
         6
       ],
       "to": [
-        "L3-U1",
+        "L2-U3",
         4
       ],
-      "note": "DASH_VALID → X1 OR Pin 4"
+      "note": "DASH_VALID → X1 OR Pin 4",
+      "board": "L2"
     },
     {
       "net": "DOT_VALID",
       "layer": "stage1",
       "color": "green",
       "from": [
+        "L2-U2",
+        8
+      ],
+      "to": [
+        "L2-U3",
+        9
+      ],
+      "note": "DOT_VALID → X0 OR Pin 9",
+      "board": "L2"
+    },
+    {
+      "net": "X1",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L2-U3",
+        6
+      ],
+      "to": [
+        "L2-U1",
+        5
+      ],
+      "note": "X1 → NOT_X1 (7404)",
+      "board": "L2"
+    },
+    {
+      "net": "X1",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L2-U3",
+        6
+      ],
+      "to": [
+        "L2-U4",
+        9
+      ],
+      "note": "X1 → IN_10 AND",
+      "board": "L2"
+    },
+    {
+      "net": "X1",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
+        "L2-U4",
+        9
+      ],
+      "to": [
+        "L2-U4",
+        12
+      ],
+      "note": "X1 → IN_11 AND",
+      "board": "L2"
+    },
+    {
+      "net": "X0",
+      "layer": "stage1",
+      "color": "green",
+      "from": [
         "L2-U3",
         8
       ],
       "to": [
-        "L3-U1",
+        "L2-U1",
         9
       ],
-      "note": "DOT_VALID → X0 OR Pin 9"
-    },
-    {
-      "net": "X1",
-      "layer": "stage1",
-      "color": "green",
-      "from": [
-        "L3-U1",
-        6
-      ],
-      "to": [
-        "L2-U2",
-        5
-      ],
-      "note": "X1 → NOT_X1 (7404)"
-    },
-    {
-      "net": "X1",
-      "layer": "stage1",
-      "color": "green",
-      "from": [
-        "L3-U1",
-        6
-      ],
-      "to": [
-        "L3-U2",
-        9
-      ],
-      "note": "X1 → IN_10 AND"
-    },
-    {
-      "net": "X1",
-      "layer": "stage1",
-      "color": "green",
-      "from": [
-        "L3-U2",
-        9
-      ],
-      "to": [
-        "L3-U2",
-        12
-      ],
-      "note": "X1 → IN_11 AND"
+      "note": "X0 → NOT_X0 (7404)",
+      "board": "L2"
     },
     {
       "net": "X0",
       "layer": "stage1",
       "color": "green",
       "from": [
-        "L3-U1",
+        "L2-U3",
         8
       ],
       "to": [
-        "L2-U2",
-        9
+        "L2-U4",
+        5
       ],
-      "note": "X0 → NOT_X0 (7404)"
+      "note": "X0 → IN_01 AND",
+      "board": "L2"
     },
     {
       "net": "X0",
       "layer": "stage1",
       "color": "green",
       "from": [
-        "L3-U1",
-        8
-      ],
-      "to": [
-        "L3-U2",
-        5
-      ],
-      "note": "X0 → IN_01 AND"
-    },
-    {
-      "net": "X0",
-      "layer": "stage1",
-      "color": "green",
-      "from": [
-        "L3-U2",
+        "L2-U4",
         5
       ],
       "to": [
-        "L3-U2",
+        "L2-U4",
         13
       ],
-      "note": "X0 → IN_11 AND"
+      "note": "X0 → IN_11 AND",
+      "board": "L2"
     },
     {
       "net": "NOT_X1",
       "layer": "stage1",
       "color": "green",
       "from": [
-        "L2-U2",
+        "L2-U1",
         6
       ],
       "to": [
-        "L3-U2",
+        "L2-U4",
         1
       ],
-      "note": "NOT_X1 → IN_00 AND"
+      "note": "NOT_X1 → IN_00 AND",
+      "board": "L2"
     },
     {
       "net": "NOT_X1",
       "layer": "stage1",
       "color": "green",
       "from": [
-        "L3-U2",
+        "L2-U4",
         1
       ],
       "to": [
-        "L3-U2",
+        "L2-U4",
         4
       ],
-      "note": "NOT_X1 → IN_01 AND"
+      "note": "NOT_X1 → IN_01 AND",
+      "board": "L2"
     },
     {
       "net": "NOT_X0",
       "layer": "stage1",
       "color": "green",
       "from": [
-        "L2-U2",
+        "L2-U1",
         8
       ],
       "to": [
-        "L3-U2",
+        "L2-U4",
         2
       ],
-      "note": "NOT_X0 → IN_00 AND"
+      "note": "NOT_X0 → IN_00 AND",
+      "board": "L2"
     },
     {
       "net": "NOT_X0",
       "layer": "stage1",
       "color": "green",
       "from": [
-        "L3-U2",
+        "L2-U4",
         2
       ],
       "to": [
-        "L3-U2",
+        "L2-U4",
         10
       ],
-      "note": "NOT_X0 → IN_10 AND"
+      "note": "NOT_X0 → IN_10 AND",
+      "board": "L2"
     },
     {
       "net": "Q0",
       "layer": "state",
       "color": "blue",
       "from": [
-        "L3-U3",
+        "L3-U1",
         2
       ],
       "to": [
-        "L4-U1",
+        "L3-U2",
         1
       ],
-      "note": "74175 1Q → 74138 A"
+      "note": "74175 1Q → 74138 A",
+      "board": "L3"
     },
     {
       "net": "Q1",
       "layer": "state",
       "color": "blue",
       "from": [
-        "L3-U3",
+        "L3-U1",
         7
       ],
       "to": [
-        "L4-U1",
+        "L3-U2",
         2
       ],
-      "note": "74175 2Q → 74138 B"
+      "note": "74175 2Q → 74138 B",
+      "board": "L3"
     },
     {
       "net": "Q2",
       "layer": "state",
       "color": "blue",
       "from": [
-        "L3-U3",
+        "L3-U1",
         10
       ],
       "to": [
-        "L4-U1",
+        "L3-U2",
         3
       ],
-      "note": "74175 3Q → 74138 C"
+      "note": "74175 3Q → 74138 C",
+      "board": "L3"
     },
     {
       "net": "Y0N",
       "layer": "state",
       "color": "blue",
       "from": [
-        "L4-U1",
+        "L3-U2",
         15
       ],
       "to": [
-        "L4-U2",
+        "L3-U3",
         1
       ],
-      "note": "Y0N → S0"
+      "note": "Y0N → S0",
+      "board": "L3"
     },
     {
       "net": "Y1N",
       "layer": "state",
       "color": "blue",
       "from": [
-        "L4-U1",
+        "L3-U2",
         14
       ],
       "to": [
-        "L4-U2",
+        "L3-U3",
         3
       ],
-      "note": "Y1N (S1_NOT) → S1"
+      "note": "Y1N (S1_NOT) → S1",
+      "board": "L3"
     },
     {
       "net": "Y2N",
       "layer": "state",
       "color": "blue",
       "from": [
-        "L4-U1",
+        "L3-U2",
         13
       ],
       "to": [
-        "L4-U2",
+        "L3-U3",
         5
       ],
-      "note": "Y2N → S2"
+      "note": "Y2N → S2",
+      "board": "L3"
     },
     {
       "net": "Y3N",
       "layer": "state",
       "color": "blue",
       "from": [
-        "L4-U1",
+        "L3-U2",
         12
       ],
       "to": [
-        "L4-U2",
+        "L3-U3",
         9
       ],
-      "note": "Y3N → S3"
+      "note": "Y3N → S3",
+      "board": "L3"
     },
     {
       "net": "Y4N",
       "layer": "state",
       "color": "blue",
       "from": [
-        "L4-U1",
+        "L3-U2",
         11
       ],
       "to": [
-        "L4-U2",
+        "L3-U3",
         11
       ],
-      "note": "Y4N → S4"
+      "note": "Y4N → S4",
+      "board": "L3"
     },
     {
       "net": "Y5N",
       "layer": "state",
       "color": "blue",
       "from": [
-        "L4-U1",
+        "L3-U2",
         10
       ],
       "to": [
-        "L4-U2",
+        "L3-U3",
         13
       ],
-      "note": "Y5N → S5"
+      "note": "Y5N → S5",
+      "board": "L3"
     },
     {
       "net": "Y6N",
       "layer": "state",
       "color": "green",
       "from": [
-        "L4-U1",
+        "L3-U2",
         9
       ],
       "to": [
-        "L4-U3",
+        "L3-U4",
         1
       ],
-      "note": "Y6N → S6 (LED_N)"
+      "note": "Y6N → S6 (LED_N)",
+      "board": "L3"
     },
     {
       "net": "Y7N",
       "layer": "state",
       "color": "cyan",
       "from": [
-        "L4-U1",
+        "L3-U2",
         7
       ],
       "to": [
-        "L4-U3",
+        "L3-U4",
         3
       ],
-      "note": "Y7N → S7 (LED_C)"
+      "note": "Y7N → S7 (LED_C)",
+      "board": "L3"
     },
     {
       "net": "LED_N",
       "layer": "state",
       "color": "green",
       "from": [
-        "L4-U3",
+        "L3-U4",
         2
       ],
       "to": "EXT:LED_N",
-      "note": "S6 → R 330Ω → LED_N (เขียว)"
+      "note": "S6 → R 330Ω → LED_N (เขียว)",
+      "board": "L3"
     },
     {
       "net": "LED_C",
       "layer": "state",
       "color": "cyan",
       "from": [
-        "L4-U3",
+        "L3-U4",
         4
       ],
       "to": "EXT:LED_C",
-      "note": "S7 → R 330Ω → LED_C (ฟ้า)"
+      "note": "S7 → R 330Ω → LED_C (ฟ้า)",
+      "board": "L3"
     },
     {
       "net": "IN_00",
       "layer": "bus",
       "color": "green",
       "from": [
-        "L3-U2",
+        "L2-U4",
         3
       ],
       "to": [
-        "R3-U1",
+        "R2-U3",
         2
       ],
-      "note": "IN_00 → R3-U1 (D1_AND)"
+      "note": "IN_00 → R2-U3 (D1_AND)",
+      "board": "L2"
     },
     {
       "net": "IN_00",
       "layer": "bus",
       "color": "green",
       "from": [
-        "R3-U1",
+        "R2-U3",
         2
       ],
       "to": [
         "R1-U3",
         2
       ],
-      "note": "IN_00 (Daisy ↑) → R1-U3 (D0_AND)"
+      "note": "IN_00 (Daisy ↑) → R1-U3 (D0_AND)",
+      "board": "R2"
     },
     {
       "net": "IN_00",
       "layer": "bus",
       "color": "green",
       "from": [
-        "R3-U1",
+        "R2-U3",
         2
       ],
       "to": [
-        "R4-U2",
+        "R3-U3",
         2
       ],
-      "note": "IN_00 (Daisy ↓) → R4-U2 (D2_AND)"
+      "note": "IN_00 (Daisy ↓) → R3-U3 (D2_AND)",
+      "board": "R2"
     },
     {
       "net": "IN_01",
       "layer": "bus",
       "color": "green",
       "from": [
-        "L3-U2",
+        "L2-U4",
         6
       ],
       "to": [
-        "R3-U1",
+        "R2-U3",
         5
       ],
-      "note": "IN_01 → R3-U1 (D1_AND)"
+      "note": "IN_01 → R2-U3 (D1_AND)",
+      "board": "L2"
     },
     {
       "net": "IN_01",
       "layer": "bus",
       "color": "green",
       "from": [
-        "R3-U1",
+        "R2-U3",
         5
       ],
       "to": [
         "R1-U3",
         5
       ],
-      "note": "IN_01 (Daisy ↑) → R1-U3 (D0_AND)"
+      "note": "IN_01 (Daisy ↑) → R1-U3 (D0_AND)",
+      "board": "R2"
     },
     {
       "net": "IN_01",
       "layer": "bus",
       "color": "green",
       "from": [
-        "R3-U1",
+        "R2-U3",
         5
       ],
       "to": [
-        "R4-U2",
+        "R3-U3",
         5
       ],
-      "note": "IN_01 (Daisy ↓) → R4-U2 (D2_AND)"
+      "note": "IN_01 (Daisy ↓) → R3-U3 (D2_AND)",
+      "board": "R2"
     },
     {
       "net": "IN_10",
       "layer": "bus",
       "color": "green",
       "from": [
-        "L3-U2",
+        "L2-U4",
         8
       ],
       "to": [
-        "R3-U1",
+        "R2-U3",
         10
       ],
-      "note": "IN_10 → R3-U1 (D1_AND)"
+      "note": "IN_10 → R2-U3 (D1_AND)",
+      "board": "L2"
     },
     {
       "net": "IN_10",
       "layer": "bus",
       "color": "green",
       "from": [
-        "R3-U1",
+        "R2-U3",
         10
       ],
       "to": [
-        "R2-U1",
+        "R1-U4",
         9
       ],
-      "note": "IN_10 (Daisy ↑) → R2-U1 (D0_OR ตรงๆ!)"
+      "note": "IN_10 (Daisy ↑) → R1-U4 (D0_OR ตรงๆ!)",
+      "board": "R2"
     },
     {
       "net": "IN_10",
       "layer": "bus",
       "color": "green",
       "from": [
-        "R3-U1",
+        "R2-U3",
         10
       ],
       "to": [
-        "R4-U2",
+        "R3-U3",
         10
       ],
-      "note": "IN_10 (Daisy ↓) → R4-U2 (D2_AND)"
+      "note": "IN_10 (Daisy ↓) → R3-U3 (D2_AND)",
+      "board": "R2"
     },
     {
       "net": "IN_11",
       "layer": "bus",
       "color": "green",
       "from": [
-        "L3-U2",
+        "L2-U4",
         11
       ],
       "to": [
-        "R3-U1",
+        "R2-U3",
         13
       ],
-      "note": "IN_11 → R3-U1 (D1_AND)"
+      "note": "IN_11 → R2-U3 (D1_AND)",
+      "board": "L2"
     },
     {
       "net": "IN_11",
       "layer": "bus",
       "color": "green",
       "from": [
-        "R3-U1",
+        "R2-U3",
         13
       ],
       "to": [
         "R1-U3",
         10
       ],
-      "note": "IN_11 (Daisy ↑) → R1-U3 (D0_AND)"
+      "note": "IN_11 (Daisy ↑) → R1-U3 (D0_AND)",
+      "board": "R2"
     },
     {
       "net": "IN_11",
       "layer": "bus",
       "color": "green",
       "from": [
-        "R3-U1",
+        "R2-U3",
         13
       ],
       "to": [
-        "R4-U2",
+        "R3-U3",
         13
       ],
-      "note": "IN_11 (Daisy ↓) → R4-U2 (D2_AND)"
+      "note": "IN_11 (Daisy ↓) → R3-U3 (D2_AND)",
+      "board": "R2"
     },
     {
       "net": "Y1N",
       "layer": "bus",
       "color": "blue",
       "from": [
-        "L4-U1",
+        "L3-U2",
         14
       ],
       "to": [
-        "R4-U2",
+        "R3-U3",
         4
       ],
-      "note": "Y1N (S1_NOT) ข้ามตรง L4→R4-U2 (D2_01N)"
+      "note": "Y1N (S1_NOT) ข้ามตรง L3→R3-U3 (D2_01N)",
+      "board": "L3"
     },
     {
       "net": "S0",
       "layer": "d0",
       "color": "blue",
       "from": [
-        "L4-U2",
+        "L3-U3",
         2
       ],
       "to": [
         "R1-U2",
         1
       ],
-      "note": "S0 → R1-U2 (D0_01_A)"
+      "note": "S0 → R1-U2 (D0_01_A)",
+      "board": "L3"
     },
     {
       "net": "S1",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "L4-U2",
+        "L3-U3",
         4
       ],
       "to": [
-        "R4-U1",
+        "R3-U2",
         1
       ],
-      "note": "S1 → R4-U1 (D2_10)"
+      "note": "S1 → R3-U2 (D2_10)",
+      "board": "L3"
     },
     {
       "net": "S1",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R4-U1",
+        "R3-U2",
         1
       ],
       "to": [
-        "R3-U1",
+        "R2-U3",
         4
       ],
-      "note": "S1 (Daisy ↑) → R3-U1 (D1_01N)"
+      "note": "S1 (Daisy ↑) → R2-U3 (D1_01N)",
+      "board": "R3"
     },
     {
       "net": "S1",
       "layer": "d0",
       "color": "blue",
       "from": [
-        "R3-U1",
+        "R2-U3",
         4
       ],
       "to": [
         "R1-U1",
         1
       ],
-      "note": "S1 (Daisy ↑) → R1-U1 (D0_00)"
+      "note": "S1 (Daisy ↑) → R1-U1 (D0_00)",
+      "board": "R2"
     },
     {
       "net": "S2",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "L4-U2",
+        "L3-U3",
         6
       ],
       "to": [
-        "R3-U1",
-        9
-      ],
-      "note": "S2 → R3-U1 (D1_10N)"
-    },
-    {
-      "net": "S2",
-      "layer": "d1",
-      "color": "blue",
-      "from": [
-        "R3-U1",
-        9
-      ],
-      "to": [
-        "R2-U2",
-        1
-      ],
-      "note": "S2 (Daisy ↑) → R2-U2 (D1_00)"
-    },
-    {
-      "net": "S2",
-      "layer": "d1",
-      "color": "blue",
-      "from": [
-        "R2-U2",
-        1
-      ],
-      "to": [
         "R2-U3",
+        9
+      ],
+      "note": "S2 → R2-U3 (D1_10N)",
+      "board": "L3"
+    },
+    {
+      "net": "S2",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U3",
+        9
+      ],
+      "to": [
+        "R2-U1",
         1
       ],
-      "note": "S2 → R2-U3 (D1_11*)"
+      "note": "S2 (Daisy ↑) → R2-U1 (D1_00)",
+      "board": "R2"
+    },
+    {
+      "net": "S2",
+      "layer": "d1",
+      "color": "blue",
+      "from": [
+        "R2-U1",
+        1
+      ],
+      "to": [
+        "R2-U2",
+        1
+      ],
+      "note": "S2 → R2-U2 (D1_11*)",
+      "board": "R2"
     },
     {
       "net": "S2",
       "layer": "d0",
       "color": "blue",
       "from": [
-        "R2-U2",
+        "R2-U1",
         1
       ],
       "to": [
         "R1-U2",
         2
       ],
-      "note": "S2 (Daisy ↑) → R1-U2 (D0_01_A)"
+      "note": "S2 (Daisy ↑) → R1-U2 (D0_01_A)",
+      "board": "R2"
     },
     {
       "net": "S3",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "L4-U2",
+        "L3-U3",
         8
       ],
       "to": [
-        "R4-U1",
+        "R3-U2",
         2
       ],
-      "note": "S3 → R4-U1 (D2_10)"
+      "note": "S3 → R3-U2 (D2_10)",
+      "board": "L3"
     },
     {
       "net": "S3",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R4-U1",
+        "R3-U2",
         2
       ],
       "to": [
-        "R2-U2",
+        "R2-U1",
         2
       ],
-      "note": "S3 (Daisy ↑) → R2-U2 (D1_00)"
+      "note": "S3 (Daisy ↑) → R2-U1 (D1_00)",
+      "board": "R3"
     },
     {
       "net": "S3",
       "layer": "d0",
       "color": "blue",
       "from": [
-        "R2-U2",
+        "R2-U1",
         2
       ],
       "to": [
         "R1-U1",
         2
       ],
-      "note": "S3 (Daisy ↑) → R1-U1 (D0_00)"
+      "note": "S3 (Daisy ↑) → R1-U1 (D0_00)",
+      "board": "R2"
     },
     {
       "net": "S4",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "L4-U2",
+        "L3-U3",
         10
       ],
       "to": [
-        "R4-U1",
+        "R3-U2",
         4
       ],
-      "note": "S4 → R4-U1 (D2_10)"
+      "note": "S4 → R3-U2 (D2_10)",
+      "board": "L3"
     },
     {
       "net": "S4",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "R4-U1",
+        "R3-U2",
         4
       ],
       "to": [
-        "R3-U3",
+        "R3-U1",
         1
       ],
-      "note": "S4 (Daisy ↑) → R3-U3 (D2_00)"
+      "note": "S4 (Daisy ↑) → R3-U1 (D2_00)",
+      "board": "R3"
     },
     {
       "net": "S4",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R3-U3",
+        "R3-U1",
         1
       ],
       "to": [
-        "R2-U3",
+        "R2-U2",
         2
       ],
-      "note": "S4 (Daisy ↑) → R2-U3 (D1_11*)"
+      "note": "S4 (Daisy ↑) → R2-U2 (D1_11*)",
+      "board": "R3"
     },
     {
       "net": "S4",
       "layer": "d0",
       "color": "blue",
       "from": [
-        "R2-U3",
+        "R2-U2",
         2
       ],
       "to": [
         "R1-U1",
         12
       ],
-      "note": "S4 (Daisy ↑) → R1-U1 (D0_11)"
+      "note": "S4 (Daisy ↑) → R1-U1 (D0_11)",
+      "board": "R2"
     },
     {
       "net": "S4",
@@ -1851,49 +1979,53 @@ window.VERIFIED_BB = {
         "R1-U2",
         4
       ],
-      "note": "S4 → R1-U2 (D0_01_A)"
+      "note": "S4 → R1-U2 (D0_01_A)",
+      "board": "R1"
     },
     {
       "net": "S5",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "L4-U2",
+        "L3-U3",
         12
       ],
       "to": [
-        "R4-U1",
+        "R3-U2",
         5
       ],
-      "note": "S5 → R4-U1 (D2_10)"
+      "note": "S5 → R3-U2 (D2_10)",
+      "board": "L3"
     },
     {
       "net": "S5",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "R4-U1",
+        "R3-U2",
         5
       ],
       "to": [
-        "R3-U3",
+        "R3-U1",
         2
       ],
-      "note": "S5 (Daisy ↑) → R3-U3 (D2_00)"
+      "note": "S5 (Daisy ↑) → R3-U1 (D2_00)",
+      "board": "R3"
     },
     {
       "net": "S5",
       "layer": "d0",
       "color": "blue",
       "from": [
-        "R3-U3",
+        "R3-U1",
         2
       ],
       "to": [
         "R1-U1",
         4
       ],
-      "note": "S5 (Daisy ↑) → R1-U1 (D0_00)"
+      "note": "S5 (Daisy ↑) → R1-U1 (D0_00)",
+      "board": "R3"
     },
     {
       "net": "S5",
@@ -1907,119 +2039,128 @@ window.VERIFIED_BB = {
         "R1-U2",
         5
       ],
-      "note": "S5 → R1-U2 (D0_01_A)"
+      "note": "S5 → R1-U2 (D0_01_A)",
+      "board": "R1"
     },
     {
       "net": "S6",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "L4-U3",
+        "L3-U4",
         2
       ],
       "to": [
-        "R3-U3",
+        "R3-U1",
         4
       ],
-      "note": "S6 → R3-U3 (D2_00)"
+      "note": "S6 → R3-U1 (D2_00)",
+      "board": "L3"
     },
     {
       "net": "S6",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R3-U3",
+        "R3-U1",
         4
       ],
       "to": [
-        "R2-U2",
+        "R2-U1",
         4
       ],
-      "note": "S6 (Daisy ↑) → R2-U2 (D1_00)"
+      "note": "S6 (Daisy ↑) → R2-U1 (D1_00)",
+      "board": "R3"
     },
     {
       "net": "S6",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R2-U2",
+        "R2-U1",
         4
       ],
       "to": [
-        "R2-U3",
+        "R2-U2",
         4
       ],
-      "note": "S6 → R2-U3 (D1_11*)"
+      "note": "S6 → R2-U2 (D1_11*)",
+      "board": "R2"
     },
     {
       "net": "S6",
       "layer": "d0",
       "color": "blue",
       "from": [
-        "R2-U2",
+        "R2-U1",
         4
       ],
       "to": [
         "R1-U2",
         12
       ],
-      "note": "S6 (Daisy ↑) → R1-U2 (D0_01_B)"
+      "note": "S6 (Daisy ↑) → R1-U2 (D0_01_B)",
+      "board": "R2"
     },
     {
       "net": "S7",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "L4-U3",
+        "L3-U4",
         4
       ],
       "to": [
-        "R3-U3",
+        "R3-U1",
         5
       ],
-      "note": "S7 → R3-U3 (D2_00)"
+      "note": "S7 → R3-U1 (D2_00)",
+      "board": "L3"
     },
     {
       "net": "S7",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R3-U3",
+        "R3-U1",
         5
       ],
       "to": [
-        "R2-U2",
+        "R2-U1",
         5
       ],
-      "note": "S7 (Daisy ↑) → R2-U2 (D1_00)"
+      "note": "S7 (Daisy ↑) → R2-U1 (D1_00)",
+      "board": "R3"
     },
     {
       "net": "S7",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R2-U2",
+        "R2-U1",
         5
       ],
       "to": [
-        "R2-U3",
+        "R2-U2",
         5
       ],
-      "note": "S7 → R2-U3 (D1_11*)"
+      "note": "S7 → R2-U2 (D1_11*)",
+      "board": "R2"
     },
     {
       "net": "S7",
       "layer": "d0",
       "color": "blue",
       "from": [
-        "R2-U2",
+        "R2-U1",
         5
       ],
       "to": [
         "R1-U1",
         5
       ],
-      "note": "S7 (Daisy ↑) → R1-U1 (D0_00)"
+      "note": "S7 (Daisy ↑) → R1-U1 (D0_00)",
+      "board": "R2"
     },
     {
       "net": "S7",
@@ -2033,7 +2174,8 @@ window.VERIFIED_BB = {
         "R1-U1",
         13
       ],
-      "note": "S7 → R1-U1 (D0_11)"
+      "note": "S7 → R1-U1 (D0_11)",
+      "board": "R1"
     },
     {
       "net": "S7",
@@ -2047,7 +2189,8 @@ window.VERIFIED_BB = {
         "R1-U2",
         13
       ],
-      "note": "S7 → R1-U2 (D0_01_B)"
+      "note": "S7 → R1-U2 (D0_01_B)",
+      "board": "R1"
     },
     {
       "net": "D0_00_P1",
@@ -2061,7 +2204,8 @@ window.VERIFIED_BB = {
         "R1-U1",
         9
       ],
-      "note": "(S1+S3) → OR"
+      "note": "(S1+S3) → OR",
+      "board": "R1"
     },
     {
       "net": "D0_00_P2",
@@ -2075,7 +2219,8 @@ window.VERIFIED_BB = {
         "R1-U1",
         10
       ],
-      "note": "(S5+S7) → OR"
+      "note": "(S5+S7) → OR",
+      "board": "R1"
     },
     {
       "net": "D0_01A_P1",
@@ -2089,7 +2234,8 @@ window.VERIFIED_BB = {
         "R1-U2",
         9
       ],
-      "note": "(S0+S2) → OR"
+      "note": "(S0+S2) → OR",
+      "board": "R1"
     },
     {
       "net": "D0_01A_P2",
@@ -2103,7 +2249,8 @@ window.VERIFIED_BB = {
         "R1-U2",
         10
       ],
-      "note": "(S4+S5) → OR"
+      "note": "(S4+S5) → OR",
+      "board": "R1"
     },
     {
       "net": "D0_01_A",
@@ -2114,10 +2261,11 @@ window.VERIFIED_BB = {
         8
       ],
       "to": [
-        "R2-U1",
+        "R1-U4",
         1
       ],
-      "note": "D0_01_A → D0_01_STATES (R2-U1)"
+      "note": "D0_01_A → D0_01_STATES (R1-U4)",
+      "board": "R1"
     },
     {
       "net": "D0_01_B",
@@ -2128,10 +2276,11 @@ window.VERIFIED_BB = {
         11
       ],
       "to": [
-        "R2-U1",
+        "R1-U4",
         2
       ],
-      "note": "D0_01_B → D0_01_STATES (R2-U1)"
+      "note": "D0_01_B → D0_01_STATES (R1-U4)",
+      "board": "R1"
     },
     {
       "net": "D0_00_ST",
@@ -2145,21 +2294,23 @@ window.VERIFIED_BB = {
         "R1-U3",
         1
       ],
-      "note": "D0_00_STATES → AND"
+      "note": "D0_00_STATES → AND",
+      "board": "R1"
     },
     {
       "net": "D0_01_ST",
       "layer": "d0",
       "color": "blue",
       "from": [
-        "R2-U1",
+        "R1-U4",
         3
       ],
       "to": [
         "R1-U3",
         4
       ],
-      "note": "D0_01_STATES → AND"
+      "note": "D0_01_STATES → AND",
+      "board": "R1"
     },
     {
       "net": "D0_11_ST",
@@ -2173,7 +2324,8 @@ window.VERIFIED_BB = {
         "R1-U3",
         9
       ],
-      "note": "D0_11_STATES → AND"
+      "note": "D0_11_STATES → AND",
+      "board": "R1"
     },
     {
       "net": "D0_00N",
@@ -2184,10 +2336,11 @@ window.VERIFIED_BB = {
         3
       ],
       "to": [
-        "R2-U1",
+        "R1-U4",
         4
       ],
-      "note": "D0_00N → D0_OR"
+      "note": "D0_00N → D0_OR",
+      "board": "R1"
     },
     {
       "net": "D0_01N",
@@ -2198,10 +2351,11 @@ window.VERIFIED_BB = {
         6
       ],
       "to": [
-        "R2-U1",
+        "R1-U4",
         5
       ],
-      "note": "D0_01N → D0_OR"
+      "note": "D0_01N → D0_OR",
+      "board": "R1"
     },
     {
       "net": "D0_11N",
@@ -2212,430 +2366,461 @@ window.VERIFIED_BB = {
         8
       ],
       "to": [
-        "R2-U1",
+        "R1-U4",
         10
       ],
-      "note": "D0_11N → D0_OR"
+      "note": "D0_11N → D0_OR",
+      "board": "R1"
     },
     {
       "net": "D0_OR_P1",
       "layer": "d0",
       "color": "purple",
       "from": [
-        "R2-U1",
+        "R1-U4",
         6
       ],
       "to": [
-        "R2-U1",
+        "R1-U4",
         12
       ],
-      "note": "(00N+01N) → D0 Final OR"
+      "note": "(00N+01N) → D0 Final OR",
+      "board": "R1"
     },
     {
       "net": "D0_OR_P2",
       "layer": "d0",
       "color": "purple",
       "from": [
-        "R2-U1",
+        "R1-U4",
         8
       ],
       "to": [
-        "R2-U1",
+        "R1-U4",
         13
       ],
-      "note": "(IN_10+11N) → D0 Final OR"
+      "note": "(IN_10+11N) → D0 Final OR",
+      "board": "R1"
     },
     {
       "net": "D0",
       "layer": "bus",
       "color": "purple",
       "from": [
-        "R2-U1",
+        "R1-U4",
         11
       ],
       "to": [
-        "L3-U3",
+        "L3-U1",
         4
       ],
-      "note": "★ D0 Feedback (สั้นมาก R2→L3-U3 Pin 4!)"
+      "note": "★ D0 Feedback (สั้นมาก R2→L3-U1 Pin 4!)",
+      "board": "R1"
     },
     {
       "net": "D1_00_P1",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R2-U2",
+        "R2-U1",
         3
       ],
       "to": [
-        "R2-U2",
+        "R2-U1",
         9
       ],
-      "note": "(S2+S3) → OR"
+      "note": "(S2+S3) → OR",
+      "board": "R2"
     },
     {
       "net": "D1_00_P2",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R2-U2",
+        "R2-U1",
         6
       ],
       "to": [
-        "R2-U2",
+        "R2-U1",
         10
       ],
-      "note": "(S6+S7) → OR"
+      "note": "(S6+S7) → OR",
+      "board": "R2"
     },
     {
       "net": "D1_11_P1",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R2-U3",
+        "R2-U2",
         3
       ],
       "to": [
-        "R2-U3",
+        "R2-U2",
         9
       ],
-      "note": "(S2+S4) → OR"
+      "note": "(S2+S4) → OR",
+      "board": "R2"
     },
     {
       "net": "D1_11_P2",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R2-U3",
+        "R2-U2",
         6
       ],
       "to": [
-        "R2-U3",
+        "R2-U2",
         10
       ],
-      "note": "(S6+S7) → OR"
+      "note": "(S6+S7) → OR",
+      "board": "R2"
     },
     {
       "net": "D1_00_ST",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R2-U2",
+        "R2-U1",
         8
       ],
       "to": [
-        "R3-U1",
+        "R2-U3",
         1
       ],
-      "note": "D1_00_STATES → D1_AND"
+      "note": "D1_00_STATES → D1_AND",
+      "board": "R2"
     },
     {
       "net": "D1_11_ST",
       "layer": "d1",
       "color": "blue",
       "from": [
-        "R2-U3",
+        "R2-U2",
         8
       ],
       "to": [
-        "R3-U1",
+        "R2-U3",
         12
       ],
-      "note": "D1_11_STATES → D1_AND"
+      "note": "D1_11_STATES → D1_AND",
+      "board": "R2"
     },
     {
       "net": "D1_11_ST",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "R3-U1",
+        "R2-U3",
         12
       ],
       "to": [
-        "R4-U2",
+        "R3-U3",
         12
       ],
-      "note": "★ แชร์ D1_11_STATES (Daisy ↓) → R4-U2 (D2_11N!)"
+      "note": "★ แชร์ D1_11_STATES (Daisy ↓) → R3-U3 (D2_11N!)",
+      "board": "R2"
     },
     {
       "net": "D1_00N",
       "layer": "d1",
       "color": "purple",
       "from": [
-        "R3-U1",
+        "R2-U3",
         3
       ],
       "to": [
-        "R3-U2",
+        "R2-U4",
         1
       ],
-      "note": "D1_00N → D1_OR"
+      "note": "D1_00N → D1_OR",
+      "board": "R2"
     },
     {
       "net": "D1_01N",
       "layer": "d1",
       "color": "purple",
       "from": [
-        "R3-U1",
+        "R2-U3",
         6
       ],
       "to": [
-        "R3-U2",
+        "R2-U4",
         2
       ],
-      "note": "D1_01N → D1_OR"
+      "note": "D1_01N → D1_OR",
+      "board": "R2"
     },
     {
       "net": "D1_10N",
       "layer": "d1",
       "color": "purple",
       "from": [
-        "R3-U1",
+        "R2-U3",
         8
       ],
       "to": [
-        "R3-U2",
+        "R2-U4",
         4
       ],
-      "note": "D1_10N → D1_OR"
+      "note": "D1_10N → D1_OR",
+      "board": "R2"
     },
     {
       "net": "D1_11N",
       "layer": "d1",
       "color": "purple",
       "from": [
-        "R3-U1",
+        "R2-U3",
         11
       ],
       "to": [
-        "R3-U2",
+        "R2-U4",
         5
       ],
-      "note": "D1_11N → D1_OR"
+      "note": "D1_11N → D1_OR",
+      "board": "R2"
     },
     {
       "net": "D1_OR_P1",
       "layer": "d1",
       "color": "purple",
       "from": [
-        "R3-U2",
+        "R2-U4",
         3
       ],
       "to": [
-        "R3-U2",
+        "R2-U4",
         9
       ],
-      "note": "(00N+01N) → D1 Final OR"
+      "note": "(00N+01N) → D1 Final OR",
+      "board": "R2"
     },
     {
       "net": "D1_OR_P2",
       "layer": "d1",
       "color": "purple",
       "from": [
-        "R3-U2",
+        "R2-U4",
         6
       ],
       "to": [
-        "R3-U2",
+        "R2-U4",
         10
       ],
-      "note": "(10N+11N) → D1 Final OR"
+      "note": "(10N+11N) → D1 Final OR",
+      "board": "R2"
     },
     {
       "net": "D1",
       "layer": "bus",
       "color": "purple",
       "from": [
-        "R3-U2",
+        "R2-U4",
         8
       ],
       "to": [
-        "L3-U3",
+        "L3-U1",
         5
       ],
-      "note": "★ D1 Feedback (ข้ามตรง R3→L3-U3 Pin 5!)"
+      "note": "★ D1 Feedback (ข้ามตรง R3→L3-U1 Pin 5!)",
+      "board": "R2"
     },
     {
       "net": "D2_00_P1",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "R3-U3",
+        "R3-U1",
         3
       ],
       "to": [
-        "R3-U3",
+        "R3-U1",
         9
       ],
-      "note": "(S4+S5) → OR"
+      "note": "(S4+S5) → OR",
+      "board": "R3"
     },
     {
       "net": "D2_00_P2",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "R3-U3",
+        "R3-U1",
         6
       ],
       "to": [
-        "R3-U3",
+        "R3-U1",
         10
       ],
-      "note": "(S6+S7) → OR"
+      "note": "(S6+S7) → OR",
+      "board": "R3"
     },
     {
       "net": "D2_10_P1",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "R4-U1",
+        "R3-U2",
         3
       ],
       "to": [
-        "R4-U1",
+        "R3-U2",
         9
       ],
-      "note": "(S1+S3) → OR"
+      "note": "(S1+S3) → OR",
+      "board": "R3"
     },
     {
       "net": "D2_10_P2",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "R4-U1",
+        "R3-U2",
         6
       ],
       "to": [
-        "R4-U1",
+        "R3-U2",
         10
       ],
-      "note": "(S4+S5) → OR"
+      "note": "(S4+S5) → OR",
+      "board": "R3"
     },
     {
       "net": "D2_00_ST",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "R3-U3",
+        "R3-U1",
         8
       ],
       "to": [
-        "R4-U2",
+        "R3-U3",
         1
       ],
-      "note": "D2_00_STATES → D2_AND"
+      "note": "D2_00_STATES → D2_AND",
+      "board": "R3"
     },
     {
       "net": "D2_10_ST",
       "layer": "d2",
       "color": "blue",
       "from": [
-        "R4-U1",
+        "R3-U2",
         8
       ],
       "to": [
-        "R4-U2",
+        "R3-U3",
         9
       ],
-      "note": "D2_10_STATES → D2_AND"
+      "note": "D2_10_STATES → D2_AND",
+      "board": "R3"
     },
     {
       "net": "D2_00N",
       "layer": "d2",
       "color": "purple",
       "from": [
-        "R4-U2",
+        "R3-U3",
         3
       ],
       "to": [
-        "R4-U3",
+        "R3-U4",
         1
       ],
-      "note": "D2_00N → D2_OR"
+      "note": "D2_00N → D2_OR",
+      "board": "R3"
     },
     {
       "net": "D2_01N",
       "layer": "d2",
       "color": "purple",
       "from": [
-        "R4-U2",
+        "R3-U3",
         6
       ],
       "to": [
-        "R4-U3",
+        "R3-U4",
         2
       ],
-      "note": "D2_01N → D2_OR"
+      "note": "D2_01N → D2_OR",
+      "board": "R3"
     },
     {
       "net": "D2_10N",
       "layer": "d2",
       "color": "purple",
       "from": [
-        "R4-U2",
+        "R3-U3",
         8
       ],
       "to": [
-        "R4-U3",
+        "R3-U4",
         4
       ],
-      "note": "D2_10N → D2_OR"
+      "note": "D2_10N → D2_OR",
+      "board": "R3"
     },
     {
       "net": "D2_11N",
       "layer": "d2",
       "color": "purple",
       "from": [
-        "R4-U2",
+        "R3-U3",
         11
       ],
       "to": [
-        "R4-U3",
+        "R3-U4",
         5
       ],
-      "note": "D2_11N → D2_OR"
+      "note": "D2_11N → D2_OR",
+      "board": "R3"
     },
     {
       "net": "D2_OR_P1",
       "layer": "d2",
       "color": "purple",
       "from": [
-        "R4-U3",
+        "R3-U4",
         3
       ],
       "to": [
-        "R4-U3",
+        "R3-U4",
         9
       ],
-      "note": "(00N+01N) → D2 Final OR"
+      "note": "(00N+01N) → D2 Final OR",
+      "board": "R3"
     },
     {
       "net": "D2_OR_P2",
       "layer": "d2",
       "color": "purple",
       "from": [
-        "R4-U3",
+        "R3-U4",
         6
       ],
       "to": [
-        "R4-U3",
+        "R3-U4",
         10
       ],
-      "note": "(10N+11N) → D2 Final OR"
+      "note": "(10N+11N) → D2 Final OR",
+      "board": "R3"
     },
     {
       "net": "D2",
       "layer": "bus",
       "color": "purple",
       "from": [
-        "R4-U3",
+        "R3-U4",
         8
       ],
       "to": [
-        "L3-U3",
+        "L3-U1",
         12
       ],
-      "note": "★ D2 Feedback (R4→L3-U3 Pin 12!)"
+      "note": "★ D2 Feedback (R3→L3-U1 Pin 12!)",
+      "board": "R3"
     },
     {
       "net": "TIE_GND",
@@ -2646,7 +2831,8 @@ window.VERIFIED_BB = {
         5
       ],
       "to": "RAIL:GND",
-      "note": "L1-U1 P5 → GND (7414 unused gates)"
+      "note": "L1-U1 P5 → GND (7414 unused gates)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
@@ -2657,7 +2843,8 @@ window.VERIFIED_BB = {
         9
       ],
       "to": "RAIL:GND",
-      "note": "L1-U1 P9 → GND (7414 unused gates)"
+      "note": "L1-U1 P9 → GND (7414 unused gates)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
@@ -2668,7 +2855,8 @@ window.VERIFIED_BB = {
         11
       ],
       "to": "RAIL:GND",
-      "note": "L1-U1 P11 → GND (7414 unused gates)"
+      "note": "L1-U1 P11 → GND (7414 unused gates)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
@@ -2679,7 +2867,8 @@ window.VERIFIED_BB = {
         13
       ],
       "to": "RAIL:GND",
-      "note": "L1-U1 P13 → GND (7414 unused gates)"
+      "note": "L1-U1 P13 → GND (7414 unused gates)",
+      "board": "L1"
     },
     {
       "net": "TIE_VCC",
@@ -2690,7 +2879,8 @@ window.VERIFIED_BB = {
         4
       ],
       "to": "RAIL:VCC",
-      "note": "L1-U2 P4 → +5V (7474 1PRN & unused FF2)"
+      "note": "L1-U2 P4 → +5V (7474 1PRN & unused FF2)",
+      "board": "L1"
     },
     {
       "net": "TIE_VCC",
@@ -2701,7 +2891,8 @@ window.VERIFIED_BB = {
         10
       ],
       "to": "RAIL:VCC",
-      "note": "L1-U2 P10 → +5V (7474 1PRN & unused FF2)"
+      "note": "L1-U2 P10 → +5V (7474 1PRN & unused FF2)",
+      "board": "L1"
     },
     {
       "net": "TIE_VCC",
@@ -2712,7 +2903,8 @@ window.VERIFIED_BB = {
         11
       ],
       "to": "RAIL:VCC",
-      "note": "L1-U2 P11 → +5V (7474 1PRN & unused FF2)"
+      "note": "L1-U2 P11 → +5V (7474 1PRN & unused FF2)",
+      "board": "L1"
     },
     {
       "net": "TIE_VCC",
@@ -2723,7 +2915,8 @@ window.VERIFIED_BB = {
         12
       ],
       "to": "RAIL:VCC",
-      "note": "L1-U2 P12 → +5V (7474 1PRN & unused FF2)"
+      "note": "L1-U2 P12 → +5V (7474 1PRN & unused FF2)",
+      "board": "L1"
     },
     {
       "net": "TIE_VCC",
@@ -2734,7 +2927,8 @@ window.VERIFIED_BB = {
         13
       ],
       "to": "RAIL:VCC",
-      "note": "L1-U2 P13 → +5V (7474 1PRN & unused FF2)"
+      "note": "L1-U2 P13 → +5V (7474 1PRN & unused FF2)",
+      "board": "L1"
     },
     {
       "net": "TIE_VCC",
@@ -2745,7 +2939,8 @@ window.VERIFIED_BB = {
         9
       ],
       "to": "RAIL:VCC",
-      "note": "L1-U3 P9 → +5V (74161 PRESS LDN=1)"
+      "note": "L1-U3 P9 → +5V (74161 PRESS LDN=1)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
@@ -2756,7 +2951,8 @@ window.VERIFIED_BB = {
         3
       ],
       "to": "RAIL:GND",
-      "note": "L1-U3 P3 → GND (74161 PRESS A..D=0)"
+      "note": "L1-U3 P3 → GND (74161 PRESS A..D=0)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
@@ -2767,7 +2963,8 @@ window.VERIFIED_BB = {
         4
       ],
       "to": "RAIL:GND",
-      "note": "L1-U3 P4 → GND (74161 PRESS A..D=0)"
+      "note": "L1-U3 P4 → GND (74161 PRESS A..D=0)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
@@ -2778,7 +2975,8 @@ window.VERIFIED_BB = {
         5
       ],
       "to": "RAIL:GND",
-      "note": "L1-U3 P5 → GND (74161 PRESS A..D=0)"
+      "note": "L1-U3 P5 → GND (74161 PRESS A..D=0)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
@@ -2789,51 +2987,68 @@ window.VERIFIED_BB = {
         6
       ],
       "to": "RAIL:GND",
-      "note": "L1-U3 P6 → GND (74161 PRESS A..D=0)"
+      "note": "L1-U3 P6 → GND (74161 PRESS A..D=0)",
+      "board": "L1"
     },
     {
       "net": "TIE_VCC",
       "layer": "tie",
       "color": "red",
       "from": [
-        "L2-U1",
+        "L1-U4",
         9
       ],
       "to": "RAIL:VCC",
-      "note": "L2-U1 P9 → +5V (74161 PAUSE LDN=1)"
+      "note": "L1-U4 P9 → +5V (74161 PAUSE LDN=1)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "L2-U1",
+        "L1-U4",
         3
       ],
       "to": "RAIL:GND",
-      "note": "L2-U1 P3 → GND (74161 PAUSE A..D=0)"
+      "note": "L1-U4 P3 → GND (74161 PAUSE A..D=0)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "L2-U1",
+        "L1-U4",
         4
       ],
       "to": "RAIL:GND",
-      "note": "L2-U1 P4 → GND (74161 PAUSE A..D=0)"
+      "note": "L1-U4 P4 → GND (74161 PAUSE A..D=0)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "L2-U1",
+        "L1-U4",
         5
       ],
       "to": "RAIL:GND",
-      "note": "L2-U1 P5 → GND (74161 PAUSE A..D=0)"
+      "note": "L1-U4 P5 → GND (74161 PAUSE A..D=0)",
+      "board": "L1"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L1-U4",
+        6
+      ],
+      "to": "RAIL:GND",
+      "note": "L1-U4 P6 → GND (74161 PAUSE A..D=0)",
+      "board": "L1"
     },
     {
       "net": "TIE_GND",
@@ -2841,21 +3056,35 @@ window.VERIFIED_BB = {
       "color": "black",
       "from": [
         "L2-U1",
-        6
-      ],
-      "to": "RAIL:GND",
-      "note": "L2-U1 P6 → GND (74161 PAUSE A..D=0)"
-    },
-    {
-      "net": "TIE_GND",
-      "layer": "tie",
-      "color": "black",
-      "from": [
-        "L2-U2",
         11
       ],
       "to": "RAIL:GND",
-      "note": "L2-U2 P11 → GND (7404 unused gates)"
+      "note": "L2-U1 P11 → GND (7404 unused gates)",
+      "board": "L2"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L2-U1",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U1 P13 → GND (7404 unused gates)",
+      "board": "L2"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "L2-U2",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "L2-U2 P12 → GND (7408 unused gate 4)",
+      "board": "L2"
     },
     {
       "net": "TIE_GND",
@@ -2866,7 +3095,8 @@ window.VERIFIED_BB = {
         13
       ],
       "to": "RAIL:GND",
-      "note": "L2-U2 P13 → GND (7404 unused gates)"
+      "note": "L2-U2 P13 → GND (7408 unused gate 4)",
+      "board": "L2"
     },
     {
       "net": "TIE_GND",
@@ -2877,7 +3107,8 @@ window.VERIFIED_BB = {
         12
       ],
       "to": "RAIL:GND",
-      "note": "L2-U3 P12 → GND (7408 unused gate 4)"
+      "note": "L2-U3 P12 → GND (7432 unused gate 4)",
+      "board": "L2"
     },
     {
       "net": "TIE_GND",
@@ -2888,18 +3119,8 @@ window.VERIFIED_BB = {
         13
       ],
       "to": "RAIL:GND",
-      "note": "L2-U3 P13 → GND (7408 unused gate 4)"
-    },
-    {
-      "net": "TIE_GND",
-      "layer": "tie",
-      "color": "black",
-      "from": [
-        "L3-U1",
-        12
-      ],
-      "to": "RAIL:GND",
-      "note": "L3-U1 P12 → GND (7432 unused gate 4)"
+      "note": "L2-U3 P13 → GND (7432 unused gate 4)",
+      "board": "L2"
     },
     {
       "net": "TIE_GND",
@@ -2910,95 +3131,92 @@ window.VERIFIED_BB = {
         13
       ],
       "to": "RAIL:GND",
-      "note": "L3-U1 P13 → GND (7432 unused gate 4)"
-    },
-    {
-      "net": "TIE_GND",
-      "layer": "tie",
-      "color": "black",
-      "from": [
-        "L3-U3",
-        13
-      ],
-      "to": "RAIL:GND",
-      "note": "L3-U3 P13 → GND (74175 unused 4D=0)"
+      "note": "L3-U1 P13 → GND (74175 unused 4D=0)",
+      "board": "L3"
     },
     {
       "net": "TIE_VCC",
       "layer": "tie",
       "color": "red",
       "from": [
-        "L4-U1",
+        "L3-U2",
         6
       ],
       "to": "RAIL:VCC",
-      "note": "L4-U1 P6 → +5V (74138 G1=1)"
+      "note": "L3-U2 P6 → +5V (74138 G1=1)",
+      "board": "L3"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "L4-U1",
+        "L3-U2",
         4
       ],
       "to": "RAIL:GND",
-      "note": "L4-U1 P4 → GND (74138 G2A/G2B=0)"
+      "note": "L3-U2 P4 → GND (74138 G2A/G2B=0)",
+      "board": "L3"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "L4-U1",
+        "L3-U2",
         5
       ],
       "to": "RAIL:GND",
-      "note": "L4-U1 P5 → GND (74138 G2A/G2B=0)"
+      "note": "L3-U2 P5 → GND (74138 G2A/G2B=0)",
+      "board": "L3"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "L4-U3",
+        "L3-U4",
         5
       ],
       "to": "RAIL:GND",
-      "note": "L4-U3 P5 → GND (7404 unused gates)"
+      "note": "L3-U4 P5 → GND (7404 unused gates)",
+      "board": "L3"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "L4-U3",
+        "L3-U4",
         9
       ],
       "to": "RAIL:GND",
-      "note": "L4-U3 P9 → GND (7404 unused gates)"
+      "note": "L3-U4 P9 → GND (7404 unused gates)",
+      "board": "L3"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "L4-U3",
+        "L3-U4",
         11
       ],
       "to": "RAIL:GND",
-      "note": "L4-U3 P11 → GND (7404 unused gates)"
+      "note": "L3-U4 P11 → GND (7404 unused gates)",
+      "board": "L3"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "L4-U3",
+        "L3-U4",
         13
       ],
       "to": "RAIL:GND",
-      "note": "L4-U3 P13 → GND (7404 unused gates)"
+      "note": "L3-U4 P13 → GND (7404 unused gates)",
+      "board": "L3"
     },
     {
       "net": "TIE_GND",
@@ -3009,7 +3227,8 @@ window.VERIFIED_BB = {
         12
       ],
       "to": "RAIL:GND",
-      "note": "R1-U3 P12 → GND (7408 unused gate 4)"
+      "note": "R1-U3 P12 → GND (7408 unused gate 4)",
+      "board": "R1"
     },
     {
       "net": "TIE_GND",
@@ -3020,7 +3239,32 @@ window.VERIFIED_BB = {
         13
       ],
       "to": "RAIL:GND",
-      "note": "R1-U3 P13 → GND (7408 unused gate 4)"
+      "note": "R1-U3 P13 → GND (7408 unused gate 4)",
+      "board": "R1"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R2-U1",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "R2-U1 P12 → GND (7432 unused gate 4)",
+      "board": "R2"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R2-U1",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "R2-U1 P13 → GND (7432 unused gate 4)",
+      "board": "R2"
     },
     {
       "net": "TIE_GND",
@@ -3031,7 +3275,8 @@ window.VERIFIED_BB = {
         12
       ],
       "to": "RAIL:GND",
-      "note": "R2-U2 P12 → GND (7432 unused gate 4)"
+      "note": "R2-U2 P12 → GND (7432 unused gate 4)",
+      "board": "R2"
     },
     {
       "net": "TIE_GND",
@@ -3042,29 +3287,56 @@ window.VERIFIED_BB = {
         13
       ],
       "to": "RAIL:GND",
-      "note": "R2-U2 P13 → GND (7432 unused gate 4)"
+      "note": "R2-U2 P13 → GND (7432 unused gate 4)",
+      "board": "R2"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "R2-U3",
+        "R2-U4",
         12
       ],
       "to": "RAIL:GND",
-      "note": "R2-U3 P12 → GND (7432 unused gate 4)"
+      "note": "R2-U4 P12 → GND (7432 unused gate 4)",
+      "board": "R2"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "R2-U3",
+        "R2-U4",
         13
       ],
       "to": "RAIL:GND",
-      "note": "R2-U3 P13 → GND (7432 unused gate 4)"
+      "note": "R2-U4 P13 → GND (7432 unused gate 4)",
+      "board": "R2"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R3-U1",
+        12
+      ],
+      "to": "RAIL:GND",
+      "note": "R3-U1 P12 → GND (7432 unused gate 4)",
+      "board": "R3"
+    },
+    {
+      "net": "TIE_GND",
+      "layer": "tie",
+      "color": "black",
+      "from": [
+        "R3-U1",
+        13
+      ],
+      "to": "RAIL:GND",
+      "note": "R3-U1 P13 → GND (7432 unused gate 4)",
+      "board": "R3"
     },
     {
       "net": "TIE_GND",
@@ -3075,7 +3347,8 @@ window.VERIFIED_BB = {
         12
       ],
       "to": "RAIL:GND",
-      "note": "R3-U2 P12 → GND (7432 unused gate 4)"
+      "note": "R3-U2 P12 → GND (7432 unused gate 4)",
+      "board": "R3"
     },
     {
       "net": "TIE_GND",
@@ -3086,73 +3359,32 @@ window.VERIFIED_BB = {
         13
       ],
       "to": "RAIL:GND",
-      "note": "R3-U2 P13 → GND (7432 unused gate 4)"
+      "note": "R3-U2 P13 → GND (7432 unused gate 4)",
+      "board": "R3"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "R3-U3",
+        "R3-U4",
         12
       ],
       "to": "RAIL:GND",
-      "note": "R3-U3 P12 → GND (7432 unused gate 4)"
+      "note": "R3-U4 P12 → GND (7432 unused gate 4)",
+      "board": "R3"
     },
     {
       "net": "TIE_GND",
       "layer": "tie",
       "color": "black",
       "from": [
-        "R3-U3",
+        "R3-U4",
         13
       ],
       "to": "RAIL:GND",
-      "note": "R3-U3 P13 → GND (7432 unused gate 4)"
-    },
-    {
-      "net": "TIE_GND",
-      "layer": "tie",
-      "color": "black",
-      "from": [
-        "R4-U1",
-        12
-      ],
-      "to": "RAIL:GND",
-      "note": "R4-U1 P12 → GND (7432 unused gate 4)"
-    },
-    {
-      "net": "TIE_GND",
-      "layer": "tie",
-      "color": "black",
-      "from": [
-        "R4-U1",
-        13
-      ],
-      "to": "RAIL:GND",
-      "note": "R4-U1 P13 → GND (7432 unused gate 4)"
-    },
-    {
-      "net": "TIE_GND",
-      "layer": "tie",
-      "color": "black",
-      "from": [
-        "R4-U3",
-        12
-      ],
-      "to": "RAIL:GND",
-      "note": "R4-U3 P12 → GND (7432 unused gate 4)"
-    },
-    {
-      "net": "TIE_GND",
-      "layer": "tie",
-      "color": "black",
-      "from": [
-        "R4-U3",
-        13
-      ],
-      "to": "RAIL:GND",
-      "note": "R4-U3 P13 → GND (7432 unused gate 4)"
+      "note": "R3-U4 P13 → GND (7432 unused gate 4)",
+      "board": "R3"
     }
   ],
   "stats": {
@@ -3177,7 +3409,6 @@ window.VERIFIED_BB = {
     }
   }
 };
-
 </script>
   <style>
     :root {
@@ -3363,7 +3594,7 @@ window.VERIFIED_BB = {
   <header>
     <div style="max-width:1380px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div>
-        <h1>🛠️ LAGUS3 — ผังต่อ Breadboard 8 บอร์ด (4×2 • บอร์ดละ 3 IC โล่งมาก • สเกลสาย 22 AWG จริง)</h1>
+        <h1>🛠️ LAGUS3 — ผังต่อ Breadboard 6 บอร์ด (3×2 • บอร์ดละ 4 IC ลงตัวทุกบล็อก • สเกลสาย 22 AWG จริง)</h1>
         <p>ตรงตามไฟล์ Quartus <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (32/32 Verified) • สายแข็ง Solid-Core 22 AWG • <strong>STM32F103C8T6 (PA8) / แหล่งจ่าย 5V แยก</strong> (4 Hz)</p>
       </div>
       <div style="font-size:0.82rem; background:rgba(255,255,255,0.14); padding:6px 12px; border-radius:8px;">
@@ -3397,11 +3628,11 @@ window.VERIFIED_BB = {
     <!-- INTERACTIVE 3D 8-BOARD OVERVIEW -->
     <div id="three-card" class="card" style="border:2px solid #1e40af; padding-bottom:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin:0;">🧊 ภาพรวม 3D ทั้งระบบ (8 บอร์ด 830 รู เสียบติดกัน 4×2 • บอร์ดละ 3 IC + Daisy-Chain + สเกลสาย 22 AWG จริง)</h2>
+        <h2 style="margin:0;">🧊 ภาพรวม 3D ทั้งระบบ (6 บอร์ด 830 รู เสียบติดกัน 3×2 • บอร์ดละ 4 IC + STM32 Blue Pill + สเกลสาย 22 AWG จริง)</h2>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn btn-primary" onclick="setCamPreset('iso')">🔭 มุม 3D รวม</button>
           <button class="btn" onclick="setCamPreset('top')">⬇️ มุมบน (Top)</button>
-          <button class="btn" onclick="setCamPreset('demo')">🎛️ ซูมแผงหน้าปัด L4</button>
+          <button class="btn" onclick="setCamPreset('demo')">🎛️ ซูมแผงหน้าปัด L3</button>
           <button class="btn" onclick="setCamPreset('stm32')">⚡ ซูม STM32 + L1</button>
           <button class="btn" id="btn-live-flow" onclick="toggleLiveFlow3D()">⚡ โหมดไฟวิ่ง 3D (Live 5V)</button>
           <button class="btn" id="btn-focus-3d" onclick="toggle3DFocus()">🎯 โฟกัสเส้นที่เลือก</button>
@@ -3437,7 +3668,7 @@ window.VERIFIED_BB = {
 
     <!-- 3x2 BOARD SELECTOR -->
     <div class="card">
-      <h2>1. เลือกบอร์ดที่กำลังจะลงมือเสียบสาย (จัดวาง 4×2: ซ้าย L1–L4 | ขวา R1–R4 — บอร์ดละ 3 IC เท่ากันทุกแผ่น!)</h2>
+      <h2>1. เลือกบอร์ดที่กำลังจะลงมือเสียบสาย (จัดวาง 3×2: ซ้าย L1–L3 | ขวา R1–R3 — บอร์ดละ 4 IC ลงล็อกบล็อกละบอร์ด!)</h2>
       <div class="board-grid" id="board-selector"></div>
       <div class="legend-bar">
         <span><span class="swatch" style="background:#dc2626"></span>แดง = +5V (VCC)</span>
@@ -3510,8 +3741,8 @@ window.VERIFIED_BB = {
       <div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; padding:8px 12px; font-size:0.82rem; color:#1e3a8a; margin-bottom:10px; line-height:1.55;">
         💡 <strong>3 ทางเลือกตามของที่คุณหาซื้อได้จริง (ใช้แค่ <code>74HC</code> และ <code>74LS</code>):</strong><br />
         • <strong>ทางเลือก 1 (แนะนำที่สุด): <code>74HC</code> ล้วน 24 ตัว</strong> — ใช้ <code>74HC04×3, 74HC74×1</code> ที่มีอยู่ + ซื้อ <code>74HC</code> ที่ขาด (20 ตัว) + ใส่ R <code>1kΩ</code> Pull-up ที่ขา <code>PA8</code> 1 ตัว<br />
-        • <strong>ทางเลือก 2 (ประหยัดอีก 3 ตัว): <code>74HC</code> + ใช้ <code>74LS32</code> ที่มีอยู่ 3 ตัว</strong> (สลับ <code>R2-U1, R3-U2, R4-U3</code> ด้านล่างเป็น <code>74LS</code> → จะต้องใส่ R Pull-up <code>2.2kΩ</code> แค่ 4 จุดก่อนเข้าเกต <code>74HC</code>)<br />
-        • <strong>ทางเลือก 3 (ถ้าหาซื้อ <code>74LS</code> ง่ายกว่าตามที่อาจารย์บอก ~10–15฿):</strong> สลับทั้งหมดเป็น <code>74LS</code> (รับ <code>PA8</code> 3.3V ตรงได้ 0 Pull-up แต่บน <code>L4-U3</code> ควรต่อ LED แบบ Active-LOW Sink ผ่านเกตว่าง <code>74LS04</code> + 330Ω)
+        • <strong>ทางเลือก 2 (ประหยัดอีก 3 ตัว): <code>74HC</code> + ใช้ <code>74LS32</code> ที่มีอยู่ 3 ตัว</strong> (สลับ <code>R1-U4, R2-U4, R3-U4</code> ด้านล่างเป็น <code>74LS</code> → จะต้องใส่ R Pull-up <code>2.2kΩ</code> แค่ 4 จุดก่อนเข้าเกต <code>74HC</code>)<br />
+        • <strong>ทางเลือก 3 (ถ้าหาซื้อ <code>74LS</code> ง่ายกว่าตามที่อาจารย์บอก ~10–15฿):</strong> สลับทั้งหมดเป็น <code>74LS</code> (รับ <code>PA8</code> 3.3V ตรงได้ 0 Pull-up แต่บน <code>L3-U3</code> ควรต่อ LED แบบ Active-LOW Sink ผ่านเกตว่าง <code>74LS04</code> + 330Ω)
       </div>
       <div class="fam-grid" id="fam-grid"></div>
     </div>
@@ -3527,7 +3758,7 @@ window.VERIFIED_BB = {
       <div class="svg-wrap" style="background:#fff; margin-bottom:14px;">
         <svg viewBox="0 0 960 175" width="100%" style="min-width:680px; height:auto;">
           <rect x="6" y="6" width="948" height="163" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
-          <text x="18" y="26" font-size="12" font-weight="800" fill="#1e40af">ผังต่อจริงช่วงหน้าด่าน: หัวชาร์จ 5V แยก + STM32 (PA8 Open-Drain + R 1kΩ→5V) + ปุ่มกด → 74HC14 → 74HC74 + 2×74HC161</text>
+          <text x="18" y="26" font-size="12" font-weight="800" fill="#1e40af">ผังต่อจริงช่วงหน้าด่าน (L1–L3): หัวชาร์จ 5V แยก + STM32 (PA8 OD + R 1kΩ→5V) + ปุ่มกด → 74HC14 → 74HC74 + 2×74HC161</text>
 
           <!-- STM32 + Charger box -->
           <rect x="20" y="38" width="182" height="122" rx="8" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2" />
@@ -3555,11 +3786,11 @@ window.VERIFIED_BB = {
 
           <!-- Counters -->
           <rect x="646" y="42" width="294" height="112" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
-          <text x="793" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">2×74HC161 Counters + 74HC74 (L1-U2/U3, L2-U1)</text>
+          <text x="793" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">2×74HC161 + 74HC74 (L1-U2, L1-U3, L1-U4)</text>
           <text x="660" y="85" font-size="10" class="mono">PRESS_CNT: กด &lt;4 CLK → DOT (01)</text>
           <text x="660" y="104" font-size="10" class="mono">PRESS_CNT: กด ≥4 CLK → DASH (10)</text>
           <text x="660" y="123" font-size="10" class="mono">PAUSE_CNT: ปล่อย ≥8 CLK → END (11)</text>
-          <text x="660" y="143" font-size="9.5" fill="#047857" font-weight="700">→ ส่ง X1,X0 เข้า Core FSM (74HC175+74HC138)</text>
+          <text x="660" y="143" font-size="9.5" fill="#047857" font-weight="700">→ ส่ง X1,X0 เข้า L3 Core FSM (L3-U1, L3-U2)</text>
 
           <!-- Arrows -->
           <line x1="420" y1="98" x2="440" y2="98" stroke="#ea580c" stroke-width="2.2" />
@@ -3667,20 +3898,20 @@ void loop() {
             <table>
               <thead><tr><th>รายการ (เบอร์ IC ที่แนะนำ)</th><th style="width:52px;">ใช้</th><th style="width:62px;">มีแล้ว</th><th style="width:88px;">ต้องซื้อเพิ่ม</th><th>ตำแหน่ง / หมายเหตุ</th></tr></thead>
               <tbody>
-                <tr style="background:#f0fdf4;"><td><code>74HC04</code> (Hex NOT)</td><td class="mono">3</td><td class="mono">5 (HC)</td><td class="mono"><strong>0</strong> (พอ!)</td><td>L2-U2, L4-U2, L4-U3</td></tr>
+                <tr style="background:#f0fdf4;"><td><code>74HC04</code> (Hex NOT)</td><td class="mono">3</td><td class="mono">5 (HC)</td><td class="mono"><strong>0</strong> (พอ!)</td><td>L2-U1, L3-U3, L3-U4</td></tr>
                 <tr style="background:#f0fdf4;"><td><code>74HC74</code> (Dual D-FF)</td><td class="mono">1</td><td class="mono">3 (HC)</td><td class="mono"><strong>0</strong> (พอ!)</td><td>L1-U2 (RX_FF)</td></tr>
-                <tr><td><code>74HC32</code> (Quad OR)</td><td class="mono">10</td><td class="mono">3 (LS32)</td><td class="mono"><strong>10 (HC ล้วน)</strong><br /><small>หรือ 7* (+LS)</small></td><td>L3-U1 + R1..R4 (*ถ้าใช้ <code>74LS32</code> เดิม 3 ตัว ให้วาง R2-U1, R3-U2, R4-U3 + ใส่ R 2.2kΩ 4 จุด)</td></tr>
-                <tr><td><code>74HC08</code> (Quad AND)</td><td class="mono">5</td><td class="mono">0</td><td class="mono"><strong>5</strong> (เผื่อ 6)</td><td>L2-U3, L3-U2, R1-U3, R3-U1, R4-U2</td></tr>
-                <tr><td><code>74HC161</code> (4-bit Counter)</td><td class="mono">2</td><td class="mono">0</td><td class="mono"><strong>2</strong> (เผื่อ 3)</td><td>L1-U3 (PRESS), L2-U1 (PAUSE)</td></tr>
-                <tr><td><code>74HC175</code> (Quad D-FF)</td><td class="mono">1</td><td class="mono">0</td><td class="mono"><strong>1</strong> (เผื่อ 2)</td><td>L3-U3 (STATE_FF)</td></tr>
-                <tr><td><code>74HC138</code> (3-to-8 Dec)</td><td class="mono">1</td><td class="mono">0</td><td class="mono"><strong>1</strong> (เผื่อ 2)</td><td>L4-U1 (DEC_3to8)</td></tr>
+                <tr><td><code>74HC32</code> (Quad OR)</td><td class="mono">10</td><td class="mono">3 (LS32)</td><td class="mono"><strong>10 (HC ล้วน)</strong><br /><small>หรือ 7* (+LS)</small></td><td>L2-U3 + R1..R3 (*ถ้าใช้ <code>74LS32</code> เดิม 3 ตัว ให้วาง R1-U4, R2-U4, R3-U4 + ใส่ R 2.2kΩ 4 จุด)</td></tr>
+                <tr><td><code>74HC08</code> (Quad AND)</td><td class="mono">5</td><td class="mono">0</td><td class="mono"><strong>5</strong> (เผื่อ 6)</td><td>L2-U2, L2-U4, R1-U3, R2-U3, R3-U3</td></tr>
+                <tr><td><code>74HC161</code> (4-bit Counter)</td><td class="mono">2</td><td class="mono">0</td><td class="mono"><strong>2</strong> (เผื่อ 3)</td><td>L1-U3 (PRESS), L1-U4 (PAUSE)</td></tr>
+                <tr><td><code>74HC175</code> (Quad D-FF)</td><td class="mono">1</td><td class="mono">0</td><td class="mono"><strong>1</strong> (เผื่อ 2)</td><td>L3-U1 (STATE_FF)</td></tr>
+                <tr><td><code>74HC138</code> (3-to-8 Dec)</td><td class="mono">1</td><td class="mono">0</td><td class="mono"><strong>1</strong> (เผื่อ 2)</td><td>L3-U2 (DEC_3to8)</td></tr>
                 <tr><td><code>74HC14</code> (Hex Schmitt)</td><td class="mono">1</td><td class="mono">0</td><td class="mono"><strong>1</strong> (เผื่อ 2)</td><td>L1-U1 (Debounce)</td></tr>
                 <tr style="background:#eff6ff;"><td><strong>STM32F103C8T6 + ST-LINK V2 + หัวชาร์จ 5V</strong></td><td class="mono">1 ชุด</td><td class="mono">—</td><td class="mono"><strong>1 ชุด</strong></td><td>Blue Pill (Type-C) + ST-LINK (ยืมได้) + หัวชาร์จมือถือ 5V</td></tr>
                 <tr><td><strong>R 1kΩ</strong> (Pull-up <code>PA8→5V</code>)</td><td class="mono">1</td><td class="mono">—</td><td class="mono"><strong>1</strong> (เผื่อ 2)</td><td>ดึงขา <code>PA8</code> (Open-Drain) ขึ้น <code>+5V</code> สำหรับ <code>74HC</code></td></tr>
                 <tr><td><strong>R 330Ω</strong> + <strong>R 10kΩ</strong></td><td class="mono">2 + 2</td><td class="mono">—</td><td class="mono"><strong>2 + 2</strong></td><td>หน้า LED ×2 + ปุ่มกด ×2 (ถ้าใช้ <code>74LS32</code> เดิม เพิ่ม R <code>2.2kΩ</code> ×4)</td></tr>
                 <tr><td><strong>C 0.1µF (104)</strong> + <strong>100µF</strong></td><td class="mono">25 + 1</td><td class="mono">—</td><td class="mono"><strong>25 + 1</strong></td><td>กันกวน 24 IC + Debounce <small style="color:#b45309;">(*เสียบชิดขา VCC–GND จริง)</small></td></tr>
-                <tr style="background:#f0fdf4;"><td><strong>Breadboard 830 รู + LED 5mm + ปุ่มกด</strong></td><td class="mono">8+2+2</td><td class="mono">BB 10, LED 4</td><td class="mono"><strong>ปุ่ม 2</strong></td><td>บอร์ด 8 (มี 10 พอ!) + LED 2 (มี 4 พอ!) + ปุ่ม Tactile 2 ตัว</td></tr>
-                <tr><td><strong>สายแข็ง 22 AWG</strong></td><td class="mono">262/281</td><td class="mono">—</td><td class="mono"><strong>1 ม้วน/ชุด</strong></td><td>หลัก 232 + ข้ามบอร์ด 28 + ไฟ/CLK 2 (+19 ถ้าวัดรางแล้วขาด)</td></tr>
+                <tr style="background:#f0fdf4;"><td><strong>Breadboard 830 รู + LED 5mm + ปุ่มกด</strong></td><td class="mono">6+2+2</td><td class="mono">BB 10, LED 4</td><td class="mono"><strong>ปุ่ม 2</strong></td><td>บอร์ด 6 (มี 10 เหลือสำรอง 4!) + LED 2 (มี 4 พอ!) + ปุ่ม Tactile 2 ตัว</td></tr>
+                <tr><td><strong>สายแข็ง 22 AWG</strong></td><td class="mono">254/272</td><td class="mono">—</td><td class="mono"><strong>1 ม้วน/ชุด</strong></td><td>หลัก 232 + ข้าม 6 บอร์ด 20 + ไฟ/CLK 2 (+18 ถ้าวัดรางแบ่งกลางแล้วขาด)</td></tr>
               </tbody>
             </table>
           </div>
@@ -3691,12 +3922,12 @@ void loop() {
     <!-- SECTION 5: PRE-CUT WIRE KIT LIST + CSV EXPORT + 4-STAGE BRING-UP TESTING CHECKLIST -->
     <div class="card" style="border:2px solid #7c3aed;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin:0; color:#5b21b6;">✂️ 5. ใบตัดสายแข็ง 22 AWG ล่วงหน้า (CSV 281 รายการ) + คู่มือทดสอบ 4 ด่าน</h2>
+        <h2 style="margin:0; color:#5b21b6;">✂️ 5. ใบตัดสายแข็ง 22 AWG ล่วงหน้า (CSV 272 รายการ) + คู่มือทดสอบ 4 ด่าน (6 บอร์ด)</h2>
         <button class="btn btn-primary" style="background:#7c3aed; border-color:#6d28d9;" onclick="downloadWireCutsCsv()">📥 ดาวน์โหลดใบตัดสาย CSV (LAGUS3-wire-cuts.csv)</button>
       </div>
       <div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; padding:10px 13px; margin-bottom:12px; font-size:0.82rem; color:#1e3a8a; line-height:1.55;">
-        🔍 <strong>เช็กให้ชัวร์ก่อนตัดสาย (281 เส้น vs 262 เส้น) &amp; ตำแหน่ง C กันกวน:</strong><br />
-        1) <strong>วัดรางไฟ 19 จุดบนบอร์ดเปล่าก่อนตัดสาย:</strong> บอร์ด 830 รูบางรุ่นราง <code>+ / -</code> ขาดครึ่งตรงกลาง (ระหว่างคอลัมน์ 30–31) ทำให้ต้องใส่จัมเปอร์ข้ามรอยแบ่งราง <strong>19 เส้น</strong> รวมเป็น <strong>281 รายการ</strong> (สายหลัก <code>W1–W232</code> + ข้ามรอยต่อระหว่างบอร์ด <code>28</code> + สายไฟ/STM32 <code>2</code> + ข้ามกลางราง <code>19</code>) — <strong>ถ้านำมัลติมิเตอร์วัดแล้วรางไฟบอร์ดของคุณต่อถึงกันตลอดแนวอยู่แล้ว ไม่ต้องใส่ 19 เส้นนั้น จะเหลือตัดจริงแค่ 262 เส้น!</strong><br />
+        🔍 <strong>เช็กให้ชัวร์ก่อนตัดสายบน 6 บอร์ด (272 เส้น vs 254 เส้น) &amp; ตำแหน่ง C กันกวน:</strong><br />
+        1) <strong>วัดรางไฟ 18 จุดบนบอร์ดเปล่าก่อนตัดสาย:</strong> บอร์ด 830 รูบางรุ่นราง <code>+ / -</code> ขาดครึ่งตรงกลาง (ระหว่างคอลัมน์ 30–31) บน 6 บอร์ดมีแนวรางไฟที่ใช้งาน <strong>18 จุด</strong> (3 แถว×6 บอร์ด) รวมเป็น <strong>272 รายการ</strong> (สายหลัก <code>W1–W232</code> + ข้ามรอยต่อระหว่าง 6 บอร์ด <code>20</code> + สายไฟ/STM32 <code>2</code> + ข้ามกลางราง <code>18</code>) — <strong>ถ้านำมัลติมิเตอร์วัดแล้วรางไฟบอร์ดของคุณต่อถึงกันตลอดแนวอยู่แล้ว ไม่ต้องใส่ 18 เส้นนั้น จะเหลือตัดจริงแค่ 254 เส้น!</strong><br />
         2) <strong>ตำแหน่ง C กันกวน (0.1µF) ในภาพเป็นตำแหน่งเชิงสัญลักษณ์:</strong> ตอนเสียบบนบอร์ดจริง ให้เลือกรูว่างที่ชิดขา <code>VCC</code> และ <code>GND</code> ของตัวถัง IC มากที่สุด และใช้มิเตอร์วัดความต่อเนื่องว่าถึงขาไฟจริงก่อนจ่ายไฟครับ
       </div>
       <div class="two-col" style="display:grid; grid-template-columns:1fr 1.15fr; gap:16px;">
@@ -3709,7 +3940,7 @@ void loop() {
             </table>
           </div>
           <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">
-            💡 <strong>ทิป:</strong> ปอกฉนวนปลายสายแต่ละข้างยาวประมาณ <code>6–7 mm</code> แล้วดัดหัก 90° ด้วยคีมปากแหลมก่อนเสียบลงรู จะได้ความสูงแนบบอร์ดเท่ากันทุกเส้น (ไฟล์ CSV มีครบทั้ง 281 รายการรวมสายข้ามรางและสายเลี้ยง STM32 แล้ว)
+            💡 <strong>ทิป:</strong> ปอกฉนวนปลายสายแต่ละข้างยาวประมาณ <code>6–7 mm</code> แล้วดัดหัก 90° ด้วยคีมปากแหลมก่อนเสียบลงรู จะได้ความสูงแนบบอร์ดเท่ากันทุกเส้น (ไฟล์ CSV มีครบทั้ง 272 รายการรวมสายข้าม 6 บอร์ดและสายเลี้ยง STM32 แล้ว)
           </div>
         </div>
         <div>
@@ -3741,22 +3972,20 @@ void loop() {
       { id: 'tie',    label: '⚫ ผูกขาไม่ใช้/ควบคุม', color: '#475569' },
       { id: 'clock',  label: '🟡 Clock (CLK)', color: '#ca8a04' },
       { id: 'stage1', label: '🟠 Stage 1 (Debounce+Cnt)', color: '#ea580c' },
-      { id: 'state',  label: '🔵 State & LEDs (L3–L4)', color: '#2563eb' },
-      { id: 'bus',    label: '🟢 Bus ข้ามบอร์ด', color: '#16a34a' },
-      { id: 'd0',     label: '🟣 ลอจิก D0 (R1–R2)', color: '#9333ea' },
-      { id: 'd1',     label: '🟣 ลอจิก D1 (R2–R3)', color: '#7c3aed' },
-      { id: 'd2',     label: '🟣 ลอจิก D2 (R3–R4)', color: '#6d28d9' }
+      { id: 'state',  label: '🔵 State & LEDs (L3)', color: '#2563eb' },
+      { id: 'bus',    label: '🟢 Bus ข้ามบอร์ด (47 เส้น)', color: '#16a34a' },
+      { id: 'd0',     label: '🟣 ลอจิก D0 (ทั้งบอร์ด R1)', color: '#9333ea' },
+      { id: 'd1',     label: '🟣 ลอจิก D1 (ทั้งบอร์ด R2)', color: '#7c3aed' },
+      { id: 'd2',     label: '🟣 ลอจิก D2 (ทั้งบอร์ด R3)', color: '#6d28d9' }
     ];
 
     const BOARD_META = [
-      { id: 'L1', side: 'ซ้ายแถว 1 (L1)', title: 'Board L1 — Stage 1 Front (3 IC)', sub: '7414 (Debounce) • 7474 (RX_FF) • 74161 (PRESS_CNT)' },
-      { id: 'L2', side: 'ซ้ายแถว 2 (L2)', title: 'Board L2 — Stage 1 Timing & Pulse (3 IC)', sub: '74161 (PAUSE_CNT) • 7404 (NOT_QC/QD/X1/X0) • 7408 (PULSE/DOT/DASH)' },
-      { id: 'L3', side: 'ซ้ายแถว 3 (L3)', title: 'Board L3 — Input Decoder & State FF (3 IC)', sub: '7432 (CLR/X1/X0) • 7408 (IN_00..11) • 74175 (STATE_FF ใกล้ฝั่ง R!)' },
-      { id: 'L4', side: 'ซ้ายแถว 4 (L4 + หน้าปัด)', title: 'Board L4 — State Decoder S0–S7 + แผงหน้าปัด Demo (3 IC)', sub: '74138 (DEC_3to8) • 2×7404 (S0..S7) • ปุ่ม Morse, RST\' & LED_N, LED_C' },
-      { id: 'R1', side: 'ขวาแถว 1 (R1)', title: 'Board R1 — Logic D0 Part 1 (3 IC)', sub: '7432 (D0_00+11) • 7432 (D0_01_AB) • 7408 (D0_AND)' },
-      { id: 'R2', side: 'ขวาแถว 2 (R2)', title: 'Board R2 — Logic D0 Out + D1 Part 1 (3 IC)', sub: '7432 (D0_OR → D0) • 7432 (D1_00) • 7432 (D1_11* แชร์ให้ D2!)' },
-      { id: 'R3', side: 'ขวาแถว 3 (R3)', title: 'Board R3 — Logic D1 Out + D2 Part 1 (3 IC)', sub: '7408 (D1_AND) • 7432 (D1_OR → D1) • 7432 (D2_00)' },
-      { id: 'R4', side: 'ขวาแถว 4 (R4)', title: 'Board R4 — Logic D2 Part 2 (3 IC)', sub: '7432 (D2_10) • 7408 (D2_AND: รับ Y1N ตรงจาก L4!) • 7432 (D2_OR → D2)' }
+      { id: 'L1', side: 'ซ้ายแถว 1 (L1)', title: 'Board L1 — Stage 1 Front & Counters (4 IC)', sub: '7414 (Debounce) • 7474 (RX_FF) • 74161 (PRESS) • 74161 (PAUSE)' },
+      { id: 'L2', side: 'ซ้ายแถว 2 (L2)', title: 'Board L2 — Stage 1 Pulse & Input Decoder (4 IC)', sub: '7404 (NOTs) • 7408 (PULSE) • 7432 (X1/X0/CLR) • 7408 (IN_00..11)' },
+      { id: 'L3', side: 'ซ้ายแถว 3 (L3 + หน้าปัด)', title: 'Board L3 — Core State, S0–S7 & แผงหน้าปัด Demo (4 IC)', sub: '74175 (STATE_FF) • 74138 (DEC) • 2×7404 (S0..S7) • ปุ่ม Morse, RST\' & LED_N, LED_C' },
+      { id: 'R1', side: 'ขวาแถว 1 (R1 • D0)', title: 'Board R1 — Next-State Logic D0 ทั้งชุด (4 IC)', sub: '7432 (D0_00+11) • 7432 (D0_01_AB) • 7408 (D0_AND) • 7432 (D0_OR → D0)' },
+      { id: 'R2', side: 'ขวาแถว 2 (R2 • D1)', title: 'Board R2 — Next-State Logic D1 ทั้งชุด (4 IC)', sub: '7432 (D1_00) • 7432 (D1_11* แชร์ D2) • 7408 (D1_AND) • 7432 (D1_OR → D1)' },
+      { id: 'R3', side: 'ขวาแถว 3 (R3 • D2)', title: 'Board R3 — Next-State Logic D2 ทั้งชุด (4 IC)', sub: '7432 (D2_00) • 7432 (D2_10) • 7408 (D2_AND รับ Y1N) • 7432 (D2_OR → D2)' }
     ];
 
     const VERIFIED = window.VERIFIED_BB || { ics: [], wires: [], stats: { icCount: 0, wireCount: 0, byLayer: {} } };
@@ -3841,19 +4070,19 @@ void loop() {
       'bot+':  1.872, 'bot-':  2.106
     };
     const bPos = {
-      L1: { x: -7.84, z: -8.16 }, L2: { x: -7.84, z: -2.72 }, L3: { x: -7.84, z: 2.72 }, L4: { x: -7.84, z: 8.16 },
-      R1: { x:  7.84, z: -8.16 }, R2: { x:  7.84, z: -2.72 }, R3: { x:  7.84, z: 2.72 }, R4: { x:  7.84, z: 8.16 }
+      L1: { x: -7.84, z: -5.44 }, L2: { x: -7.84, z: 0.0 }, L3: { x: -7.84, z: 5.44 },
+      R1: { x:  7.84, z: -5.44 }, R2: { x:  7.84, z: 0.0 }, R3: { x:  7.84, z: 5.44 }
     };
     const holeX = (bx, col) => bx + colLocalX(col);
     const laneZ = (bz, lane) => bz + (ROW_LOCAL_Z[lane] || 0);
-    const ardX = -18.8, ardZ = -8.16;
-    const morseBtnX = holeX(bPos.L4.x, 50), rstBtnX = holeX(bPos.L4.x, 54), ledNX = holeX(bPos.L4.x, 58), ledCX = holeX(bPos.L4.x, 61);
+    const ardX = -18.8, ardZ = -5.44;
+    const morseBtnX = holeX(bPos.L3.x, 50), rstBtnX = holeX(bPos.L3.x, 54), ledNX = holeX(bPos.L3.x, 58), ledCX = holeX(bPos.L3.x, 61);
     const EXT_3D = {
       'EXT:CLK_4HZ':   [ardX + 1.4, BH/2 + 0.05, ardZ - 1.4],
-      'EXT:MORSE_BTN': [morseBtnX,  BH/2 + 0.05, bPos.L4.z + 1.45],
-      'EXT:RST_BTN':   [rstBtnX,    BH/2 + 0.05, bPos.L4.z + 1.45],
-      'EXT:LED_N':     [ledNX,      BH/2 + 0.05, bPos.L4.z + 0.9],
-      'EXT:LED_C':     [ledCX,      BH/2 + 0.05, bPos.L4.z + 0.9]
+      'EXT:MORSE_BTN': [morseBtnX,  BH/2 + 0.05, bPos.L3.z + 1.45],
+      'EXT:RST_BTN':   [rstBtnX,    BH/2 + 0.05, bPos.L3.z + 1.45],
+      'EXT:LED_N':     [ledNX,      BH/2 + 0.05, bPos.L3.z + 0.9],
+      'EXT:LED_C':     [ledCX,      BH/2 + 0.05, bPos.L3.z + 0.9]
     };
 
     function buildMasterRouting() {
@@ -3911,7 +4140,7 @@ void loop() {
 
       // Pre-reserve authentic power-rail seam bridges so NO signal wire ever overlaps a seam jumper!
       const xL_rail = holeX(bPos.L1.x, 61), xR_rail = holeX(bPos.R1.x, 3);
-      [-8.16, -2.72, 2.72, 8.16].forEach(bz => {
+      [-5.44, 0.0, 5.44].forEach(bz => {
         [bz + ROW_LOCAL_Z['top+'], bz + ROW_LOCAL_Z['bot+'], bz + ROW_LOCAL_Z['top-'], bz + ROW_LOCAL_Z['bot-']].forEach(rz => {
           const lo = Math.min(xL_rail, xR_rail), hi = Math.max(xL_rail, xR_rail);
           hSegments.push({ z: rz, xMin: lo, xMax: hi, wireId: -1 });
@@ -3919,7 +4148,7 @@ void loop() {
         });
       });
       [[holeX(bPos.L1.x, 3), holeX(bPos.L1.x, 4)], [holeX(bPos.R1.x, 61), holeX(bPos.R1.x, 60)]].forEach(([px, gx]) => {
-        [[-8.16, -2.72], [-2.72, 2.72], [2.72, 8.16]].forEach(([bzA, bzB]) => {
+        [[-5.44, 0.0], [0.0, 5.44]].forEach(([bzA, bzB]) => {
           const zAp = bzA + ROW_LOCAL_Z['bot+'], zBp = bzB + ROW_LOCAL_Z['top+'];
           const zAm = bzA + ROW_LOCAL_Z['bot-'], zBm = bzB + ROW_LOCAL_Z['top-'];
           vRailSegments.push({ x: px, zMin: zAp, zMax: zBp, wireId: -1 });
@@ -3936,14 +4165,11 @@ void loop() {
         R_COLS_X.push(holeX(bPos.R1.x, c));
       }
       const CENTER_CAND_X = [0.0, -0.145, 0.145, -0.29, 0.29, -0.435, 0.435];
-      for (let c = 1; c <= 13; c++) CENTER_CAND_X.push(holeX(bPos.R1.x, c));
-      [63, 62, 61, 60, 59, 58, 57, 56, 47, 46, 45, 37, 22, 21, 20].forEach(c => CENTER_CAND_X.push(holeX(bPos.L1.x, c)));
-      for (let c = 21; c <= 31; c++) CENTER_CAND_X.push(holeX(bPos.R1.x, c));
-      for (let c = 39; c <= 49; c++) CENTER_CAND_X.push(holeX(bPos.R1.x, c));
-      for (let c = 57; c <= 63; c++) CENTER_CAND_X.push(holeX(bPos.R1.x, c));
+      for (let c = 1; c <= 63; c++) CENTER_CAND_X.push(holeX(bPos.R1.x, c));
+      for (let c = 63; c >= 1; c--) CENTER_CAND_X.push(holeX(bPos.L1.x, c));
       // Append outer margin bypass lanes to R_COLS_X (R Col 64+) and CENTER seam so allocCleanVerticalX NEVER runs out of clash-free columns
-      [15.26, 15.41, 15.56, 15.71, 0.0, -0.145, 0.145, -0.29, 0.29, -0.435, 0.435].forEach(x => R_COLS_X.push(x));
-      [0.0, -0.145, 0.145, -0.29, 0.29, -0.435, 0.435].forEach(x => L_COLS_X.push(x));
+      [15.26, 15.41, 15.56, 15.71, 15.86, 16.01, 0.0, -0.145, 0.145, -0.29, 0.29, -0.435, 0.435].forEach(x => R_COLS_X.push(x));
+      [0.0, -0.145, 0.145, -0.29, 0.29, -0.435, 0.435, -15.26, -15.41, -15.56].forEach(x => L_COLS_X.push(x));
 
       function allocCleanVerticalX(candidateXs, targetX, z1, z2) {
         const zLo = Math.min(z1, z2), zHi = Math.max(z1, z2);
@@ -4042,8 +4268,8 @@ void loop() {
             }
           }
           if (outerFirst === 'strict') continue;
-          // Scan fine 0.025 offsets inside [1.35 .. 2.66] then [0.50 .. 1.35] so NO fallback ever overlaps!
-          for (const rng of [[1.35, 2.66], [0.50, 1.35], [2.66, 3.20]]) {
+          // Scan fine 0.025 offsets inside [1.35 .. 2.66], [0.50 .. 1.35], then outer board margin [2.66 .. 3.60] so NO fallback ever overlaps!
+          for (const rng of [[1.35, 2.66], [0.50, 1.35], [2.66, 3.60]]) {
             for (let off = rng[0]; off <= rng[1]; off += 0.025) {
               const cz = side === 'top' ? (bz - off) : (bz + off);
               if (!hasHClash(cz, xA, xB, 0.015) && (!enforceStub || stubIsCleanForHZ(boardId, cz, side, avoidStub))) {
@@ -4084,8 +4310,8 @@ void loop() {
         const rows = pinSide === 'top' ? ['d','c','b','a'] : ['g','h','i','j'];
         const usedSet = pinHoleUsed3D[boardId + ':' + pinSide + ':' + pinCol] || new Set();
         const bz = bPos[boardId].z;
-        // Jog sideways along an unused terminal row ONLY to a nearby (<= 8 cols) IC-free gap column gCand!
-        const icFreeCols = sideCols.filter(x => Math.abs(x - xPin) >= 0.10 && Math.abs(x - xPin) <= 8 * PITCH + 0.05 && isXFreeOfICs(x, bz - 0.5, bz + 0.5));
+        // Jog sideways along an unused terminal row ONLY to a nearby (<= 12 cols) IC-free gap column gCand!
+        const icFreeCols = sideCols.filter(x => Math.abs(x - xPin) >= 0.10 && Math.abs(x - xPin) <= 12 * PITCH + 0.05 && isXFreeOfICs(x, bz - 0.5, bz + 0.5));
         const candGxs = [...icFreeCols].sort((a, b) => Math.abs(a - xPin) - Math.abs(b - xPin));
         for (const r of rows) {
           if (usedSet.has(r)) continue;
@@ -4129,6 +4355,24 @@ void loop() {
         // 2) Zero-Stub jog sideways to ANY nearby IC-free gap column
         const jog = tryZeroStubJog(boardId, pinCol, pinSide, xPin, vx, allowSpill, sideCols);
         if (jog) return jog;
+        // 2b) Try stub-clean ANY track (inner terminal rows first) before allowing stub-clashing fallback
+        h = allocHZ(boardId, pinSide, xPin, vx, false, stub, true, false);
+        if (h) {
+          const zPin = allocPinZ3D(boardId, pinCol, pinSide, h.z);
+          if (Math.abs(zPin - h.z) < 0.02) return [[xPin, h.z], [vx, h.z]];
+          return [[xPin, zPin], [xPin, h.z], [vx, h.z]];
+        }
+        if (allowSpill) {
+          h = allocHZ(boardId, pinSide, Math.min(xPin, gx, vx), Math.max(xPin, gx, vx), true, stub, true, false);
+          if (h && h.spilled) {
+            const hStub = allocHZ(boardId, pinSide, xPin, gx, false, stub, true, false);
+            if (hStub) {
+              const zPin = allocPinZ3D(boardId, pinCol, pinSide, hStub.z);
+              if (Math.abs(zPin - hStub.z) < 0.02) return [[xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
+              return [[xPin, zPin], [xPin, hStub.z], [gx, hStub.z], [gx, h.z], [vx, h.z]];
+            }
+          }
+        }
         // 3) Final fallback (unrestricted)
         const hF = allocHZ(boardId, pinSide, Math.min(xPin, gx, vx), Math.max(xPin, gx, vx), allowSpill, stub, false, true);
         if (!hF.spilled) {
@@ -4138,7 +4382,7 @@ void loop() {
         }
         const hStubF = allocHZ(boardId, pinSide, xPin, gx, false, stub, false, true);
         const zPin = allocPinZ3D(boardId, pinCol, pinSide, hStubF.z);
-        if (Math.abs(zPin - hStubF.z) < 0.02) return [[xPin, hStubF.z], [gx, hStubF.z], [gx, h.z], [vx, hF.z]];
+        if (Math.abs(zPin - hStubF.z) < 0.02) return [[xPin, hStubF.z], [gx, hStubF.z], [gx, hF.z], [vx, hF.z]];
         return [[xPin, zPin], [xPin, hStubF.z], [gx, hStubF.z], [gx, hF.z], [vx, hF.z]];
       }
 
@@ -4194,7 +4438,7 @@ void loop() {
           const xPin = holeX(bp.x, p.col);
           const [xExt, , zExt] = EXT_3D[extKey] || [xPin, 0, bp.z];
           if (Math.abs(zExt - bp.z) > 2.6) {
-            // Cross-row external wire (e.g., L1/L3 -> L4 button panel): run vertically ONLY in an IC-free gap!
+            // Cross-row external wire (e.g., L1/L2 -> L3 button panel): run vertically ONLY in an IC-free gap!
             const sideCols = p.board[0] === 'L' ? L_COLS_X : R_COLS_X;
             const vx = allocCleanVerticalX(sideCols, Math.min(xExt, holeX(bp.x, 47)), Math.min(bp.z, zExt) - 0.5, Math.max(bp.z, zExt) + 0.5);
             const hPin = allocHZ(p.board, p.side, xPin, vx, true);
@@ -4208,7 +4452,7 @@ void loop() {
               const zPin = allocPinZ3D(p.board, p.col, p.side, hStub.z);
               legPin = (Math.abs(zPin - hStub.z) < 0.02) ? [[xPin, hStub.z], [gx, hStub.z], [gx, hPin.z], [vx, hPin.z]] : [[xPin, zPin], [xPin, hStub.z], [gx, hStub.z], [gx, hPin.z], [vx, hPin.z]];
             }
-            const hExt = allocHZ('L4', 'bot', vx, xExt, false);
+            const hExt = allocHZ('L3', 'bot', vx, xExt, false);
             const fromExt = [[xExt, zExt], [xExt, hExt.z], [vx, hExt.z]];
             pts2D = [...fromExt, ...legPin.reverse()];
           } else {
@@ -4240,14 +4484,14 @@ void loop() {
                 if (Math.abs(z2 - hRes.z) >= 0.02) pts2D.push([x2, z2]);
               } else {
                 const sideCols = p1.board[0] === 'L' ? L_COLS_X : R_COLS_X;
-                const vx = allocCleanVerticalX(sideCols, (x1 + x2) / 2, bp1.z - 2.5, bp1.z + 2.5);
+                const vx = allocCleanVerticalX(sideCols, (x1 + x2) / 2, bp1.z - 2.75, bp1.z + 2.75);
                 const leg1 = routePinToTarget(p1.board, p1.col, p1.side, x1, vx, true);
                 const leg2 = routePinToTarget(p2.board, p2.col, p2.side, x2, vx, true).reverse();
                 pts2D = [...leg1, ...leg2];
               }
             } else {
               const sideCols = p1.board[0] === 'L' ? L_COLS_X : R_COLS_X;
-              const vx = allocCleanVerticalX(sideCols, (x1 + x2) / 2, bp1.z - 2.4, bp1.z + 2.4);
+              const vx = allocCleanVerticalX(sideCols, (x1 + x2) / 2, bp1.z - 2.75, bp1.z + 2.75);
               const leg1 = routePinToTarget(p1.board, p1.col, p1.side, x1, vx, false);
               const leg2 = routePinToTarget(p2.board, p2.col, p2.side, x2, vx, false).reverse();
               pts2D = [...leg1, ...leg2];
@@ -4372,10 +4616,10 @@ void loop() {
       const remote = touchesFrom ? w.to : w.from;
       let baseLabel = '';
       if (remote === 'EXT:CLK_4HZ') baseLabel = 'STM32 PA8 (CLK 4Hz)';
-      else if (remote === 'EXT:MORSE_BTN') baseLabel = 'ปุ่ม Morse (L4 C50)';
-      else if (remote === 'EXT:RST_BTN') baseLabel = 'ปุ่ม Reset (L4 C54)';
-      else if (remote === 'EXT:LED_N') baseLabel = 'LED_N เขียว (L4 C58)';
-      else if (remote === 'EXT:LED_C') baseLabel = 'LED_C ฟ้า (L4 C61)';
+      else if (remote === 'EXT:MORSE_BTN') baseLabel = 'ปุ่ม Morse (L3 C50)';
+      else if (remote === 'EXT:RST_BTN') baseLabel = 'ปุ่ม Reset (L3 C54)';
+      else if (remote === 'EXT:LED_N') baseLabel = 'LED_N เขียว (L3 C58)';
+      else if (remote === 'EXT:LED_C') baseLabel = 'LED_C ฟ้า (L3 C61)';
       else if (Array.isArray(remote)) baseLabel = `${remote[0]} P${remote[1]} (${w.net})`;
       else baseLabel = `${String(remote)} (${w.net})`;
 
@@ -4445,7 +4689,7 @@ void loop() {
     let activeWireIdx = 0;
     let active2DLayer = 'all';
     let viewMode = 'all'; // 'all' | 'upto' | 'single'
-    let doneSet = new Set(JSON.parse(localStorage.getItem('lagus3_bb_done_v2') || '[]'));
+    let doneSet = new Set(JSON.parse(localStorage.getItem('lagus3_bb_done_v3_6b') || '[]'));
 
     function getFilteredWires(b) {
       if (active2DLayer === 'all') return b.wires;
@@ -4494,7 +4738,7 @@ void loop() {
     function renderSelectors() {
       const wrap = document.getElementById('board-selector');
       wrap.innerHTML = '';
-      const order = [0, 4, 1, 5, 2, 6, 3, 7];
+      const order = [0, 3, 1, 4, 2, 5];
       order.forEach(idx => {
         const b = BOARDS[idx];
         const doneCnt = b.wires.filter(w => doneSet.has(`W${w.id}`)).length;
@@ -4580,9 +4824,9 @@ void loop() {
         }
       });
 
-      // Draw L4 Front Demo Control Panel discrete components BEFORE wires
-      if (b.id === 'L4') {
-        const drawL4Res = (col, y1, y2, bandCol, lbl) => {
+      // Draw L3 Front Demo Control Panel discrete components BEFORE wires
+      if (b.id === 'L3') {
+        const drawL3Res = (col, y1, y2, bandCol, lbl) => {
           const rx = colX(col), ym = (y1 + y2) / 2;
           s += `<line x1="${rx}" y1="${y1}" x2="${rx}" y2="${y2}" stroke="#94a3b8" stroke-width="2" />`;
           s += `<rect x="${rx-4}" y="${ym-11}" width="8" height="22" rx="3" fill="#d9b382" stroke="#92400e" stroke-width="1" />`;
@@ -4600,17 +4844,17 @@ void loop() {
         s += `<text x="${colX(54)}" y="${ROW_Y.j+16}" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a" class="mono">RST'</text>`;
 
         // Pull-down/up 10kΩ resistors (Col 51 g..bot-, Col 55 g..bot+) & 0.1µF debounce cap (Col 52 i)
-        drawL4Res(51, ROW_Y.g, ROW_Y['bot-'], '#f97316', '10k');
-        drawL4Res(55, ROW_Y.g, ROW_Y['bot+'], '#f97316', '10k');
+        drawL3Res(51, ROW_Y.g, ROW_Y['bot-'], '#f97316', '10k');
+        drawL3Res(55, ROW_Y.g, ROW_Y['bot+'], '#f97316', '10k');
         s += `<ellipse cx="${colX(52)}" cy="${ROW_Y.i}" rx="6.5" ry="9" fill="#0284c7" stroke="#0369a1" stroke-width="1.2" />`;
         s += `<text x="${colX(52)+9}" y="${ROW_Y.i+3}" font-size="8" font-weight="700" fill="#0369a1" class="mono">0.1µF</text>`;
 
         // 330Ω Resistors + LED_N (Col 58 f..j) & LED_C (Col 61 f..j)
-        drawL4Res(58, ROW_Y.f, ROW_Y.j, '#b45309', '330Ω');
+        drawL3Res(58, ROW_Y.f, ROW_Y.j, '#b45309', '330Ω');
         s += `<circle cx="${colX(58)}" cy="${ROW_Y.i}" r="8.5" fill="#10b981" stroke="#047857" stroke-width="1.5" />`;
         s += `<text x="${colX(58)}" y="${ROW_Y.j+16}" text-anchor="middle" font-size="9" font-weight="800" fill="#047857" class="mono">LED_N</text>`;
 
-        drawL4Res(61, ROW_Y.f, ROW_Y.j, '#b45309', '330Ω');
+        drawL3Res(61, ROW_Y.f, ROW_Y.j, '#b45309', '330Ω');
         s += `<circle cx="${colX(61)}" cy="${ROW_Y.i}" r="8.5" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5" />`;
         s += `<text x="${colX(61)}" y="${ROW_Y.j+16}" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1" class="mono">LED_C</text>`;
       }
@@ -4728,7 +4972,7 @@ void loop() {
 
       const doneCnt = b.wires.filter(w => doneSet.has(`W${w.id}`)).length;
       const totalDone = VERIFIED.wires.filter(w => doneSet.has(`W${w.id}`)).length;
-      document.getElementById('progress-badge').textContent = `บอร์ด ${b.id}: ${doneCnt}/${b.wires.length} • รวมทั้ง 8 บอร์ด: ${totalDone}/${VERIFIED.wires.length} เส้น`;
+      document.getElementById('progress-badge').textContent = `บอร์ด ${b.id}: ${doneCnt}/${b.wires.length} • รวมทั้ง 6 บอร์ด: ${totalDone}/${VERIFIED.wires.length} เส้น`;
 
       if (!list.length) {
         banner.innerHTML = `<div class="sb-main">ไม่มีสายในกลุ่มที่เลือกบนบอร์ด ${b.id} — ลองเลือก "แสดงทุกกลุ่มสาย"</div>`;
@@ -4805,7 +5049,7 @@ void loop() {
     function set2DLayer(l) { active2DLayer = l; activeWireIdx = 0; renderAll(); }
     function toggleDone(key) {
       if (doneSet.has(key)) doneSet.delete(key); else doneSet.add(key);
-      localStorage.setItem('lagus3_bb_done_v2', JSON.stringify([...doneSet]));
+      localStorage.setItem('lagus3_bb_done_v3_6b', JSON.stringify([...doneSet]));
       renderAll();
     }
     function toggleDoneCurrent() {
@@ -4979,7 +5223,7 @@ void loop() {
     // INTERACTIVE 3D 6-BOARD (3x2 TIGHTLY SNAPPED) — COLLISION-FREE ROUTER
     // WITH 90° RECTANGULAR BRIDGE-OVERS (┌──┐) & CLICK-TO-HIGHLIGHT FOCUS!
     // =========================================================================
-    let camTheta = 0.34, camPhi = 0.74, camDist = 37, camTarget = { x: 0, y: 0, z: 0 };
+    let camTheta = 0.34, camPhi = 0.74, camDist = 33, camTarget = { x: 0, y: 0, z: 0 };
     let autoRot = false, threeReady = false, focus3DMode = false, selected3DWireId = 1;
     const layerGroups3D = {};
     const wireMeshesById = {};
@@ -4993,36 +5237,36 @@ void loop() {
       'L1-U1': 'MORSE_NOT (+ Schmitt Trigger กันเด้ง)',
       'L1-U2': 'RX_FF (7474)',
       'L1-U3': 'PRESS_COUNT (74161)',
-      'L2-U1': 'PAUSE_COUNT (74161)',
-      'L2-U2': 'DASH_NOT, PAUSE_NOT, X1_NOT, X0_NOT',
-      'L2-U3': 'RELEASE_PULSE, DASH_PULSE, DOT_PULSE',
-      'L3-U1': 'PRESS_CLEAR, CODE_X1, CODE_X0',
-      'L3-U2': 'IN_00_GATE, IN_01_GATE, IN_10_GATE, IN_11_GATE',
-      'L3-U3': 'STATE_FF (74175)',
-      'L4-U1': 'STATE_DECODER (74138)',
-      'L4-U2': 'S0_N, S1_N, S2_N, S3_N, S4_N, S5_N',
-      'L4-U3': 'S6_N (LED_N), S7_N (LED_C)',
+      'L1-U4': 'PAUSE_COUNT (74161)',
+      'L2-U1': 'DASH_NOT, PAUSE_NOT, X1_NOT, X0_NOT',
+      'L2-U2': 'RELEASE_PULSE, DASH_PULSE, DOT_PULSE',
+      'L2-U3': 'PRESS_CLEAR, CODE_X1, CODE_X0',
+      'L2-U4': 'IN_00_GATE, IN_01_GATE, IN_10_GATE, IN_11_GATE',
+      'L3-U1': 'STATE_FF (74175)',
+      'L3-U2': 'STATE_DECODER (74138)',
+      'L3-U3': 'S0_N, S1_N, S2_N, S3_N, S4_N, S5_N',
+      'L3-U4': 'S6_N (LED_N), S7_N (LED_C)',
       'R1-U1': 'D0_00_STATES + D0_11_STATES',
       'R1-U2': 'D0_01_STATES_A + D0_01_STATES_B',
       'R1-U3': 'D0_00N, D0_01N, D0_11N',
-      'R2-U1': 'D0_01_STATES + D0_OR',
-      'R2-U2': 'D1_00_STATES',
-      'R2-U3': 'D1_11_STATES (แชร์แทน D2_11_STATES)',
-      'R3-U1': 'D1_00N, D1_01N, D1_10N, D1_11N',
-      'R3-U2': 'D1_OR',
-      'R3-U3': 'D2_00_STATES',
-      'R4-U1': 'D2_10_STATES',
-      'R4-U2': 'D2_00N, D2_01N, D2_10N, D2_11N',
-      'R4-U3': 'D2_OR'
+      'R1-U4': 'D0_01_STATES + D0_OR',
+      'R2-U1': 'D1_00_STATES',
+      'R2-U2': 'D1_11_STATES (แชร์แทน D2_11_STATES)',
+      'R2-U3': 'D1_00N, D1_01N, D1_10N, D1_11N',
+      'R2-U4': 'D1_OR',
+      'R3-U1': 'D2_00_STATES',
+      'R3-U2': 'D2_10_STATES',
+      'R3-U3': 'D2_00N, D2_01N, D2_10N, D2_11N',
+      'R3-U4': 'D2_OR'
     };
 
     function setCamPreset(p) {
       autoRot = false;
       document.getElementById('btn-autorot').textContent = '🔄 หมุนโชว์';
-      if (p === 'iso') { camTheta = 0.34; camPhi = 0.74; camDist = 37; camTarget = { x: 0, y: 0, z: 0 }; }
-      else if (p === 'top') { camTheta = 0.001; camPhi = 0.05; camDist = 40; camTarget = { x: 0, y: 0, z: 0 }; }
-      else if (p === 'demo') { camTheta = 0.22; camPhi = 0.62; camDist = 13; camTarget = { x: -3.2, y: 0, z: 8.2 }; }
-      else if (p === 'stm32' || p === 'arduino') { camTheta = -0.35; camPhi = 0.68; camDist = 15; camTarget = { x: -12.6, y: 0, z: -8.2 }; }
+      if (p === 'iso') { camTheta = 0.34; camPhi = 0.74; camDist = 33; camTarget = { x: 0, y: 0, z: 0 }; }
+      else if (p === 'top') { camTheta = 0.001; camPhi = 0.05; camDist = 35; camTarget = { x: 0, y: 0, z: 0 }; }
+      else if (p === 'demo') { camTheta = 0.22; camPhi = 0.62; camDist = 13; camTarget = { x: -3.2, y: 0, z: 5.44 }; }
+      else if (p === 'stm32' || p === 'arduino') { camTheta = -0.35; camPhi = 0.68; camDist = 15; camTarget = { x: -12.6, y: 0, z: -5.44 }; }
     }
     function toggleAutoRotate() {
       autoRot = !autoRot;
@@ -5088,7 +5332,7 @@ void loop() {
 
       // ESD Workbench Mat
       const matMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(46, 0.4, 27),
+        new THREE.BoxGeometry(46, 0.4, 21),
         new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 })
       );
       matMesh.position.set(-1.5, -0.55, 0);
@@ -5329,8 +5573,8 @@ void loop() {
         });
       });
 
-      // Dovetail interlocking clips for 8 snapped boards (4x2)
-      [-8.16, -2.72, 2.72, 8.16].forEach(cz => {
+      // Dovetail interlocking clips for 6 snapped boards (3x2)
+      [-5.44, 0, 5.44].forEach(cz => {
         [-1.6, 1.6].forEach(dz => {
           const clip = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.3, 0.45), clipMat);
           clip.position.set(0, 0, cz + dz);
@@ -5338,7 +5582,7 @@ void loop() {
         });
       });
       [-7.84, 7.84].forEach(cx => {
-        [-5.44, 0, 5.44].forEach(cz => {
+        [-2.72, 2.72].forEach(cz => {
           [-4.5, 0, 4.5].forEach(dx => {
             const clip = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.16), clipMat);
             clip.position.set(cx + dx, 0, cz);
@@ -5400,8 +5644,8 @@ void loop() {
       bpGroup.add(pwrLedMesh);
       scene.add(bpGroup);
 
-      // 3D FRONT DEMO CONTROL PANEL ON BOARD L4 (Wide Open Cols 50..61!)
-      const l3 = bPos.L4;
+      // 3D FRONT DEMO CONTROL PANEL ON BOARD L3 (Wide Open Cols 50..61!)
+      const l3 = bPos.L3;
       const btnBaseMat = new THREE.MeshStandardMaterial({ color: 0x334155 });
       const morseBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.35, 14), new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3 }));
       morseBtn.position.set(morseBtnX, BH/2 + 0.36, l3.z + 1.1);
@@ -5433,7 +5677,7 @@ void loop() {
       ledCLight.position.copy(ledCMesh.position).add(new THREE.Vector3(0, 0.3, 0));
       scene.add(ledCLight);
 
-      // 3D Discrete Resistors (2x 330Ω for LEDs + 2x 10kΩ for Buttons) & Debounce Cap on L4!
+      // 3D Discrete Resistors (2x 330Ω for LEDs + 2x 10kΩ for Buttons) & Debounce Cap on L3!
       function add3DResistor(col, zStart, zEnd, bandColorHex) {
         const rx = holeX(l3.x, col);
         const zMid = (zStart + zEnd) / 2;
@@ -5480,9 +5724,9 @@ void loop() {
 
       // Short authentic power-rail bridge jumpers placed flat on yRailFlat & registered BEFORE Pass 2 so cross-board wires bridge cleanly over them!
       const pwrGrp = layerGroups3D.power || scene;
-      // 1) Center horizontal seam bridges linking EXACT power-rail holes (L Col 61 <-> R Col 3)
+      // 1) Center horizontal seam bridges linking EXACT power-rail holes (L Col 61 <-> R Col 3 across 3 rows = 12 wires)
       const xL_rail = holeX(bPos.L1.x, 61), xR_rail = holeX(bPos.R1.x, 3);
-      [-8.16, -2.72, 2.72, 8.16].forEach(bz => {
+      [-5.44, 0.0, 5.44].forEach(bz => {
         [bz + ROW_LOCAL_Z['top+'], bz + ROW_LOCAL_Z['bot+']].forEach(rz => {
           add3DWire(pwrGrp, [[xL_rail, yPin, rz], [xL_rail, yRailFlat, rz], [xR_rail, yRailFlat, rz], [xR_rail, yPin, rz]], 0xdc2626, 0.056);
           hSegments.push({ z: rz, xMin: Math.min(xL_rail, xR_rail), xMax: Math.max(xL_rail, xR_rail), wireId: -1 });
@@ -5492,13 +5736,13 @@ void loop() {
           hSegments.push({ z: rz, xMin: Math.min(xL_rail, xR_rail), xMax: Math.max(xL_rail, xR_rail), wireId: -1 });
         });
       });
-      // 2) Short vertical seam bridges linking EXACT power-rail holes between L1..L4 and R1..R4
+      // 2) Short vertical seam bridges linking EXACT power-rail holes between L1..L3 and R1..R3 (8 wires -> total 20 seam bridges!)
       const vRailPairs = [
         [holeX(bPos.L1.x, 3), holeX(bPos.L1.x, 4)],
         [holeX(bPos.R1.x, 61), holeX(bPos.R1.x, 60)]
       ];
       vRailPairs.forEach(([px, gx]) => {
-        [[-8.16, -2.72], [-2.72, 2.72], [2.72, 8.16]].forEach(([bzA, bzB]) => {
+        [[-5.44, 0.0], [0.0, 5.44]].forEach(([bzA, bzB]) => {
           const zA_p = bzA + ROW_LOCAL_Z['bot+'], zB_p = bzB + ROW_LOCAL_Z['top+'];
           const zA_m = bzA + ROW_LOCAL_Z['bot-'], zB_m = bzB + ROW_LOCAL_Z['top-'];
           add3DWire(pwrGrp, [[px, yPin, zA_p], [px, yRailFlat, zA_p], [px, yRailFlat, zB_p], [px, yPin, zB_p]], 0xdc2626, 0.056);
@@ -6026,30 +6270,31 @@ void loop() {
         }
         rows.push([w.id || ('W' + (idx + 1)), 'Schematic (232)', w.board || 'Cross', w.color || '', w.net || '', fmtEndpoint(w.from), fmtEndpoint(w.to), lenCm, w.note || '']);
       });
-      // 16 Horizontal seam bridges (L Col 61 <-> R Col 3 across L1-R1..L4-R4)
-      ['L1↔R1', 'L2↔R2', 'L3↔R3', 'L4↔R4'].forEach(pair => {
+      // 12 Horizontal seam bridges (L Col 61 <-> R Col 3 across L1-R1..L3-R3)
+      ['L1↔R1', 'L2↔R2', 'L3↔R3'].forEach(pair => {
         ['top+ (+5V)', 'top- (GND)', 'bot+ (+5V)', 'bot- (GND)'].forEach((rail, ri) => {
-          rows.push(['SEAM-H', 'Inter-Board Rail (28)', pair, ri % 2 === 0 ? 'red' : 'black', rail.includes('+5V') ? 'VCC' : 'GND', pair.split('↔')[0] + ' Col 61 ' + rail, pair.split('↔')[1] + ' Col 3 ' + rail, '2.5', 'เชื่อมรางไฟซ้าย-ขวา']);
+          rows.push(['SEAM-H', 'Inter-Board Rail (20)', pair, ri % 2 === 0 ? 'red' : 'black', rail.includes('+5V') ? 'VCC' : 'GND', pair.split('↔')[0] + ' Col 61 ' + rail, pair.split('↔')[1] + ' Col 3 ' + rail, '2.5', 'เชื่อมรางไฟซ้าย-ขวา']);
         });
       });
-      // 12 Vertical seam bridges (L1..L4 & R1..R4)
-      ['L1↔L2', 'L2↔L3', 'L3↔L4', 'R1↔R2', 'R2↔R3', 'R3↔R4'].forEach(pair => {
-        rows.push(['SEAM-V+', 'Inter-Board Rail (28)', pair, 'red', 'VCC', pair.split('↔')[0] + ' bot+', pair.split('↔')[1] + ' top+', '2.5', 'เชื่อมราง +5V บน-ล่าง']);
-        rows.push(['SEAM-V-', 'Inter-Board Rail (28)', pair, 'black', 'GND', pair.split('↔')[0] + ' bot-', pair.split('↔')[1] + ' top-', '2.5', 'เชื่อมราง GND บน-ล่าง']);
+      // 8 Vertical seam bridges (L1..L3 & R1..R3)
+      ['L1↔L2', 'L2↔L3', 'R1↔R2', 'R2↔R3'].forEach(pair => {
+        rows.push(['SEAM-V+', 'Inter-Board Rail (20)', pair, 'red', 'VCC', pair.split('↔')[0] + ' bot+', pair.split('↔')[1] + ' top+', '2.5', 'เชื่อมราง +5V บน-ล่าง']);
+        rows.push(['SEAM-V-', 'Inter-Board Rail (20)', pair, 'black', 'GND', pair.split('↔')[0] + ' bot-', pair.split('↔')[1] + ' top-', '2.5', 'เชื่อมราง GND บน-ล่าง']);
       });
       // 2 External STM32 / 5V Phone Charger leads
       rows.push(['PWR-STM32-CLK', 'External (2)', 'STM32→L1', 'yellow', 'CLK_4HZ', 'STM32 PA8 (Open-Drain + R 1kΩ→+5V)', 'L1-U2 Pin 3 / CLK Bus', '12.0', 'แฟลชนอกวงจรก่อนด้วย ST-LINK V2 (ห้ามต่อคอม!) + R 1kΩ ดึง PA8 ขึ้น +5V']);
       rows.push(['PWR-5V-ADAPTER', 'External (2)', 'Charger→Rails', 'red/black', '+5V / GND', 'หัวชาร์จมือถือ 5V Breakout', 'ราง +5V / Common GND', '12.0', 'แหล่งจ่ายหลัก 5V แยกจากคอมพิวเตอร์ 100%']);
-      // 19 Optional split-rail jumpers (Col 30 <-> Col 31 for MB-102 split power rails)
+      // 18 Optional split-rail jumpers (Col 30 <-> Col 31 across 6 boards)
       const splitRails = [
-        ['L1', 'top+'], ['L1', 'top-'], ['L1', 'bot+'], ['L1', 'bot-'],
+        ['L1', 'top+'], ['L1', 'top-'], ['L1', 'bot-'],
         ['L2', 'top+'], ['L2', 'top-'], ['L2', 'bot-'],
-        ['L3', 'top+'], ['L3', 'top-'], ['L3', 'bot+'], ['L3', 'bot-'],
-        ['L4', 'top+'], ['L4', 'bot+'], ['L4', 'bot-'],
-        ['R1', 'top+'], ['R2', 'bot+'], ['R3', 'top+'], ['R4', 'top+'], ['R4', 'bot-']
+        ['L3', 'top+'], ['L3', 'bot+'], ['L3', 'bot-'],
+        ['R1', 'top+'], ['R1', 'top-'], ['R1', 'bot-'],
+        ['R2', 'top+'], ['R2', 'top-'], ['R2', 'bot-'],
+        ['R3', 'top+'], ['R3', 'top-'], ['R3', 'bot-']
       ];
       splitRails.forEach(([bd, rl], i) => {
-        rows.push(['SPLIT-' + (i + 1), 'Split-Rail Check (19)', bd, rl.includes('+') ? 'red' : 'black', rl.includes('+') ? 'VCC' : 'GND', `${bd} ${rl} ซีกซ้าย`, `${bd} ${rl} ซีกขวา`, '1.5', 'วัดมัลติมิเตอร์รางไฟก่อน! ถ้าถึงกันตลอดแนวอยู่แล้ว ไม่ต้องตัด/เสียบเส้นนี้']);
+        rows.push(['SPLIT-' + (i + 1), 'Split-Rail Check (18)', bd, rl.includes('+') ? 'red' : 'black', rl.includes('+') ? 'VCC' : 'GND', `${bd} ${rl} ซีกซ้าย`, `${bd} ${rl} ซีกขวา`, '1.5', 'วัดมัลติมิเตอร์รางไฟก่อน! ถ้าถึงกันตลอดแนวอยู่แล้ว ไม่ต้องตัด/เสียบเส้นนี้']);
       });
 
       const csvContent = '\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n');
@@ -6082,10 +6327,10 @@ void loop() {
       }
       // 2) 4-Stage Bring-Up Testing Checklist (persisted in localStorage)
       const stages = [
-        { id: 'st1', title: 'ด่าน 1: วัดรางไฟ 19 จุด + ต่อ 5V หัวชาร์จ + 24 IC (ยังไม่ต่อสายสัญญาณ)', desc: 'วัดรางบนบอร์ดเปล่าว่าขาดตรงกลางไหม (ถ้าขาดใส่ 19 เส้น, ไม่ขาดตัด 262 เส้น) + ใส่ C 0.1µF ชิดขา VCC/GND จริง → จ่าย 5V จากหัวชาร์จมือถือ (ห้ามต่อคอม!) วัดได้ ~5.0V และไม่มี IC ร้อน' },
-        { id: 'st2', title: 'ด่าน 2: ทดสอบ Stage 1 (บอร์ด L1 + L2 + STM32 PA8 4Hz + R 1kΩ + วัดก่อน/หลัง 74HC14)', desc: 'แฟลช STM32 นอกวงจรผ่าน ST-LINK V2 แล้วถอดออก → ต่อ PA8 + R 1kΩ→+5V + เช็กคลื่นก่อน/หลัง 74HC14 (L1-U1 P1 vs P4) และ X1/X0 (L3-U1 P6/P8) ให้ได้ 01 / 10 / 11' },
-        { id: 'st3', title: 'ด่าน 3: ทดสอบ Core State (บอร์ด L3 + L4 + แผงหน้าปัด)', desc: 'เช็กว่า 74HC175 (หรือ 74LS175) รีเซตเป็น S0 (000) ได้จริง และลองจัมป์ทดสอบ Y6N / Y7N ว่า LED_N (เขียว) กับ LED_C (ฟ้า) ติดสว่างชัดเจน' },
-        { id: 'st4', title: 'ด่าน 4: ต่อฝั่งขวาครบ (R1–R4: D0, D1, D2) → ทดสอบจริงเต็มระบบ!', desc: 'กด N (— •) รอ 8→9 CLK → LED_N ติดค้าง • กด C (— • — •) ต่อเลย → ขอบแรกดับ N แล้วเข้า S1 ก่อนติด LED_C ค้าง • กด E (•) → ไฟดับทั้งคู่!' }
+        { id: 'st1', title: 'ด่าน 1: วัดรางไฟ 18 จุดบน 6 บอร์ด + ต่อ 5V หัวชาร์จ + 24 IC (ยังไม่ต่อสายสัญญาณ)', desc: 'วัดรางบนบอร์ดเปล่าว่าขาดตรงกลางไหม (ถ้าขาดใส่ 18 เส้น, ไม่ขาดตัด 254 เส้น) + ใส่ C 0.1µF ชิดขา VCC/GND จริง → จ่าย 5V จากหัวชาร์จมือถือ (ห้ามต่อคอม!) วัดได้ ~5.0V และไม่มี IC ร้อน' },
+        { id: 'st2', title: 'ด่าน 2: ทดสอบ Stage 1 (บอร์ด L1 + L2 + STM32 PA8 4Hz + R 1kΩ + วัดก่อน/หลัง 74HC14)', desc: 'แฟลช STM32 นอกวงจรผ่าน ST-LINK V2 แล้วถอดออก → ต่อ PA8 + R 1kΩ→+5V + เช็กคลื่นก่อน/หลัง 74HC14 (L1-U1 P1 vs P4) และ X1/X0 (L2-U3 P6/P8) ให้ได้ 01 / 10 / 11' },
+        { id: 'st3', title: 'ด่าน 3: ทดสอบ Core State + แผงหน้าปัด (บอร์ด L3)', desc: 'เช็กว่า 74HC175 (L3-U1) รีเซตเป็น S0 (000) ได้จริง และลองจัมป์ทดสอบ Y6N / Y7N (L3-U2) ว่า LED_N (เขียว) กับ LED_C (ฟ้า) ติดสว่างชัดเจน' },
+        { id: 'st4', title: 'ด่าน 4: ต่อฝั่งขวาครบ (R1=D0, R2=D1, R3=D2) → ทดสอบจริงเต็มระบบ!', desc: 'กด N (— •) รอ 8→9 CLK → LED_N ติดค้าง • กด C (— • — •) ต่อเลย → ขอบแรกดับ N แล้วเข้า S1 ก่อนติด LED_C ค้าง • กด E (•) → ไฟดับทั้งคู่!' }
       ];
       const saved = new Set(JSON.parse(localStorage.getItem('lagus3_bringup_done') || '[]'));
       const bl = document.getElementById('bringup-list');
