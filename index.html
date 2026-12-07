@@ -1210,7 +1210,7 @@
                   <td>กดคร่อม <code>1–3 ขอบ</code><br /><small>(~250–750 ms • 500ms ≈ 2 ขอบ)</small></td>
                   <td>กดคร่อม <code>≥4 ขอบ</code><br /><small>(ขอบที่ 4 ราว 750–1,000 ms; 900 ms อาจคร่อม 3 หรือ 4 ขอบตามเฟส)</small></td>
                   <td>ว่างครบ <code>8 ขอบ</code> → <code>QD=1</code><br /><small>(~1.75–2.00 s) รับ END ขอบที่ 9</small></td>
-                  <td>ใช้กับ <strong>STM32 (<code>PA8</code>) 4 Hz + <code>74HCT</code> + <code>74LS</code></strong> บน Breadboard จริง <strong>ไม่ต้องแก้สายใน <code>LAGUS3.bdf</code></strong></td>
+                  <td>ใช้กับ <strong>STM32 (<code>PA8</code> Open-Drain + R 1kΩ → +5V) 4 Hz + <code>74HC</code> ล้วน</strong> (หรือ <code>74LS</code>) บน Breadboard จริง <strong>ไม่ต้องแก้สายใน <code>LAGUS3.bdf</code></strong></td>
                 </tr>
                 <tr>
                   <td><strong>แบบ 2 (ปรับช่วงตัดกลาง 720ms)</strong></td>
@@ -1455,7 +1455,7 @@
                 <td class="mono">6:00 – 6:40</td>
                 <td><strong>ช่วงที่ 6: สรุปการต่อ Breadboard &amp; ปิดการนำเสนอ</strong><br /><button type="button" class="btn btn-sm" style="margin-top:4px;" onclick="switchTab('tab-breadboard')">🧩 เปิด Tab 8: Breadboard</button></td>
                 <td>
-                  <div class="script-box">"สำหรับการต่อบน Breadboard 8 แผ่นจริง วงจรใช้ IC 24 ตัว (<strong><code>74LS</code> 5 ตัว + <code>74HCT</code> 19 ตัว</strong> เพื่อให้รับ Clock <strong><code>4 Hz</code> 3.3V จาก STM32 ขา <code>PA8</code></strong> ได้ตรงโดยไม่ต้องมี Level Shifter) จ่ายไฟ 5V จากหัวชาร์จโทรศัพท์แยกจากคอมพิวเตอร์, แยกเกณฑ์เป็นจำนวนขอบ Clock (<code>1–3 ขอบ = DOT, ≥4 ขอบ = DASH, ว่าง 8→9 ขอบ = END</code>), วัดรางไฟ 19 จุดก่อนตัดสาย (281 หรือ 262 เส้น), ใส่ <code>C 0.1µF</code> ชิดขาไฟทุก IC และขับ LED Active-LOW ผ่าน <code>74HCT04 + 330Ω</code> ครับ เชิญอาจารย์ซักถามได้เลยครับ"</div>
+                  <div class="script-box">"สำหรับการต่อบน Breadboard 8 แผ่นจริง วงจรใช้ IC 24 ตัว (แนะนำชุด <strong><code>74HC</code> ล้วน 24 ตัว</strong> ใช้ของเดิมที่มี <code>74HC04/74HC74</code> ได้เลย และใช้ STM32 ขา <strong><code>PA8</code> Open-Drain + R <code>1kΩ</code> Pull-up ขึ้น <code>+5V</code></strong> 1 ตัว เพื่อปล่อย Clock 4 Hz สวิงเต็ม <code>0–5V</code> หรือเลือกใช้ <code>74LS</code> ล้วนก็ได้ครับ) แฟลช STM32 ผ่าน ST-LINK V2 นอกวงจรแล้วถอดออก จ่ายไฟ 5V จากหัวชาร์จโทรศัพท์แยกจากคอม, แยกเกณฑ์ตามขอบ Clock (<code>1–3 ขอบ = DOT, ≥4 ขอบ = DASH, ว่าง 8→9 ขอบ = END</code>), วัดรางไฟ 19 จุดก่อนตัดสาย (281 หรือ 262 เส้น), ใส่ <code>C 0.1µF</code> ชิดขาไฟทุก IC และขับ LED Active-LOW ผ่าน <code>74HC04/74LS04 + 330Ω</code> ครับ เชิญอาจารย์ซักถามได้เลยครับ"</div>
                 </td>
               </tr>
             </tbody>
@@ -1522,7 +1522,7 @@
           <div>
             <h2 style="color:#fff; margin-bottom:6px;">🧩 8.1 ผังต่อ Breadboard จริง 8 แผ่น (4×2) • 24 IC • 232 เส้น (ตรง Quartus LAGUS3.bdf 100%)</h2>
             <p style="margin:0; color:#cbd5e1; font-size:0.92rem;">
-              ตรวจสอบระดับขาจริงครบทุกตัว: <strong style="color:#fde047;">24 IC (74LS 5 ตัว + 74HCT 19 ตัว) • 232 เส้นหลัก (ใบตัดสาย 281 หรือ 262 เส้น) • STM32 PA8 (4 Hz) + หัวชาร์จ 5V แยกคอม</strong><br />
+              ตรวจสอบระดับขาจริงครบทุกตัว: <strong style="color:#fde047;">24 IC (74HC ล้วนหรือผสม 74LS — ซื้อเพิ่มเฉพาะตัวที่ขาด!) • 232 เส้นหลัก (ใบตัดสาย 281 หรือ 262 เส้น) • STM32 PA8 (Open-Drain + R 1kΩ → +5V) + ST-LINK V2 + หัวชาร์จ 5V</strong><br />
               0 IC-Body Crossings • 0 Parallel Overlaps • สายข้ามบอร์ด 2D แสดงเส้นประตรงกับ 3D • พร้อมปุ่มโหลดใบตัดสาย CSV &amp; โค้ด <code>stm32_clock_4hz.ino</code>
             </p>
           </div>
@@ -1543,10 +1543,10 @@
           <div class="img-cap">คลิกที่ภาพเพื่อขยายเต็มจอ • ครบทั้ง 24 IC, ชื่อตรงจาก Quartus (LAGUS3.bdf), ตำแหน่งคอลัมน์ และตารางสรุปรายการซื้อจริง</div>
         </div>
         <div class="callout green" style="margin-top:12px; margin-bottom:0;">
-          <strong>📌 สรุปข้อควรจำก่อนซื้อ IC และลงมือเสียบสายจริง (STM32 + หัวชาร์จ 5V + 74HCT):</strong>
+          <strong>📌 สรุปข้อควรจำก่อนซื้อ IC และลงมือเสียบสายจริง (STM32 + ST-LINK V2 + หัวชาร์จ 5V • ใช้เฉพาะ <code>74HC / 74LS</code>):</strong>
           <ul style="margin:6px 0 0; padding-left:20px;">
-            <li><strong>สั่งซื้อเกตลอจิกเป็นตระกูล <code>74HCT</code> (19 ตัว) คู่กับ <code>74LS</code> (5 ตัว):</strong> <code>74HCT</code> ใช้ไฟ <code>5V</code> แต่รับลอจิก HIGH ที่ <code>≥ 2.0V</code> จึงรับสัญญาณ <code>3.3V</code> จาก STM32 <code>PA8</code> และจาก <code>74LS (~3.4V)</code> ได้โดยตรง ไม่ต้องต่อ Level Shifter! (<strong>อย่าเผลอซื้อ <code>74HC</code> ธรรมดา</strong>)</li>
-            <li><strong>กฎความปลอดภัย STM32 (ตามคำเตือนอาจารย์):</strong> แฟลชโค้ด 4 Hz ผ่าน <strong>ST-LINK/V2</strong> นอกวงจรก่อนแล้วถอด ST-LINK ออก — <strong>ขณะต่อวงจรใช้งาน ห้ามเสียบสาย USB คอมพิวเตอร์หรือ ST-LINK เด็ดขาด</strong> ให้จ่ายไฟ <code>+5V</code> จากหัวชาร์จโทรศัพท์เท่านั้น!</li>
+            <li><strong>ใช้ชุด <code>74HC</code> ล้วน 24 ตัว (ไม่ต้องซื้อ 74HCT!):</strong> ใช้ <code>74HC04</code> (3/5 ตัว) + <code>74HC74</code> (1/3 ตัว) ที่มีอยู่แล้วได้ทันที ซื้อเพิ่มเฉพาะตัวที่ขาด (20 ตัว: <code>74HC32×10, 74HC08×5, 74HC161×2, 74HC175×1, 74HC138×1, 74HC14×1</code> — หรือใช้ <code>74LS32</code> เดิม 3 ตัว + R 2.2kΩ 4 จุด) และต่อ <strong>R <code>1kΩ</code> 1 ตัว Pull-up ขา <code>PA8</code> (Open-Drain) ขึ้น <code>+5V</code></strong> เพื่อให้ Clock 4 Hz สวิงเต็ม <code>0–5V</code> เข้า <code>74HC</code> (หรือสลับเป็น <code>74LS</code> ล้วนก็ได้)</li>
+            <li><strong>กฎความปลอดภัย STM32 + ST-LINK V2 (ตามคำเตือนอาจารย์):</strong> แฟลชโค้ด 4 Hz นอกวงจรผ่าน <strong>ST-LINK V2</strong> ให้เสร็จก่อนแล้ว<strong>ถอด ST-LINK ออกทั้งหมด</strong> — <strong>ขณะต่อวงจรใช้งาน ห้ามเสียบสาย USB คอมพิวเตอร์หรือ ST-LINK เด็ดขาด</strong> ให้จ่ายไฟ <code>+5V</code> จากหัวชาร์จโทรศัพท์เท่านั้น!</li>
             <li><strong>วัดรางไฟ 19 จุดก่อนตัดสาย (281 vs 262 เส้น) &amp; ตำแหน่ง C 0.1µF:</strong> วัดรางบอร์ดเปล่าทั้ง 19 จุดก่อน (ถ้ารางต่อถึงกันตลอดแนว ไม่ต้องเสียบ 19 เส้นกลางราง จะเหลือตัดจริง <strong>262 เส้น</strong>) ส่วน <code>C 0.1µF</code> ในภาพเป็นตำแหน่งเชิงสัญลักษณ์ ให้เสียบชิดขา <code>VCC–GND</code> จริงทุก IC</li>
           </ul>
         </div>
@@ -1590,7 +1590,7 @@
       <div class="card" style="background:linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);border:1.5px solid #93c5fd;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
           <div>
-            <span class="badge badge-blue">Task 5 • Intro + 14 สเต็ป • ตรง LAGUS3.bdf, VCD และ Breadboard STM32+74HCT 100%</span>
+            <span class="badge badge-blue">Task 5 • Intro + 14 สเต็ป • ตรง LAGUS3.bdf, VCD และ Breadboard STM32 + 74HC/74LS 100%</span>
             <h2 style="margin:6px 0 4px;">9. 🎬 Introduction + สคริปต์วิดีโอ 14 สเต็ป (ID 42: N และ C)</h2>
             <p style="margin:0;color:#475569;">แยกชัดทุกการ์ด (Intro + Step 1–14): <strong>📖 กล่องเจาะลึก (ไว้อ่านเก็ตให้ขาดก่อน)</strong> + <strong>🎙️ บทพูดกระชับ (สั้น คล่อง ตรงสิ่งที่จะทำหน้ากล้องจริง)</strong></p>
           </div>
@@ -1638,7 +1638,7 @@
           <ul style="padding-left:20px;margin:0 0 12px;line-height:1.65;color:#334155;">
             <li><strong>PDF 1 — สมการ Left Box (+ State Diagram/Table/ลดรูป):</strong> หน้าสรุปสมการ <code>D2, D1, D0, LED_N, LED_C</code> จาก Step 1–4</li>
             <li><strong>PDF 2 — ผังวงจร Left Box:</strong> รูป Schematic แปลงสมการเป็นเกตจาก Step 5 (ไม่ใช้ MUX/DEMUX)</li>
-            <li><strong>PDF 3 — ผังวงจร Right Box:</strong> Timing Interface (<code>74HCT14 + 74LS74 RX_FF + 2× 74LS161</code> Self-Clamp)</li>
+            <li><strong>PDF 3 — ผังวงจร Right Box:</strong> Timing Interface (<code>74HC14 + 74HC74 RX_FF + 2× 74HC161</code> Self-Clamp)</li>
             <li><strong>PDF 4 — ผังจริงใน Quartus (<code>LAGUS3.bdf</code>) + รูปคลื่น Waveform (Step 7–14) + ลิงก์ YouTube Chapters</strong></li>
           </ul>
           <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;">
@@ -1660,7 +1660,7 @@
 25:45 Step 11: Correct Code Test (C & N Continuous, 2450/2550 & 4150/4250 ns)
 28:00 Step 12: Wrong Letter, Over-Length (5th Symbol) & Async Reset Testing
 30:10 Step 13: Continuous A-Z 26-Letter Test (26/26 Single & Continuous Pass)
-32:30 Step 14: Switch Contact Bouncing Fix & 8-Board Breadboard Demo (STM32 PA8 + 74HCT)</pre>
+32:30 Step 14: Switch Contact Bouncing Fix & 8-Board Breadboard Demo (STM32 PA8 + 74HC/74LS)</pre>
           </div>
         </div>
       </div>
@@ -1881,8 +1881,8 @@
         <div class="v14-deep-box">
           <strong style="color:#1e3a8a;">📖 คู่มือทำความเข้าใจเองแบบเจาะลึก (เหตุผลเชิงวิศวกรรม — อ่านให้เก็ตขาดก่อนอัด):</strong>
           <ul style="margin:6px 0 0;padding-left:18px;line-height:1.68;color:#334155;">
-            <li><strong>ทำไม <code>74138</code> ไม่ใช่ Demux ในวงจรนี้?:</strong> Demultiplexer คือการส่งสัญญาณข้อมูลจากขา Enable ไปยังขาออกตาม Select — แต่ในวงจรเราขา Enable (<code>G1=VCC, G2A=G2B=GND</code>) ถูก<strong>ล็อกตายตัวตลอดเวลา</strong> ดังนั้น <code>74138</code> จึงทำงานเป็น <strong>3-to-8 Binary Decoder</strong> แท้ 100% (เทียบเท่า NOT 3 ตัว + AND3 8 ตัว) โดยเอา <code>Y0N–Y7N</code> มากลับเฟสผ่าน <code>74HCT04</code> เป็น <code>S0–S7</code></li>
-            <li><strong>วิธีอ่านจากวงเล็บใน → นอก:</strong> ในแต่ละบิต <code>D0..D2</code> แยกทำ 4 กิ่ง (<code>00, 01, 10, 11</code>) โดยเอา <code>State</code> ในวงเล็บมารวมด้วย <code>74HCT32 (OR)</code> ก่อน แล้วคูณ <code>IN_xx</code> ด้วย <code>74HCT08 (AND)</code> จากนั้นจึงนำผลลัพธ์ทั้ง 4 กิ่งเข้าต้นไม้ <code>OR</code> รวมเป็น <code>D0, D1, D2</code></li>
+            <li><strong>ทำไม <code>74138</code> ไม่ใช่ Demux ในวงจรนี้?:</strong> Demultiplexer คือการส่งสัญญาณข้อมูลจากขา Enable ไปยังขาออกตาม Select — แต่ในวงจรเราขา Enable (<code>G1=VCC, G2A=G2B=GND</code>) ถูก<strong>ล็อกตายตัวตลอดเวลา</strong> ดังนั้น <code>74138</code> จึงทำงานเป็น <strong>3-to-8 Binary Decoder</strong> แท้ 100% (เทียบเท่า NOT 3 ตัว + AND3 8 ตัว) โดยเอา <code>Y0N–Y7N</code> มากลับเฟสผ่าน <code>74HC04</code> เป็น <code>S0–S7</code></li>
+            <li><strong>วิธีอ่านจากวงเล็บใน → นอก:</strong> ในแต่ละบิต <code>D0..D2</code> แยกทำ 4 กิ่ง (<code>00, 01, 10, 11</code>) โดยเอา <code>State</code> ในวงเล็บมารวมด้วย <code>74HC32 (OR)</code> ก่อน แล้วคูณ <code>IN_xx</code> ด้วย <code>74HC08 (AND)</code> จากนั้นจึงนำผลลัพธ์ทั้ง 4 กิ่งเข้าต้นไม้ <code>OR</code> รวมเป็น <code>D0, D1, D2</code></li>
           </ul>
         </div>
 
@@ -2200,7 +2200,7 @@
       <div class="card v14-step-card" id="v14-s14" style="border-left:5px solid #059669;margin-bottom:20px;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
           <div>
-            <span class="badge badge-green">Bouncing Fix (RC + 74HCT14) &amp; 8-Board Hardware Demo (STM32 PA8 + 5V)</span>
+            <span class="badge badge-green">Bouncing Fix (RC + 74HC14) &amp; 8-Board Hardware Demo (STM32 PA8 Open-Drain + 5V)</span>
             <h3 style="margin:6px 0 4px;">Step 14: ปัญหา Switch Bouncing, วิธีแก้ไข และการต่อ Breadboard จริง</h3>
           </div>
           <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:#334155;background:#f8fafc;padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;">
@@ -2211,17 +2211,17 @@
         <div class="v14-action-box">
           <strong>🎬 สิ่งที่ต้องทำหน้ากล้อง (Hardware / Scope / Sim):</strong>
           (1) โชว์อาการ/คลื่นสวิตช์เด้ง<strong>ก่อนกรอง</strong> (เกิดหลายขอบเด้งจนวงจรนึกว่ากดรัวและดีดเข้า <code>S5 TRAP</code>) →
-          (2) โชว์วงจรแก้ด้วย <code>RC (10kΩ + 0.1µF) + 74HCT14 (Schmitt Trigger)</code> (วัดคลื่นก่อน-หลัง Pin 1 vs Pin 4) →
-          (3) โชว์การต่อจริงบน <strong>Breadboard 8 แผ่น (4×2, 24 IC: 74LS + 74HCT)</strong> ที่จ่ายไฟ <strong>5V จากหัวชาร์จโทรศัพท์ + STM32 (<code>PA8</code> 4 Hz, ถอด ST-LINK ออกแล้ว!)</strong> พร้อมเดโมกด <code>N</code>, <code>C</code>, ตัวผิด, <code>Auto-Clear</code> และ <code>RST_N</code>!
+          (2) โชว์วงจรแก้ด้วย <code>RC (10kΩ + 0.1µF) + 74HC14 (Schmitt Trigger)</code> (วัดคลื่นก่อน-หลัง Pin 1 vs Pin 4) →
+          (3) โชว์การต่อจริงบน <strong>Breadboard 8 แผ่น (4×2, 24 IC: <code>74HC</code> ล้วนหรือผสม <code>74LS</code>)</strong> ที่จ่ายไฟ <strong>5V จากหัวชาร์จโทรศัพท์ + STM32 (<code>PA8</code> Open-Drain + R 1kΩ → +5V, ถอด ST-LINK V2 ออกแล้ว!)</strong> พร้อมเดโมกด <code>N</code>, <code>C</code>, ตัวผิด, <code>Auto-Clear</code> และ <code>RST_N</code>!
         </div>
 
         <div class="v14-deep-box">
           <strong style="color:#1e3a8a;">📖 คู่มือทำความเข้าใจเองแบบเจาะลึก (เหตุผลเชิงวิศวกรรม — อ่านให้เก็ตขาดก่อนอัด):</strong>
           <ul style="margin:6px 0 0;padding-left:18px;line-height:1.68;color:#334155;">
-            <li><strong>1) ทำไมสวิตช์เด้งจึงทำให้วงจรพัง &amp; ทำไม <code>RC + 74HCT14</code> จึงเอาอยู่?:</strong> หน้าสัมผัสโลหะเด้งระดับ <code>1–10 ms</code> ทำให้เกิดขอบขึ้น-ลงหลอก ถ้าวงจรสุ่มเจอขอบเด้งพอดีจะนึกว่าปล่อยแล้วกดใหม่ (<code>PULSE</code> แตกเป็นหลายลูก → ลง <code>S5 TRAP</code>) เราจึงใส่ <code>R=10kΩ, C=0.1µF</code> (<code>τ = RC ≈ 1 ms</code>) ดูดซับรอยเด้ง แล้วป้อนผ่าน <strong><code>74HCT14 (Schmitt Trigger)</code></strong> ที่มี <em>Hysteresis</em> ตัดคลื่นเอียงให้คมเป็นสี่เหลี่ยมลูกเดียว (อีกวิธีคือกรองแบบ Digital ด้วย Shift Register รอสัญญาณนิ่งหลายคาบ Clock)</li>
-            <li><strong>2) เหตุผลด้านไฟฟ้าของบอร์ดจริง 8 แผ่น (<code>74LS</code> 5 ตัว + <code>74HCT</code> 19 ตัว + STM32):</strong>
-              <br />• <strong>ทำไมต้อง <code>74HCT</code> (ห้ามสับสนกับ <code>74HC</code>)?:</strong> <code>74HCT</code> เลี้ยงไฟ <code>5V</code> แต่รับ Input Threshold แบบ TTL (<code>V<sub>IH</sub> ≥ 2.0V</code>) ทำให้รับสัญญาณ Clock <code>3.3V</code> จากขา <code>PA8</code> ของ STM32 และรับสัญญาณจาก <code>74LS (~3.4V)</code> ได้ตรงโดย<strong>ไม่ต้องใช้ Level Shifter หรือ Pull-up เลย</strong>!
-              <br />• <strong>กฎปลอดภัย STM32 &amp; หัวชาร์จ 5V:</strong> แฟลชโค้ด 4 Hz ลง STM32 ผ่าน ST-LINK/V2 <em>นอกวงจรให้เสร็จก่อน</em> แล้วถอด ST-LINK ออก จากนั้นจ่ายไฟ <code>+5V</code> จาก<strong>หัวชาร์จโทรศัพท์เท่านั้น</strong> (ห้ามเสียบ USB คอมพิวเตอร์ขณะต่อบอร์ดเด็ดขาด!)
+            <li><strong>1) ทำไมสวิตช์เด้งจึงทำให้วงจรพัง &amp; ทำไม <code>RC + 74HC14</code> จึงเอาอยู่?:</strong> หน้าสัมผัสโลหะเด้งระดับ <code>1–10 ms</code> ทำให้เกิดขอบขึ้น-ลงหลอก ถ้าวงจรสุ่มเจอขอบเด้งพอดีจะนึกว่าปล่อยแล้วกดใหม่ (<code>PULSE</code> แตกเป็นหลายลูก → ลง <code>S5 TRAP</code>) เราจึงใส่ <code>R=10kΩ, C=0.1µF</code> (<code>τ = RC ≈ 1 ms</code>) ดูดซับรอยเด้ง แล้วป้อนผ่าน <strong><code>74HC14 (Schmitt Trigger)</code></strong> ที่มี <em>Hysteresis</em> ตัดคลื่นเอียงให้คมเป็นสี่เหลี่ยมลูกเดียว (อีกวิธีคือกรองแบบ Digital ด้วย Shift Register รอสัญญาณนิ่งหลายคาบ Clock)</li>
+            <li><strong>2) เหตุผลด้านไฟฟ้าของบอร์ดจริง 8 แผ่น (<code>74HC</code> ล้วน 24 ตัว + STM32):</strong>
+              <br />• <strong>ทำไมต่อ STM32 <code>PA8</code> เข้า <code>74HC</code> ได้ 100% โดยไม่ต้องซื้อ 74HCT?:</strong> ปกติ STM32 ปล่อย Push-Pull ออก <code>3.3V</code> ซึ่งต่ำกว่าเกณฑ์ HIGH ของ <code>74HC</code> ที่ไฟ <code>5V</code> (<code>V<sub>IH</sub> ≥ 3.5V</code>) แต่ขา <code>PA8</code> ของ STM32 เป็นพิน <strong>5V-Tolerant (<code>FT</code>)</strong> — เมื่อตั้งโค้ดเป็น <code>OUTPUT_OPEN_DRAIN</code> แล้วต่อ <strong>R <code>1kΩ</code> 1 ตัวดึงขึ้น <code>+5V</code></strong> สัญญาณ Clock จะสวิงเต็ม <strong><code>0V ↔ 5.0V</code></strong> เข้า <code>74HC</code> และ <code>74LS</code> ได้เสถียร 100% (แถมใช้ <code>74HC04</code> และ <code>74HC74</code> ที่มีอยู่แล้วได้ครบด้วย!)
+              <br />• <strong>กฎปลอดภัย STM32 + ST-LINK V2 &amp; หัวชาร์จ 5V:</strong> แฟลชโค้ด 4 Hz ลง STM32 ผ่าน ST-LINK V2 <em>นอกวงจรให้เสร็จก่อน</em> แล้วถอด ST-LINK ออก จากนั้นจ่ายไฟ <code>+5V</code> จาก<strong>หัวชาร์จโทรศัพท์เท่านั้น</strong> (ห้ามเสียบ USB คอมพิวเตอร์ขณะต่อบอร์ดเด็ดขาด!)
               <br />• <strong>เช็กรางไฟ 19 จุด &amp; C 0.1µF:</strong> ก่อนตัดสาย (281 vs 262 เส้น) ใช้มิเตอร์วัดรางไฟ 19 จุดก่อนว่าขาดกลางหรือไม่ และเสียบ <code>C 0.1µF</code> ชิดขา <code>VCC–GND</code> จริงของ IC ทั้ง 24 ตัว</li>
           </ul>
         </div>
@@ -2229,7 +2229,7 @@
         <div class="v14-spoken-box">
           <strong style="color:#065f46;">🎙️ บทพูดกระชับสำหรับอัดคลิปจริง:</strong>
           <p style="margin:6px 0 0;line-height:1.65;color:#1e293b;">
-            “Step 14 สุดท้ายคือปัญหา Switch Bouncing และ Demo บน Breadboard จริงครับ ปุ่มกดทั่วไปจะมีอาการหน้าสัมผัสเด้งช่วง 1–10 มิลลิวินาที ถ้านำไปเข้าตัวนับตรงๆ จะเกิดพัลส์หลอกทำให้วงจรหลุดเข้า <code>S5 TRAP</code> ผมแก้ด้วยการต่อตัวกรอง <code>RC (10kΩ + 0.1µF)</code> เข้า <strong><code>74HCT14 (Schmitt Trigger)</code></strong> ให้ Hysteresis ช่วยตบสัญญาณให้เหลือขอบสี่เหลี่ยมลูกเดียวสะอาด (หรือใช้วงจร Digital Shift Register หน่วงเช็กความนิ่งก็ได้ครับ) ส่วนบนบอร์ดจริง 8 แผ่น 24 IC ผมเลือกใช้ <strong><code>74LS + 74HCT</code></strong> เพื่อให้รับ Clock <code>4 Hz 3.3V</code> จาก STM32 ขา <strong><code>PA8</code></strong> ได้โดยตรง จ่ายไฟ <strong>5V จากหัวชาร์จโทรศัพท์</strong>แยกจากคอมพิวเตอร์ 100% — เดี๋ยวลองกด N, C, ตัวผิด และ Master Reset บนบอร์ดให้ดูเลยครับ ขอบคุณครับอาจารย์!”
+            “Step 14 สุดท้ายคือปัญหา Switch Bouncing และ Demo บน Breadboard จริงครับ ปุ่มกดทั่วไปจะมีอาการหน้าสัมผัสเด้งช่วง 1–10 มิลลิวินาที ถ้านำไปเข้าตัวนับตรงๆ จะเกิดพัลส์หลอกทำให้วงจรหลุดเข้า <code>S5 TRAP</code> ผมแก้ด้วยการต่อตัวกรอง <code>RC (10kΩ + 0.1µF)</code> เข้า <strong><code>74HC14 (Schmitt Trigger)</code></strong> ให้ Hysteresis ช่วยตบสัญญาณให้เหลือขอบสี่เหลี่ยมลูกเดียวสะอาด (หรือใช้วงจร Digital Shift Register หน่วงเช็กความนิ่งก็ได้ครับ) ส่วนบนบอร์ดจริง 8 แผ่น 24 IC ใช้ตระกูล <strong><code>74HC</code> ล้วน</strong> และรับ Clock 4 Hz จาก STM32 ขา <strong><code>PA8</code> แบบ Open-Drain คู่กับ R <code>1kΩ</code> Pull-up ขึ้น 5V</strong> แฟลชนอกวงจรด้วย ST-LINK V2 แล้วถอดออก จ่ายไฟ <strong>5V จากหัวชาร์จโทรศัพท์</strong>แยกจากคอม 100% — เดี๋ยวลองกด N, C, ตัวผิด และ Master Reset บนบอร์ดให้ดูเลยครับ ขอบคุณครับอาจารย์!”
           </p>
         </div>
       </div>
