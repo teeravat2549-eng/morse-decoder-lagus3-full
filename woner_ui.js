@@ -21,7 +21,7 @@
     stage2:  '160 320 2020 2580',
     ff:      '1050 320 2720 1180',
     pinD:    '420 760 600 440',
-    ledout:  '280 2450 1020 460'
+    ledout:  '180 800 1080 2120'
   };
 
   let currentView = 'full';
@@ -86,7 +86,11 @@
       const isIn = p.dir === 'input';
       const fill = isIn ? '#065f46' : (p.name === 'LED_N' ? '#047857' : (p.name === 'LED_C' ? '#0369a1' : '#7c2d12'));
       const stroke = isIn ? '#34d399' : (p.name === 'LED_N' ? '#6ee7b7' : (p.name === 'LED_C' ? '#7dd3fc' : '#fb923c'));
-      out.push(`<g>
+      const isLedPin = (p.name === 'LED_N' || p.name === 'LED_C');
+      const clickAttr = isLedPin
+        ? ` onclick="window.selectWonerInst('${p.name === 'LED_N' ? 'S6_N' : 'S7_N'}', true)" style="cursor:pointer;"`
+        : '';
+      out.push(`<g${clickAttr}>
         <rect x="${rx1}" y="${ry1}" width="${w}" height="${h}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
         <text x="${rx1 + w / 2}" y="${ry1 + h / 2 + 5}" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">${esc(p.name)}</text>
       </g>`);
@@ -118,7 +122,7 @@
     svg.innerHTML = out.join('\n');
   }
 
-  window.selectWonerInst = function (instName) {
+  window.selectWonerInst = function (instName, focus = false) {
     selectedInst = instName;
     renderSchematic();
     const box = document.getElementById('woner-inspector-body');
@@ -126,6 +130,21 @@
     if (!box || !data) return;
     const s = data.symbols.find(x => x.inst === instName) || data.symbols[0];
     if (!s) return;
+
+    if (focus && s.rect) {
+      const svg = document.getElementById('woner-schematic-svg');
+      if (svg) {
+        const [x1, y1, x2, y2] = s.rect;
+        const w = Math.max(24, x2 - x1), h = Math.max(20, y2 - y1);
+        const padX = Math.max(150, w * 1.8), padY = Math.max(110, h * 1.8);
+        const vx = Math.max(0, Math.round(x1 - padX));
+        const vy = Math.max(0, Math.round(y1 - padY));
+        const vw = Math.min(3860 - vx, Math.round(w + padX * 2));
+        const vh = Math.min(2980 - vy, Math.round(h + padY * 2));
+        svg.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
+        document.querySelectorAll('.woner-view-btn[data-view]').forEach(b => b.classList.remove('active'));
+      }
+    }
 
     const isFF = ['7474', '74161', '74175', '74138'].includes(s.type);
     const badge = isFF
@@ -150,8 +169,12 @@
       </tr>`;
     }).join('');
 
+    const traceBtn = (s.inst === 'S6_N' || s.inst === 'S7_N' || s.inst === 'STATE_DECODER')
+      ? ` <button type="button" class="glossary-jump-btn" onclick="window.setWonerView('ledout')">🔍 ตามเส้น S6/S7 → พิน LED_N/LED_C</button>`
+      : '';
+
     box.innerHTML = `
-      <div style="margin-bottom:0.45rem;">${badge} <span class="badge-quartus">${esc(s.type)}</span></div>
+      <div style="margin-bottom:0.45rem;">${badge} <span class="badge-quartus">${esc(s.type)}</span>${traceBtn}</div>
       <h4>${esc(s.inst)} — ${esc(s.title)}</h4>
       <p style="font-size:0.86rem;line-height:1.58;color:#334155;margin:0.45rem 0 0.65rem;">${esc(s.desc)}</p>
       <div style="font-size:0.8rem;font-weight:700;color:#475569;">การเชื่อมต่อสายจริง + ความหมายทุกขาใน LAGUS3.bdf (D:\\LAGUS3_Edit):</div>
@@ -422,7 +445,7 @@
 
   window.focusGlossarySymbol = function (instName) {
     if (!instName) return;
-    window.selectWonerInst(instName);
+    window.selectWonerInst(instName, true);
     const viewer = document.querySelector('#tab-woner .woner-viewer-grid');
     if (viewer && typeof viewer.scrollIntoView === 'function') {
       viewer.scrollIntoView({ behavior: 'smooth', block: 'center' });

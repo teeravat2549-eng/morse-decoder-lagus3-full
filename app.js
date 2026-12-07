@@ -106,17 +106,22 @@ function runSelfAudit() {
       const d1 = evalFunc('D1', s, x);
       const d0 = evalFunc('D0', s, x);
       const computed = (d2 << 2) | (d1 << 1) | d0;
-      if (computed === ns) ok++;
+      const ledOk = (evalFunc('LED_N', s, x) === STATES[s].ledN) &&
+                    (evalFunc('LED_C', s, x) === STATES[s].ledC);
+      if (computed === ns && ledOk) ok++;
     }
   }
   const el = document.getElementById('audit-rows');
   if (el) el.textContent = `${ok} / 32`;
+  document.querySelectorAll('[data-audit-rows]').forEach(node => {
+    node.textContent = `${ok} / 32`;
+  });
 }
 
 // ============================================================================
 // TABS
 // ============================================================================
-function switchTab(tabId) {
+function switchTab(tabId, opts = {}) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   const panel = document.getElementById(tabId);
@@ -124,12 +129,30 @@ function switchTab(tabId) {
   const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
   if (btn) btn.classList.add('active');
   if (tabId === 'tab-sim') drawLiveWaveform();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (opts.updateHash !== false && panel) {
+    try { history.replaceState(null, '', '#' + tabId); } catch (_) {}
+  }
+  if (opts.scroll !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function applyHashTab() {
+  const raw = (window.location.hash || '').replace(/^#/, '');
+  if (!raw) return;
+  const direct = document.getElementById(raw);
+  if (direct && direct.classList.contains('tab-panel')) {
+    switchTab(raw, { updateHash: false, scroll: false });
+    return;
+  }
+  if (raw.startsWith('v14-')) {
+    switchTab('tab-video14', { updateHash: false, scroll: false });
+    if (direct) setTimeout(() => direct.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
 }
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
+window.addEventListener('hashchange', applyHashTab);
 
 // ============================================================================
 // STUDENT ID TABLE (00-49)
@@ -236,16 +259,19 @@ function simStep(xCode) {
 }
 
 function cancelKeyTimers() {
-  if (idleTimeout) { clearTimeout(idleTimeout); idleTimeout = null; }
-  if (keyAnim) { clearInterval(keyAnim); keyAnim = null; }
-  keyDownAt = null;
+  if (keyClockTimer) { clearInterval(keyClockTimer); keyClockTimer = null; }
+  keyPressed = false;
+  pressCount = 0;
+  pauseCount = 0;
+  previousHigh = false;
+  endEmitted = false;
   stopBeep();
   const btn = document.getElementById('morse-key-btn');
   if (btn) btn.classList.remove('pressed');
   const meter = document.getElementById('key-meter');
-  if (meter) meter.style.width = '0%';
+  if (meter) { meter.style.width = '0%'; meter.style.background = '#2563eb'; }
   const status = document.getElementById('key-status');
-  if (status) status.textContent = 'พร้อมรับสัญญาณ... (Idle timer: —)';
+  if (status) status.textContent = 'พร้อมรับสัญญาณ 4 Hz (250ms/ขอบ) • กดค้าง 1–3 ขอบ = DOT • ≥4 ขอบ = DASH • ว่างครบ 8→9 ขอบ = END';
 }
 
 function simReset() {
@@ -356,10 +382,12 @@ function drawLiveWaveform() {
 }
 
 // ============================================================================
-// REAL MORSE KEY (Hold Button or Spacebar + Web Audio 700Hz Beep)
+// REAL MORSE KEY (4 Hz Synchronous Clock-Edge Hardware Model + 700Hz Beep)
 // ============================================================================
+const KEY_PERIOD_MS = 250; // 4 Hz Clock (250 ms/edge)
 let audioCtx = null, osc = null, gainNode = null;
-let keyDownAt = null, keyAnim = null, idleTimeout = null;
+let keyPressed = false, pressCount = 0, pauseCount = 0, previousHigh = false, endEmitted = false;
+let keyClockTimer = null;
 
 function startBeep() {
   if (!document.getElementById('sound-toggle').checked) return;
@@ -379,37 +407,105 @@ function stopBeep() {
   try { if (osc) { osc.stop(); osc.disconnect(); osc = null; } } catch (e) {}
 }
 
+function updateKeyUI(customMsg) {
+  const meter = document.getElementById('key-meter');
+  const status = document.getElementById('key-status');
+  if (meter) {
+    if (keyPressed) {
+      meter.style.width = Math.max(12, Math.min(100, (pressCount / 4) * 100)) + '%';
+      meter.style.background = pressCount >= 4 ? '#2563eb' : '#059669';
+    } else if (!endEmitted && (pauseCount > 0 || previousHigh)) {
+      meter.style.width = Math.min(100, (pauseCount / 8) * 100) + '%';
+      meter.style.background = '#f59e0b';
+    } else {
+      meter.style.width = '0%';
+    }
+  }
+  if (status) {
+    if (customMsg) { status.textContent = customMsg; return; }
+    if (keyPressed) {
+      const zone = pressCount === 0
+        ? 'ยังไม่ถึงขอบขาขึ้น Clock แรก (หากปล่อยตอนนี้ RX_FF ยังเป็น 0)'
+        : (pressCount < 4 ? `DOT (< 4 CLK)` : `DASH (QC=1, ≥ 4 CLK)`);
+      const holdMsg = (curState === 6 || curState === 7) ? ' • ไฟเดิมยังค้างอยู่จนปล่อยแล้วถึงขอบ Clock' : '';
+      status.textContent = `CLK 4Hz | PRESS_CNT=${pressCount}/4 → ${zone}${holdMsg}`;
+    } else if (!endEmitted && previousHigh) {
+      status.textContent = `ปล่อยปุ่ม (PULSE=1) → รอขอบ Clock ถัดไปเพื่อส่ง ${pressCount >= 4 ? 'DASH (—)' : 'DOT (•)'}`;
+    } else if (!endEmitted && keyClockTimer) {
+      status.textContent = `ปล่อยว่าง | PAUSE_CNT=${pauseCount}/8 ขอบ (${pauseCount >= 8 ? 'QD=1 พร้อมส่ง END ขอบถัดไป' : 'กำลังนับช่วงว่าง...'})`;
+    }
+  }
+}
+
+function advanceKeyClock() {
+  const pulse = previousHigh && !keyPressed;
+  const dash = pressCount >= 4;
+  const pauseDone = pauseCount >= 8;
+
+  let xCode = 0;
+  if (pauseDone && !endEmitted) xCode = 3;
+  else if (pulse) xCode = dash ? 2 : 1;
+
+  if (xCode !== 0) {
+    simStep(xCode);
+    if (xCode === 3) endEmitted = true;
+  }
+
+  const prevBefore = previousHigh;
+  const pressClear = keyPressed || prevBefore;
+  if (!pressClear) pressCount = 0;
+  else if (keyPressed && pressCount < 4) pressCount++;
+
+  if (keyPressed) {
+    pauseCount = 0;
+    endEmitted = false;
+  } else if (pauseCount < 8) {
+    pauseCount++;
+  }
+
+  previousHigh = keyPressed;
+  updateKeyUI();
+
+  if (xCode === 3 && !keyPressed && !previousHigh) {
+    if (keyClockTimer) { clearInterval(keyClockTimer); keyClockTimer = null; }
+    updateKeyUI('ว่างครบ 8 ขอบ (QD=1) → FSM รับ END (11) ที่ขอบที่ 9 เรียบร้อย!');
+  } else if (!keyPressed && !previousHigh && curState === 0 && pauseCount >= 8 && endEmitted) {
+    if (keyClockTimer) { clearInterval(keyClockTimer); keyClockTimer = null; }
+  }
+}
+
+function startKeyClockIfNeeded() {
+  if (!keyClockTimer) {
+    keyClockTimer = setInterval(advanceKeyClock, KEY_PERIOD_MS);
+  }
+}
+
 function onKeyStart() {
-  if (keyDownAt !== null) return;
-  if (idleTimeout) { clearTimeout(idleTimeout); idleTimeout = null; }
-  keyDownAt = performance.now();
-  document.getElementById('morse-key-btn').classList.add('pressed');
+  if (keyPressed) return;
+  keyPressed = true;
+  endEmitted = false;
+  const btn = document.getElementById('morse-key-btn');
+  if (btn) btn.classList.add('pressed');
   startBeep();
-  keyAnim = setInterval(() => {
-    const ms = performance.now() - keyDownAt;
-    const pct = Math.min(100, (ms / 1500) * 100);
-    document.getElementById('key-meter').style.width = pct + '%';
-    const zone = ms < 700 ? 'DOT (•) [< 4 CLK]' : 'DASH (—) [≥ 4 CLK]';
-    const holdMsg = (curState === 6 || curState === 7) ? ' • ไฟเดิมยังค้างจนกว่าจะปล่อยปุ่มแล้วถึงขอบ Clock' : '';
-    document.getElementById('key-status').textContent = `กำลังกด: ${Math.round(ms)} ms → ${zone}${holdMsg}`;
-  }, 30);
+  startKeyClockIfNeeded();
+  updateKeyUI();
 }
 
 function onKeyEnd() {
-  if (keyDownAt === null) return;
-  const ms = performance.now() - keyDownAt;
-  keyDownAt = null;
-  clearInterval(keyAnim);
+  if (!keyPressed) return;
+  keyPressed = false;
+  const btn = document.getElementById('morse-key-btn');
+  if (btn) btn.classList.remove('pressed');
   stopBeep();
-  document.getElementById('morse-key-btn').classList.remove('pressed');
-  document.getElementById('key-meter').style.width = '0%';
-  const sym = ms < 700 ? 1 : 2;
-  simStep(sym);
-  document.getElementById('key-status').textContent = `ปล่อยปุ่มรับ ${sym === 1 ? 'DOT (•)' : 'DASH (—)'} (${Math.round(ms)}ms) → ขอบ Clock อัปเดตสถานะแล้ว — รอ 2.0 วินาทีเพื่อส่ง END อัตโนมัติ...`;
-  idleTimeout = setTimeout(() => {
-    simStep(3);
-    document.getElementById('key-status').textContent = 'Idle > 2.0s → ส่ง END (11) อัตโนมัติเรียบร้อย!';
-  }, 2000);
+  if (!previousHigh) {
+    updateKeyUI('กดและปล่อยระหว่างขอบ Clock (ไม่ข้ามขอบขาขึ้น) • PULSE=0 • คงสถานะเดิม (ตรงกับ RX_FF จริง)');
+    if (pauseCount === 0 && keyClockTimer && curState === 0) {
+      clearInterval(keyClockTimer);
+      keyClockTimer = null;
+    }
+    return;
+  }
+  updateKeyUI();
 }
 
 let activePointerId = null;
@@ -450,13 +546,14 @@ function initMorseKey() {
   });
 
   window.addEventListener('keydown', e => {
+    if (e.repeat) return;
     if (e.code === 'Space' && document.getElementById('tab-sim').classList.contains('active') && document.activeElement.tagName !== 'INPUT') {
       e.preventDefault();
       onKeyStart();
     }
   });
   window.addEventListener('keyup', e => {
-    if (e.code === 'Space' && keyDownAt !== null) {
+    if (e.code === 'Space' && keyPressed) {
       e.preventDefault();
       onKeyEnd();
     }
@@ -935,9 +1032,9 @@ const QA_ITEMS = [
   {
     cat: 'bdf',
     q: '17. สัญญาณ PULSE สร้างขึ้นอย่างไร และทำไมต้องมี PULSE แทนที่จะส่งค่า DASH/DOT เข้า FSM ตลอดเวลากด?',
-    short: 'PULSE = MORSE_PREV · NOT_MORSE (สร้างจาก RX_FF.1Q AND กับ MORSE_NOT) จะเป็น 1 เฉพาะช่วงหลังปล่อยปุ่มถึงขอบขาขึ้น Clock ถัดไป เพื่อให้ Core FSM อ่านสัญลักษณ์ DOT/DASH เพียงขอบ Clock เดียวไม่นับเบิ้ลหลายรอบครับ',
-    deep: 'ถ้าไม่มี Edge Detector สร้าง PULSE แล้วส่งสัญญาณ DOT/DASH เข้า FSM ตรงๆ ระหว่างที่เรากดปุ่มค้างไว้ 4 รอบ Clock ตัว FSM จะเข้าใจว่าเราส่งสัญลักษณ์ซ้ำกันถึง 4 ตัวติดกันทันที! นอกจากนี้ PULSE ยังไม่ขึ้นระหว่างกด ทำให้ระบบตัดสินใจได้แม่นยำว่ากดสั้น (DOT) หรือกดยาว (DASH) หลังปล่อยปุ่มแล้วเท่านั้น',
-    keys: 'Falling-edge release detector, Single-cycle strobe, Prevent double counting'
+    short: 'PULSE = MORSE_PREV · NOT_MORSE (สร้างจาก RX_FF.1Q AND กับ MORSE_NOT) จะเริ่มเป็น 1 ตอน "ปล่อยปุ่มที่ถูกขอบขาขึ้น Clock ก่อนหน้าสุ่มพบแล้ว (MORSE_PREV = 1)" และสิ้นสุดเมื่อถึงขอบขาขึ้น Clock ถัดไป เพื่อให้ Core FSM อ่าน DOT/DASH เพียง 1 ขอบ Clock ไม่นับเบิ้ลครับ',
+    deep: 'ถ้าไม่มี Edge Detector สร้าง PULSE แล้วส่งสัญญาณ DOT/DASH เข้า FSM ตรงๆ ระหว่างที่เรากดปุ่มค้างไว้ 4 รอบ Clock ตัว FSM จะเข้าใจว่าเราส่งสัญลักษณ์ซ้ำกันถึง 4 ตัวติดกันทันที! และถ้าแตะสั้นๆ แล้วปล่อยระหว่างขอบ Clock โดยยังไม่เคยผ่านขอบขาขึ้นใดเลย RX_FF จะยังเป็น MORSE_PREV = 0 ทำให้ไม่เกิด PULSE (เหมือนเคสทดสอบ 20,170–20,190 ns ใน VCD)',
+    keys: 'Release of sampled press (MORSE_PREV=1), Ends at next rising edge, Prevent double counting'
   },
   {
     cat: 'bdf',
@@ -1326,4 +1423,5 @@ window.addEventListener('DOMContentLoaded', () => {
   renderStaticTiming();
   initQA();
   updateSimUI();
+  applyHashTab();
 });
